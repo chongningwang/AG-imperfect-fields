@@ -25,6 +25,7 @@
 }
 \numberwithin{equation}{section}
 \usepackage[svgnames]{xcolor}
+\definecolor{RevisionBrown}{HTML}{80411F}
 \usepackage{graphicx}
 \usepackage{tikz,tikz-cd}
 \usetikzlibrary{arrows.meta,calc}
@@ -32,6 +33,7 @@
 \setlist{topsep=2pt, itemsep=1pt, parsep=0pt, partopsep=0pt}
 \usepackage[a4paper, margin=2.5cm]{geometry}
 \usepackage[colorlinks,citecolor=brown,linkcolor=Purple,urlcolor=YellowGreen]{hyperref}
+\newcommand{\effrevision}[1]{{\color{RevisionBrown}\hypersetup{linkcolor=RevisionBrown,citecolor=RevisionBrown}#1}}
 %=========================================================
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
@@ -69,9 +71,9 @@
 
 
 \title{\Large Effective nonvanishing for $K$-trivial regular surfaces\\over imperfect fields}
-\author{Jingshan Chen\thanks{School of Mathematics and Statistics, Hubei Minzu University, Enshi 445000, P.R.China.
+\author{Jingshan Chen\thanks{School of Mathematics and Statistics, Hubei Minzu University, Enshi 445000, P.R. China.
 Emails: \texttt{chjingsh@hbmzu.edu.cn} (Jingshan Chen) and \texttt{chongningwang@hbmzu.edu.cn} (Chongning Wang).},\quad
-Chongning Wang\footnotemark[1]\quad and\quad Lei Zhang\thanks{School of Mathematical Science, University of Science and Technology of China, Hefei 230026, P.R.China.
+Chongning Wang\footnotemark[1]\quad and\quad Lei Zhang\thanks{School of Mathematical Science, University of Science and Technology of China, Hefei 230026, P.R. China.
 Email: \texttt{zhlei18@ustc.edu.cn}.}}
 \date{}
 
@@ -83,17 +85,20 @@ Email: \texttt{zhlei18@ustc.edu.cn}.}}
 \endgroup
 \vspace{-2em}
 \begin{abstract}
-  For any regular projective surface $X$ over an arbitrary field $k$ of characteristic $p>0$ with $K_X\equiv0$, we prove that
+  Let $X$ be a regular projective surface over an arbitrary field $k$ of characteristic $p > 0$ with $K_X \equiv 0$.
+  We prove that
   \[
     60K_X\sim0 .
   \]
   This uniform bound is optimal.
-  Over perfect fields, the classical bound is $12K_X\sim0$.
-  We show that this bound still holds over an arbitrary field if $X$ is geometrically normal.
-  When $X$ is geometrically non-normal over its field of constants, we obtain more precise bounds according to the Albanese morphism.
-  If it is nontrivial, then $p=2$ or $3$, and we prove $12K_X\sim0$ and $6K_X\sim0$, respectively; both bounds are optimal.
-  If it is trivial, then $K_X\sim0$ for $p\ge7$ and $pK_X\sim0$ for $p\in\{2,3,5\}$.
-  For $p=5$, we construct such a surface with $\ord(K_X)=5$, showing that the factor $5$ is necessary.
+  In characteristic $5$, we construct an example with $\ord(K_X) = 5$, showing that the factor $5$ is necessary.
+  The classical bound $12K_X \sim 0$ remains valid if $p \ne 5$ or if $X$ is geometrically normal.
+
+  If $X$ is geometrically non-normal and its Albanese morphism is nontrivial, then $p \in \{2,3\}$.
+  We establish the optimal bounds $12K_X \sim 0$ for $p = 2$ and $6K_X \sim 0$ for $p = 3$.
+  We also describe the structure of Albanese fibrations.
+
+  If $X$ is geometrically non-normal and its Albanese morphism is trivial, we show that every numerically trivial line bundle $L$ on $X$ satisfies $L \sim 0$ for $p \ge 7$ and $pL \sim 0$ for $p \in \{2,3,5\}$.
 \end{abstract}
 \tableofcontents
 
@@ -111,14 +116,15 @@ The same result holds over every perfect field by descent.
 
 Over an algebraically closed field of characteristic $0$, it is known that for terminal threefolds $X$ with $K_X \equiv 0$, we have
 $2^5 \cdot 3^3 \cdot 5^2 \cdot 7 \cdot 11 \cdot 13 \cdot 17 \cdot 19 K_X \sim 0$ (see \cite{Beauville83Rmk,Kaw86,Morrison86,Oguiso93}).
-One key idea in the proof is that when $q(X) := h^1(X,\mathcal O_X) > 0$, the Albanese morphism $X\to \Alb_X$ is an étale fiber bundle (\cite{Kawamata-1985-minimal-model}). This reduces the problem to a lower-dimensional case. 
+One key idea in the proof is that when $q(X) := h^1(X,\mathcal O_X) > 0$, the Albanese morphism $X\to \Alb_X$ is an étale fiber bundle (\cite{Kawamata-1985-minimal-model}).
+This reduces the problem to a lower-dimensional case.
 More generally, the Index Conjecture predicts that for complex projective klt pairs $(X,D)$ with $K_X+D\sim_{\mathbb Q}0$ and coefficients of $D$ in a fixed DCC set $I \subset \mathbb Q$, the least positive integer $m$ with $m(K_X+D)\sim0$ is bounded in terms of $\dim X$ and $I$ (see \cite{Xu-2019} and the references therein).\footnote{OpenAI announces this bound in every dimension for projective log canonical pairs with coefficients in a fixed rational DCC set \cite[Theorem~1.2]{OAI-index-lc-2026}.}
-This is known in dimension at most three \cite{Xu-2019,Jiang-Liu-2021} and in dimension four when $D\ne0$ \cite{Xu-2019}.
+This is known in dimensions up to three \cite{Xu-2019,Jiang-Liu-2021} and in dimension four when $D\ne0$ \cite{Xu-2019}.
 
 Over an algebraically closed field of positive characteristic, less is known about effective bounds for the order of $K_X$ in dimensions at least three.
-In \cite{CWZ-classification}, we obtain a concrete description of $K$-trivial threefolds $X$ with $q(X) > 0$. 
-For $q=2$, we proved $2^4\cdot 3^3 K_X \sim 0$.
-For $q = 1$, we proved that the Albanese morphism $\alb_X\colon X \to \Alb_X$ is a fibration and $X \cong (E \times F)/G$, where $E$ is an elliptic curve, $F$ is a general fiber of $\alb_X$ and $G$ is a finite group scheme acting diagonally on $E \times F$.
+In \cite{CWZ-classification}, we obtained a concrete description of $K$-trivial threefolds $X$ with $q(X) > 0$.
+For $q=2$, we proved $2^4\cdot 3^3 K_X \sim 0$. 
+For $q = 1$, we proved that the Albanese morphism $\alb_X\colon X \to \Alb_X$ is a fibration and that $X \cong (E \times F)/G$, where $E$ is an elliptic curve, $F$ is a general fiber of $\alb_X$ and $G$ is a finite group scheme acting diagonally on $E \times F$.
 Note that the surface $F$ is not necessarily normal. 
 Equivalently, the generic fiber $X_\eta$ of $\alb_X$, which is a regular surface over the function field $K(\Alb_X)$ with $K_{X_\eta} \equiv 0$, is not necessarily geometrically normal.
 
@@ -126,7 +132,7 @@ More generally, fibrations whose generic fibers are regular $K$-trivial varietie
 Studying geometrically non-normal regular $K$-trivial varieties over imperfect fields is therefore important for understanding such fibrations.
 
 In this paper, we study effective nonvanishing for $K$-trivial regular surfaces over imperfect fields.
-Tanaka proved nonvanishing in this setting, namely $K_X \sim_{\mathbb{Q}} 0$ (\cite[Theorem~1.1]{tanaka_abundance_2020}).
+Tanaka proved nonvanishing in this setting, namely, $K_X \sim_{\mathbb{Q}} 0$ (\cite[Theorem~1.1]{tanaka_abundance_2020}).
 Our main result establishes effectivity as follows.
 
 
@@ -149,7 +155,8 @@ Our main result establishes effectivity as follows.
 \end{proof}
 
 \begin{corollary}\label{cor:uniform-bound}
-  Let $X$ be a regular projective surface over an arbitrary field $k$ with $K_X\equiv0$.  Then
+  Let $X$ be a regular projective surface over an arbitrary field $k$ with $K_X\equiv0$.
+  Then
   \[
     60 K_X\sim0.
   \]
@@ -177,10 +184,10 @@ It can be viewed as a generalization of the (quasi-)bielliptic surface structure
 \end{theorem}
 \begin{proof}
   If $\dim\alb_{X/k}(X)=2$, Proposition~\ref{prop:GV0U} shows that $\alb_{X/k}$ is an isomorphism.
-  If $\dim\alb_{X/k}(X)=1$, the result follows from Proposition~\ref{prop:a_X-surjective}\,\textup{(3)--(4)} when $X$ is geometrically non-normal and from Lemma~\ref{lemm:sur-second-fibration} applied to the fibration $h\colon X\to\mathbb P^1_k$ of Lemma~\ref{lemm:geo-normal-pencil} when $X$ is geometrically normal.
+  If $\dim\alb_{X/k}(X)=1$, the result follows from Proposition~\ref{prop:a_X-surjective}\,\textup{(3)--(4)} when $X$ is geometrically non-normal and from Lemma~\ref{lemm:sur-second-fibration} applied to the fibration $h\colon X\to\mathbb P^1_k$ of Proposition~\ref{prop:geo-normal-pencil} when $X$ is geometrically normal.
 \end{proof}
 
-Our argument also gives the following result for numerically trivial line bundles on surfaces with nef anti-canonical divisor.
+Our argument also gives the following result for numerically trivial line bundles on surfaces with a nef anti-canonical divisor.
 \begin{theorem}\label{thm:nef-anticanonical}
   Let $X$ be a regular projective surface over a field $k$ of characteristic $p > 0$ with $H^0(X,\mathcal O_X) = k$.
   Assume that $-K_X$ is nef, $\dim \Alb_{X/k} = 0$, and $X$ is geometrically non-normal.
@@ -207,13 +214,29 @@ Our argument also gives the following result for numerically trivial line bundle
   \]
   In particular, $30L\sim0$ in every characteristic, and the uniform exponent $30$ is optimal.
 \end{corollary}
-We prove Corollary~\ref{cor:torsion-all-characteristics} in Section~\ref{sec:optimal-uniform-exponent}.
+\begin{proof}
+  If $X$ is geometrically non-normal, the assertion follows from Theorem~\ref{thm:nef-anticanonical}.
+  Otherwise, let $\mu\colon S\to X_{\bar k}$ be the minimal resolution.
+  If $p=0$, then $\mu$ is an isomorphism.
+  Otherwise, Proposition~\ref{prop:geo-normal-alb} shows that either $S$ is rational or $\mu$ is crepant.
+  Since $\Pic(X)\to\Pic(S)$ is injective, the rational case is clear.
+  In the crepant case, $K_S\equiv0$.
+  Since the exceptional curves are rational, the Albanese morphism of $S$ descends to $X_{\bar k}$, so $b_1(S)=0$ by Lemma~\ref{prop:Alb-eq-dim}\,\textup{(1)}.
+  Hence Noether's formula gives
+  \[
+    12\chi(\mathcal O_S)=2+b_2(S)>0.
+  \]
+  By Riemann--Roch and Serre duality, every numerically trivial line bundle on $S$ is therefore isomorphic to $\mathcal O_S$ or $\omega_S$.
+  Thus $2L\sim0$.
+
+  Examples~\ref{ex:case-C-p5} and~\ref{ex:p2-torsion-chi-zero-order-two} realize orders $5$, $2$ and $3$, so the optimal uniform exponent is $\operatorname{lcm}(2,3,5)=30$.
+\end{proof}
 
 Section~\ref{sec:proof} establishes the bound $pL\sim0$ in every positive characteristic.
 To obtain the stronger conclusion $L\sim0$ when $p\ge7$, we introduce the following construction.
 
 \subsection*{The \texorpdfstring{$t$}{t}-twisted \texorpdfstring{$\mu_p$}{mu-p}-cover}
-We first recall the simple $\mu_n$-cover (see for example \cite[\S0.2]{Cossec-Dolgachev-Liedtke-2025}).
+We first recall the simple $\mu_n$-cover (see, for example, \cite[\S0.2]{Cossec-Dolgachev-Liedtke-2025}).
 Let $X$ be a variety over a field $k$, let $L$ be a line bundle on $X$, and let $n\ge1$.
 A nonzero section $s\in H^0(X,L^{\otimes n})$ defines a finite flat cover of degree $n$
 \[
@@ -230,7 +253,7 @@ To obtain a regular cover, we introduce a transcendental twist.
 For $t$ transcendental over $k$, set $K=k(t)$ and $X_K=X\times_kK$.
 The simple cover associated to $(L_K,ts_K)$ is called the \emph{$t$-twisted $\mu_p$-cover} and is denoted by $\pi\colon\widehat Y\to X_K$.
 Introducing $t$ makes $\widehat Y$ regular whenever $X$ is regular.
-This allows us to construct a geometrically non-reduced regular variety from some special $p$-torsion line bundle as follows.
+This allows us to construct a geometrically non-reduced regular variety from a special $p$-torsion line bundle as follows.
 \begin{theorem}[{Proposition~\ref{prop:generically-twisted-mu-p-cover}}]\label{thm:twisted-cover-intro}
   Let $X$ be a regular projective variety over a field $k$ of characteristic $p>0$ with $H^0(X,\mathcal O_X) = k$.
   Assume that $X_{\bar k}$ is integral, and let $\nu\colon X_{\bar k}^\nu\to X_{\bar k}$ be its normalization.
@@ -245,7 +268,7 @@ This allows us to construct a geometrically non-reduced regular variety from som
 
 By \cite[Theorem~1.2]{WZ26}, a regular projective $K$-trivial surface over a field of characteristic $p\ge7$ is geometrically integral.
 In Case~\textup{(C)} of Theorem~\ref{thm:main} with $p\ge7$, the proof of Proposition~\ref{prop:Alb-trivial} shows that every numerically trivial line bundle $L$ satisfies $L^{\otimes p}\simeq\mathcal O_X$ and becomes trivial on $X_{\bar k}^\nu$.
-If $L$ were nontrivial, Theorem~\ref{thm:twisted-cover-intro} would produce a regular geometrically non-reduced surface over $K$ with numerically trivial canonical divisor, contradicting \cite[Theorem~1.2]{WZ26}.
+If $L$ were nontrivial, Theorem~\ref{thm:twisted-cover-intro} would produce a regular geometrically non-reduced surface over $K$ with a numerically trivial canonical divisor, contradicting \cite[Theorem~1.2]{WZ26}.
 Thus $L\sim0$, and in particular $K_X\sim0$ (Corollary~\ref{cor:case-C-p-ge7}).
 
 
@@ -388,11 +411,11 @@ In Case~\textup{(A)}, the minimal resolution of $X_{\bar k}$ is rational or crep
            Contradiction with $\ggeom(B)=0$.};
         \node[box,text width=10.10cm] (torsor) at (10.47,7.24)
           {\heading{Relative canonical torsor}\\
-           $K_Z\cdot K_{Z/B}>0\ \Longrightarrow\ F$ non-smooth.\hfill Lem.~\ref{lemm:Ejiri-base-curve}\\
+           $K_Z\cdot K_{Z/B}>0\ \Longrightarrow\ F$ non-smooth.\hfill Lem.~\ref{lemm:conic-intersection}\\
            Hence $p=2$ and an $\alpha_{\omega_{Z/B}}$-torsor trivializes $g^*L_B$.\hfill Lem.~\ref{lemm:conic-torsor}};
         \node[result,text width=10.18cm] (descent) at (10.47,9.23)
-          {\heading{Case (C)}\quad In both (C-1) and (C-2), a height-one cover trivializes $L$.\\
-           Descent gives $pL\sim0$ for every $p$.\hfill Prop.~\ref{prop:Alb-trivial}\\
+          {\heading{Case (C)}\quad \effrevision{For $p=2$, the extra torsor gives $K(T)^2\subseteq K(X)$.\hfill Prop.~\ref{prop:canonical-torsor-height}}\\
+           \effrevision{In both cases a height-one cover trivializes $L$, so $pL\sim0$.}\hfill Prop.~\ref{prop:Alb-trivial}\\
            For $p\ge7$, the twisted cover argument gives $L\sim0$.\hfill Cor.~\ref{cor:case-C-p-ge7}\\
            Taking $L=\mathcal O_X(K_X)$ gives the same bounds for $K_X$.};
         \node[result,text width=3.86cm,anchor=south] (positive-bound) at (adjunction.south |- descent.south)
@@ -437,7 +460,7 @@ In Case~\textup{(A)}, the minimal resolution of $X_{\bar k}$ is rational or crep
            A degree-two torsor trivializes $g^*L_B$.\hfill Lem.~\ref{lemm:conic-torsor}\\
            Taking norms gives $2g^*L_B\sim0$, hence $2L_B\sim0$.};
         \node[result,text width=14.73cm] (direct-bound) at (8.40,4.79)
-          {\heading{Torsion on $X$}\qquad
+          {\heading{Torsion on $X$}\qquad 
            $p\ge5\ \Rightarrow\ \Pic_{\mathrm{num}=0}(X)=0$,\qquad $p\in\{2,3\}\ \Rightarrow\ p\Pic_{\mathrm{num}=0}(X)=0$.\hfill Prop.~\ref{prop:Alb-trivial-nef}};
 
         \draw[flow] (nonzero.east) -- (direct.west |- nonzero.east);
@@ -462,22 +485,29 @@ By Theorem~\ref{th:geonon-normal}, $K_{X_1}+(p-1)\mathfrak C\sim\phi^*K_X\equiv0
 Thus $K_{X_1}$ is not pseudo-effective, and the minimal model program on the minimal resolution of $X_1$ yields a Mori fiber space $g\colon Z\to B$.
 
 In Case~\textup{(B)}, a horizontal component $C_1$ of $\mathfrak C$ gives a second fibration transverse to $X_1\to B$.
-The key is to prove $C_1^2=0$ and semi-ampleness (Lemma~\ref{lemm:C1^2}).
-For semi-ampleness we use the surface criterion of \cite[Proposition~3.1]{tanaka_abundance_2020}, which goes back to Mumford \cite[\S2]{Mumford-69-I} (see also \cite[Lemma, p.~682]{Masek-1993}).
+The key is to prove that $C_1^2=0$ and that $C_1$ is semi-ample (Lemma~\ref{lemm:C1^2}).
+Using adjunction on $X$ and $X_1$, we show that the strict transforms of the horizontal components are nef, and hence so is $-K_Z$.
+Since $B$ has positive geometric genus, Lemma~\ref{lemm:conic-intersection} forces $K_Z^2=0$.
+Applying Lemma~\ref{lemm:ruled-equality} to the minimal resolution, we obtain $X_1=Z$ and $C_1^2=0$.
+For semi-ampleness, we use the surface criterion of \cite[Proposition~3.1]{tanaka_abundance_2020}, which goes back to Mumford \cite[\S2]{Mumford-69-I} (see also \cite[Lemma, p.~682]{Masek-1993}).
 For related arguments in higher dimensions using positivity of direct images, see \cite{EP23,Ejiri-2023-splitting,CWZ-classification}.
-The second fibration yields an analogue of the (quasi-)bielliptic structure on $X$ \cite{BM-II} and allows us to prove that $X_1$ is regular (Proposition~\ref{prop:caseB-regularity}).
+The second fibration yields an analogue of the (quasi-)bielliptic structure on $X$ \cite{BM-II}.
 
 To see how the bounds arise, suppose that $C_1$ is a section and $\mathfrak C=mC_1$.
 Since $\phi^*K_X$ comes from $B$, its order equals that of its restriction to $C_1$.
 As $(p-1)m=2$, adjunction identifies this restriction with $\mathcal O_{C_1}(C_1)$, whose order divides $m$ or $m+1$ by Lemma~\ref{lemm:caseB-normal-bundle}.
-For $p=2$ this order divides $6$, and for $p=3$ it divides $2$.
+For $p=2$, this order divides $6$, and for $p=3$, it divides $2$.
 Height-one descent then gives $12K_X\sim0$ for $p=2$ and $6K_X\sim0$ for $p=3$.
 
 In Case~\textup{(C)}, we prove $pL\sim0$ by trivializing each numerically trivial line bundle $L$ on a purely inseparable cover of height one.
 For $p\ge3$, the cover $\phi$ suffices.
-For $p=2$, we may need a further torsor $T\to Z$ (Proposition~\ref{prop:del-Pezzo-p2} and Lemma~\ref{lemm:conic-torsor}).
-Differentiating the local equations of a canonical torsor with function field $K(T)$ shows that $K(T)^2\subseteq K(X)$ (Lemma~\ref{lemm:canonical-torsor-height}).
+\effrevision{For $p=2$, however, we may need a further $\alpha_{\mathcal L}$-torsor $T\to Z$ with $\mathcal L = \mathcal O_Z(mK_Z-D)$ for some $m\ge1$ and effective divisor $D$ (Proposition~\ref{prop:del-Pezzo-p2} and Lemma~\ref{lemm:conic-torsor}).
+A priori, this gives only $4L\sim0$.}
+
+\effrevision{The key observation is that the additional torsor preserves height one.
+Indeed, since $K_X\equiv0$ and $\mathfrak C>0$, Proposition~\ref{prop:canonical-torsor-height}\,\textup{(2)} gives $K(T)^2\subseteq K(X)$.
 Thus the normalization of $X$ in $K(T)$ still has height one over $X$, giving $2L\sim0$.
+The same proposition gives a criterion in terms of plurigenera in arbitrary dimension, which applies in particular when $\kappa(X) = -\infty$.}
 
 In the ruled case, the remaining difficulty is to exclude $p_a(B)=1$ and $K_Z^2=0$ when the descended line bundle on $B$ is nontrivial.
 These equalities force $X_1=Z$ and ensure that independent sections of $\mathcal O_Z(\mathfrak C)$ remain independent on every fiber.
@@ -485,16 +515,20 @@ This allows us to lift derivations from $k^{1/p}$ to the local rings of $B$, for
 But a smooth curve of geometric genus zero cannot have arithmetic genus one.
 
 \medskip
-\paragraph{Acknowledgements}
-This research is partially supported by CAS Project for Young Scientists in Basic Research (No.~YSBR-032), NSFC (No.~12122116 and No.~12471495), and Quantum Science and Technology-National Science and Technology Major Project (QNMP, No.~2021ZD0302902). 
-The first two authors are also supported by Hubei Minzu University under Grant No.~BS26011 and XN24040, respectively.
+\paragraph{Formalization}
+A conditional formalization of the main results of this paper in Lean~4 is available on \href{https://github.com/chongningwang/regular-surfaces-over-imperfect-fields}{GitHub}.
 
-\medskip
+\smallskip
+\paragraph{Acknowledgements}
+This research is partially supported by the CAS Project for Young Scientists in Basic Research (No.~YSBR-032), NSFC (No.~12122116 and No.~12471495).
+The first two authors are also supported by Hubei Minzu University under Grant Nos.~BS26011 and XN24040, respectively.
+
+\smallskip
 \paragraph{AI Statement}
 The authors wrote the first draft in 2025 and obtained a $p$-dependent bound on the torsion order of $K_X$.
-To improve the results, AI models were used --- primarily GPT-5.6-Sol, GPT-6-astra and claude-opus-5.
+To improve the results, the authors used several AI models, primarily GPT-5.6-Sol, GPT-6-astra and claude-opus-5.
 Specifically, AI provided the $t$-twisted $\mu_p$-cover construction (\S\ref{sec:case-C-p-ge7}), improved the result in Case (B) when $p=3$ (Lemma~\ref{lemm:caseB-normal-bundle}), improved the result in Case (C) (part of \S\ref{sec:proof}) and constructed examples (\S\ref{sec:examples}).
-Later, they also used GPT-6.2-astra and GPT-6.3-astra to simplify the proof and obtain the sharp bound of Theorem~\ref{thm:nef-anticanonical} for $p=2$.
+The authors later used GPT-6.2-astra and GPT-6.3-astra to simplify the proof and obtain the sharp bound of Theorem~\ref{thm:nef-anticanonical} for $p=2$.
 
 \section{Preliminaries}\label{sec:preliminary}
 \subsection{Notation and conventions}\label{sec:notation-conventions}
@@ -549,7 +583,7 @@ We say that $\pi$ is of \emph{height $n$} if there exists a morphism $\rho\colon
 \end{lemma}
 \begin{proof}
   See \cite[Lemma~6.8]{CWZ-classification} for (1) and (2).
-  To show (3), we factor the $n$-th iterate absolute Frobenius $F^n_X$ into $X \buildrel \pi\over\to Y \buildrel \rho\over\to X$.
+  To show (3), we factor the $n$-th iterate of the absolute Frobenius $F^n_X$ as $X \buildrel \pi\over\to Y \buildrel \rho\over\to X$.
   Since $Y$ is regular, the pullback divisor $\rho^*D_X$ is Cartier.
   Therefore, $p^nD_X = F_X^{n*} D_X = \pi^*(\rho^*D_X)$ is Cartier.
 \end{proof}
@@ -575,17 +609,6 @@ We say that $\pi$ is of \emph{height $n$} if there exists a morphism $\rho\colon
   Since $Z$ is an effective Cartier divisor on $X$, the immersion $Z\hookrightarrow X$ is regular.
   The assertion follows from \cite[Expos\'e~II, Corollary~4.16]{SGA1}.
 \end{proof}
-
-\begin{lemma}[Riemann--Hurwitz, see {\cite[Theorem~7.4.16]{Liu-AGAC}}]\label{lemma-canonical-curve-comparison}%
-  Let $\pi\colon B\to C$ be a finite \emph{separable} morphism between regular projective curves over $k$.
-  Then
-  \[
-    K_B\sim\pi^*K_C+\sum_x(e'_x-1)[x],
-    \qquad e'_x\geq e_x\geq1,
-  \]
-  where $x$ runs over the closed points of $B$ and $e_x$ is the ramification index.
-  Moreover, $e'_x=e_x$ precisely when $\pi$ is tamely ramified at $x$, and $e'_x=1$ precisely when $\pi$ is \'etale at $x$.
-\end{lemma}
 
   Let $X$ be a projective normal surface over $k$.
   Let $D$ be a Cartier divisor on $X$, and let $C$ be an integral curve on $X$.
@@ -642,6 +665,49 @@ It is a nonnegative integer, and it vanishes precisely when $X_\ell$ is reduced;
   \]
 \end{corollary}
 
+\subsection{Finite duality and perfect pairings}\label{sec:finite-duality}
+Let $f\colon Y\to X$ be a finite flat morphism of $k$-schemes and let $\mathcal B=f_*\mathcal O_Y$ be the associated finite locally free $\mathcal O_X$-algebra.
+By finite duality \cite[Tag~\href{https://stacks.math.columbia.edu/tag/0BUL}{0BUL}]{StacksProject}, we have an isomorphism of $\mathcal B$-modules
+\[
+  f_*\omega_{Y/X}\simeq\mathcal B^\vee:=\mathcal H\!om_X(\mathcal B,\mathcal O_X),
+\]
+where $\mathcal B$ acts on $\mathcal B^\vee$ by $(b\lambda)(c)=\lambda(bc)$.
+If $X$ and $Y$ are Gorenstein, then we have a canonical isomorphism
+\begin{equation}\label{eq:finite-duality}
+  \omega_Y\simeq f^*\omega_X\otimes\omega_{Y/X}
+\end{equation}
+by \cite[Tag~\href{https://stacks.math.columbia.edu/tag/0C10}{0C10}]{StacksProject}.
+If a finite $k$-group scheme $G$ acts on $Y$ over $X$, both isomorphisms are $G$-equivariant by functoriality and flat base change to $k[G]$.
+
+\begin{lemma}\label{lemm:perfect-pairing}
+  Assume that $X$ and $Y$ are Gorenstein.
+  Let $\mathcal M$ be a line bundle on $X$ and $\lambda\colon\mathcal B\to\mathcal M$ an $\mathcal O_X$-linear map.
+  If the pairing $\mathcal B\otimes_{\mathcal O_X}\mathcal B\longrightarrow\mathcal M$, $b\otimes c\longmapsto\lambda(bc)$, is perfect, then
+  \[
+    \omega_{Y/X}\simeq f^*\mathcal M^{-1}
+    \quad\text{and}\quad
+    \omega_Y\simeq f^*(\omega_X\otimes\mathcal M^{-1}).
+  \]
+\end{lemma}
+\begin{proof}
+  Since the pairing is perfect, it induces an isomorphism
+  \[
+    \mathcal B\xrightarrow{\sim}\mathcal H\!om_X(\mathcal B,\mathcal M),
+    \qquad b\longmapsto\bigl(c\mapsto\lambda(bc)\bigr).
+  \]
+  This map is $\mathcal B$-linear since $\lambda((ab)c)=\lambda(b(ac))$.
+  As $\mathcal B$ is locally free, the target is $\mathcal B^\vee\otimes\mathcal M$.
+  Thus finite duality and the projection formula yield isomorphisms of $\mathcal B$-modules
+  \[
+    f_*\mathcal O_Y\simeq\mathcal B^\vee\otimes\mathcal M
+    \simeq f_*\omega_{Y/X}\otimes\mathcal M
+    \simeq f_*(\omega_{Y/X}\otimes f^*\mathcal M).
+  \]
+  Since $f$ is affine, $f_*$ identifies quasi-coherent sheaves on $Y$ with quasi-coherent $\mathcal B$-modules on $X$.
+  Hence $\mathcal O_Y\simeq\omega_{Y/X}\otimes f^*\mathcal M$, so $\omega_{Y/X}\simeq f^*\mathcal M^{-1}$.
+  The formula for $\omega_Y$ follows from \eqref{eq:finite-duality}.
+\end{proof}
+
 \subsection[Adjunction, semi-ampleness and positivity]{Adjunction, semi-ampleness and positivity}\label{sec:adjunction}\label{sec:semi-ampleness}\label{sec:positivity}
 \begin{proposition}[{\cite[Definition~2.34 and Proposition~2.35]{Kollar-Sing}}]\label{prop:adj}%
   Let $X$ be a normal surface and $C\subset X$ a reduced curve with normalization $C^\nu\to C$.
@@ -675,7 +741,7 @@ It is a nonnegative integer, and it vanishes precisely when $X_\ell$ is reduced;
   \end{enumerate}
 \end{lemma}
 
-\subsection{Minimal model program of surfaces}\label{sec:mmp}%
+\subsection{Minimal model program for surfaces}\label{sec:mmp}%
 \begin{definition}
   Let $X$ be a regular projective $k$-surface with $H^0(X,\mathcal O_X) = k$.
   We say that $X$ is a \textit{del Pezzo surface} if $-K_X$ is ample.
@@ -703,9 +769,9 @@ It is a nonnegative integer, and it vanishes precisely when $X_\ell$ is reduced;
 \end{theorem}
 
 \begin{proposition}[see {\cite[Proposition~2.18]{Bernasconi-Tanaka-22}}]\label{prop:Mori-f-BT22}%
-  Let $f\colon X\to B$ be a $K_X$-Mori fibre space from a regular projective  surface to a curve with $H^0(B,\mathcal O_B) = k$.
+  Let $f\colon X\to B$ be a $K_X$-Mori fiber space from a regular projective surface to a curve with $H^0(B,\mathcal O_B) = k$.
   Let $b\in B$ be a (not necessarily closed) point.
-  Then the fibre $X_b$ is an integral $\kappa(b)$-conic with $\kappa(b) = H^0(X_b, \mathcal O_{X_b})$.
+  Then the fiber $X_b$ is an integral $\kappa(b)$-conic with $\kappa(b) = H^0(X_b, \mathcal O_{X_b})$.
 \end{proposition}
 
 \begin{lemma}\label{lemm:descent-div}%
@@ -734,14 +800,14 @@ This was extended to geometrically integral varieties over arbitrary fields in \
 More recently, \cite{Laurent-Schroer-2024}, \cite{schroer_albanese_2024} and \cite[\S2.2]{AC-MV-25} established a more general result that applies to geometrically non-reduced varieties.
 \begin{proposition}[special case of {\cite[Theorem~10.2]{Laurent-Schroer-2024}} or {\cite[Theorem~5.4]{schroer_albanese_2024}}]
   Let $X$ be a proper variety over $k$ with $H^0(X,\mathcal O_X) = k$.
-  Then there exists a {\em para-abelian variety} $\Alb_{X/k}$ over $k$ (by which we mean that $\Alb_{X/k} \times_k \bar k$ admits an abelian variety structure) and a morphism $\alb_{X/k}\colon X\to \Alb_{X/k}$ verifying the following universal property:
+  Then there exist a {\em para-abelian variety} $\Alb_{X/k}$ over $k$ (by which we mean that $\Alb_{X/k} \times_k \bar k$ admits an abelian variety structure) and a morphism $\alb_{X/k}\colon X\to \Alb_{X/k}$ satisfying the following universal property:
   \begin{itemize}
     \item for every para-abelian variety $A$ and every morphism $g\colon X\to A$, there exists a unique morphism $\phi\colon \Alb_{X/k}\to A$ such that $g = \phi \circ \alb_{X/k}$.
   \end{itemize}
 \end{proposition}
 
 Every para-abelian variety carries a canonical simply transitive action of an abelian variety.
-If $k$ is separably closed, then $\Alb_{X/k}$ has a $k$-point, hence it is an abelian variety.
+If $k$ is separably closed, then $\Alb_{X/k}$ has a $k$-point, so it is an abelian variety.
 
 \begin{lemma}\label{prop:Alb-eq-dim}%
   Let $X$ be a proper variety over $k$ with $H^0(X,\mathcal O_X) = k$.
@@ -758,15 +824,17 @@ If $k$ is separably closed, then $\Alb_{X/k}$ has a $k$-point, hence it is an ab
   (2)
   Set $k_1 = k^{1/p}$.
   We have $H^0(Y,\mathcal O_{Y}) = k_1$, and thus the Albanese variety $\Alb_{Y/k_1}$ exists.
-  Consider the following commutative diagram \[
+  Consider the following commutative diagram.
+  \[
     \begin{tikzcd}[row sep = large]
       X^{\frac1p} \ar[rrrr,bend left=15,"F_X"]\rar{g}\dar{\alb_{X^{\frac1p}/k_1}} & Y \rar{\nu}\dar{\alb_{Y/k_1}} & X_{k_1} \ar[rr]\dar{\alb_{X_{k_1}/k_1}}\ar[dr,"(\alb_{X/k})_{k_1}"] && X \dar \\
       \Alb_{X^{\frac1p}/k_1}\rar{g'} & \Alb_{Y/k_1} \rar{\nu'} & \Alb_{X_{k_1}/k_1} \rar{u} & \Alb_{X/k} \otimes_k k_1 \ar[r] & \Alb_{X/k}
     \end{tikzcd}
   \]
   % functoriality of Alb: or \cite[Proposition~5.5]{schroer_albanese_2024}
-  where $X^{\frac1p}$ denotes $X$ regarded as a $k_1$-scheme through the isomorphism $k_1\to k$, $a\mapsto a^p$, the morphisms $g'$ and $\nu'$ are induced by the functoriality of $\Alb$ (\cite[Corollary~10.4]{Laurent-Schroer-2024}), and $u$ is induced by the universal property of $\Alb_{X_{k_1}/k_1}$.
-  By the uniqueness of $\Alb$ (\cite[Corollary~10.4]{Laurent-Schroer-2024}), the composition of the second line in the above diagram is the absolute Frobenius of $\Alb_{X/k}$, which is a homeomorphism.
+  Here $X^{\frac1p}$ denotes $X$ regarded as a $k_1$-scheme through the isomorphism $k_1\to k$, $a\mapsto a^p$.
+  The morphisms $g'$ and $\nu'$ are induced by the functoriality of $\Alb$ (\cite[Corollary~10.4]{Laurent-Schroer-2024}), and $u$ is induced by the universal property of $\Alb_{X_{k_1}/k_1}$.
+  By the uniqueness of $\Alb$ (\cite[Corollary~10.4]{Laurent-Schroer-2024}), the composite along the second row of the diagram is the absolute Frobenius of $\Alb_{X/k}$, which is a homeomorphism.
   Hence $g'$ has finite fibers.
   Since $g$ is surjective and $\alb_{Y/k_1}\circ g=g'\circ\alb_{X^{\frac1p}/k_1}$, the image of $g'$ contains $\alb_{Y/k_1}(Y)$, which generates $\Alb_{Y/k_1}$, so $g'$ is surjective.
   Therefore $\dim\Alb_{Y/k_1}=\dim\Alb_{X^{\frac1p}/k_1}=\dim\Alb_{X/k}$.
@@ -787,7 +855,7 @@ Over an algebraically closed field, the following result was proved for smooth v
   Since $-K_X$ is nef, this implies that $\mathfrak C = 0$ and $K_Y \equiv \phi^*K_X \equiv 0$.
   Consequently, $X$ is geometrically normal and $Y \cong X\times_k \bar k$.
   Since $Y$ is of maximal Albanese dimension and $K_Y \equiv 0$, it follows from \cite[Proposition~2.3]{EP23} that $Y$ is isomorphic to an abelian variety.
-  Thus, $X$ is a para-abelian variety which is equivalent to the assertion.
+  Thus $X$ is a para-abelian variety, as required.
 \end{proof}
 
 \begin{lemma}\label{lemm:sur-second-fibration}
@@ -827,7 +895,7 @@ Over an algebraically closed field, the following result was proved for smooth v
       E_K &\xrightarrow{\sim}\Pic^0_{E_K/K}, & t &\longmapsto [\mathcal O_{E_{\overline K}}(t-0)].
     \end{aligned}
   \end{equation}
-  Let $E_K$ acts on $\Gamma\simeq\Pic^1_{\Gamma/K}$ by
+  Let $E_K$ act on $\Gamma\simeq\Pic^1_{\Gamma/K}$ by
   \begin{equation}\label{eq:action}
     t\cdot[L]=\bigl[L\otimes\alpha_{\overline K}^*\mathcal O_{E_{\overline K}}(t-0)\bigr],
     \qquad t\in E_K(\overline K).
@@ -888,7 +956,7 @@ Over an algebraically closed field, the following result was proved for smooth v
   This is a free diagonal action with quotient $X$.
 \end{proof}
 
-\section{Purely inseparable covers, foliations and torsors}\label{sec:inseparable-covers}
+\section{Purely inseparable covers and Mori fiber spaces}\label{sec:inseparable-covers}
 \subsection[Canonical divisors under purely inseparable base change]{Canonical divisors under purely inseparable base change}\label{sec:geo-non-normal-base-change}
 Let $X$ be a normal variety over $k$ such that $k$ is algebraically closed in $K(X)$.
 Following \cite[Definition~5.1]{tanaka_invariants_2021}, the \emph{Frobenius length of geometric non-normality} $\ell_F(X/k)$ is the least integer $n\geq0$ such that
@@ -902,18 +970,18 @@ This integer exists by \cite[Remark~5.2]{tanaka_invariants_2021}.
   Let $X$ be a normal projective variety over a field $k$ with $H^0(X,\mathcal O_X) = k$.
   Set either $\ell = k^{1/p}$ or $\ell = \bar k$.
   Let $Y := (X \times_k \ell)_{\mathrm{red}}^\nu$.
-  Then there exists an effective $\mathbb{Z}$-Weil divisor $\mathfrak C = \mathfrak M + \mathfrak F$ such that
+  Then there exists an effective $\mathbb{Z}$-Weil divisor $\mathfrak C = \mathfrak M + \mathfrak F$ such that 
   \begin{equation}\label{eq:WR1Y}
     -K_{Y/X} \sim (p-1) \mathfrak C ,
   \end{equation}
   where
   \begin{itemize}
     \item $\mathfrak C = 0$ if and only if $X$ is geometrically normal;
-    \item $\mathfrak{F}$ is supported on the conductor divisor of the normalization map $Y\to (X \times_k \ell)_{\mathrm{red}}$; and
+    \item $\mathfrak{F}$ is supported on the conductor divisor of the normalization map $Y\to (X \times_k \ell)_{\mathrm{red}}$; and 
     \item $\mathfrak M$ is a movable divisor, and $\mathfrak M\ne0$ if and only if $X$ is geometrically non-reduced.
   \end{itemize}
 \end{theorem}
-The original statement of \cite[Theorem~1.1]{ji_structure_2021} assumes that $k$ is a function field, but this assumption is unnecessary as noted in \cite[page~3917]{Das-Waldron-2022}.
+The original statement of \cite[Theorem~1.1]{ji_structure_2021} assumes that $k$ is a function field, but this assumption is unnecessary, as noted in \cite[page~3917]{Das-Waldron-2022}.
 
 \begin{construction}[MMP of the base change]\label{cons:MMP}
 Let $X$ be a regular projective $k$-surface with $H^0(X,\mathcal O_X)=k$, let $\ell$ be $k^{1/p}$ or $\bar k$, and let $\phi\colon Y:=(X\times_k\ell)_{\mathrm{red}}^\nu\to X$ be the natural morphism.
@@ -993,7 +1061,7 @@ and
 \end{equation}
 where $\mathscr Q$ is torsion-free by definition of saturation.
 The zero divisor of $\det(\iota)$ is the fixed divisor $\mathfrak F$ from Theorem~\ref{th:geonon-normal}; see \cite[Definition~3.2]{ji_structure_2021}.
-If $X\times_k\ell$ is reduced (equivalently, $\mathfrak M=0$), then $\mathscr G'=\operatorname{Der}_k(\ell)\otimes_\ell\mathcal O_Y\simeq\mathcal O_Y^{\oplus r}$, so $\mathfrak F$ is the zero divisor of $\det$ of the inclusion $\mathscr G\hookrightarrow\mathcal O_Y^{\oplus r}$; see \cite[Remark~3.3]{ji_structure_2021}.
+If $X\times_k\ell$ is reduced (equivalently, $\mathfrak M=0$), then $\mathscr G'=\operatorname{Der}_k(\ell)\otimes_\ell\mathcal O_Y\simeq\mathcal O_Y^{\oplus r}$, so $\mathfrak F$ is the zero divisor of the determinant of the inclusion $\mathscr G\hookrightarrow\mathcal O_Y^{\oplus r}$; see \cite[Remark~3.3]{ji_structure_2021}.
 
 To describe $\mathfrak M$, we keep track of how the fiber of $\mathscr G'$ inside $V:=\operatorname{Der}_k(\ell)$ varies with the point of $Y$.
 Put $q:=\operatorname{rank}\mathscr G$ and $s:=r-q=\operatorname{rank}\mathscr Q$.
@@ -1002,7 +1070,8 @@ At a general point $y\in Y$, the fiber of $\mathscr G'$ is a $q$-dimensional sub
   \gamma_0\colon Y\dashrightarrow\operatorname{Gr}(q,V)\hookrightarrow\mathbb P(\wedge^s V).
 \end{equation}
 We call $\gamma_0$ the Gauss map associated with $\mathscr G$, using the same notation for its composition with the Pl\"ucker embedding.
-Its domain is the open locus $U\subseteq Y$ where $\mathscr G'$ is a subbundle of $V\otimes_\ell\mathcal O_Y$, i.e.\ where $\mathscr Q$ is locally free, whose complement has codimension at least $2$ since $Y$ is normal and $\mathscr Q$ is torsion-free.
+Its domain is the open locus $U\subseteq Y$ where $\mathscr G'$ is a subbundle of $V\otimes_\ell\mathcal O_Y$, i.e.\ where $\mathscr Q$ is locally free.
+The complement of $U$ in $Y$ has codimension at least $2$ since $Y$ is normal and $\mathscr Q$ is torsion-free.
 Taking $s$-th exterior powers of $V\otimes_\ell\mathcal O_Y\twoheadrightarrow\mathscr Q$ gives a map $\wedge^s V\otimes_\ell\mathcal O_Y\to\det\mathscr Q$, which is surjective on $U$, where it is the pullback by $\gamma_0$ of $\wedge^s V\otimes\mathcal O\twoheadrightarrow\mathcal O(1)$.
 Hence the sections of $\det\mathscr Q$ coming from $\wedge^s V$ span the linear system $\mathcal M = \gamma_0^*|\mathcal O(1)|$, whose base locus is exactly $Y\setminus U$, of codimension at least $2$; in particular, $\mathcal M$ is movable.
 Moreover, $\det\mathscr G'\simeq(\det\mathscr Q)^\vee$ on $U$, hence on $Y$ by reflexivity.
@@ -1078,14 +1147,17 @@ Set
   Since $B$ is regular, the same criterion \cite[Tag~\href{https://stacks.math.columbia.edu/tag/07E5}{07E5}]{StacksProject} gives smoothness at $b$.
 
   \par\smallskip
-  \noindent\textup{(2)} Put $R=\mathcal O_{B,b}$ and $M=(g_*\mathcal L)_b$.
+  \noindent\textup{(2)}
+  Put $R=\mathcal O_{B,b}$ and let $W\subseteq\Der_{\mathbb F_p}(k)$ consist of derivations extending to $R$.
+  We first show that $k^W=k^p$.
+  Set $M=(g_*\mathcal L)_b$.
   Since $g$ is proper and dominant and $\mathcal L$ is torsion-free, $M$ is finite and torsion-free, hence free over the discrete valuation ring $R$.
   Let $t$ be a uniformizer of $R$ and define
   \[
     \alpha\colon V_{\mathscr G}\otimes_k R\longrightarrow M,\qquad
     s\otimes r\longmapsto r s_b,
   \]
-  where $s_b$ is the germ at $b$ of $s\in H^0(B,g_*\mathcal L)$.
+  where $s_b$ denotes the germ at $b$ of $s\in V_{\mathscr G}\subseteq H^0(X,\mathcal L)=H^0(B,g_*\mathcal L)$.
   The restriction map in \textup{(2)} factors as
   \[
     V_{\mathscr G}\otimes_k\kappa(b)
@@ -1093,51 +1165,59 @@ Set
     \longrightarrow H^0(X_b,\mathcal L|_{X_b}).
   \]
   Since the composite is injective by hypothesis, so is $\alpha\bmod t$.
-  In particular, $V_{\mathscr G}$ is finite-dimensional and some minor of $\alpha$ of size $\dim_k V_{\mathscr G}$ is a unit, so $\alpha$ is a split injection.
+  Hence some maximal minor of $\alpha$ is a unit in $R$, so $\alpha$ is a split injection.
 
-  Let $W\subseteq\Der_{\mathbb F_p}(k)$ be the $k$-subspace of derivations that extend to derivations of $R$.
-  We first show that $k^W=k^p$.
   For $a\in k\setminus k^p$, the equality $k\cap K(X)^{\mathscr G}=k^p$ gives $e_a\ne 0$.
-  Since $V_{\mathscr G}\ne 0$, the evaluations on $k$ span the generic dual of $\mathscr G$.
-  Thus we can complete $e_a$ to a basis $e_a,e_{b_2},\ldots,e_{b_q}$ with $b_2,\ldots,b_q\in k$.
-  Evaluating local sections of $\mathscr G$ on pullbacks of functions on $B$ gives a derivation
+  Let $\eta$ be the generic point of $X$.
+  By hypothesis, we may complete $e_a$ to a basis $e_a,e_{b_2},\ldots,e_{b_q}$ of $(\mathscr G^\vee)_\eta$ with $b_2,\ldots,b_q\in k$ and define the derivation
   \[
     D\colon R\longrightarrow M,\qquad
     u\longmapsto e_{g^*u}\wedge e_{b_2}\wedge\cdots\wedge e_{b_q}.
   \]
-  By construction $D(k)\subseteq V_{\mathscr G}$ and $D(a)\ne0$.
-  Choose a $k$-linear form $\lambda\colon V_{\mathscr G}\to k$ with $\lambda(D(a))=1$ and use the splitting to extend it to an $R$-linear form $M\to R$.
-  Composing with $D$ and restricting to $k$ gives an element of $W$ sending $a$ to $1$.
+  Identify $V_{\mathscr G}$ with its image in $M$ under $s\mapsto\alpha(s\otimes1)$.
+  Since $D(k)\subseteq V_{\mathscr G}$ and $D(a)\ne0$, choose a $k$-linear form $\lambda\colon V_{\mathscr G}\to k$ with $\lambda(D(a))=1$.
+  Choose a retraction $\rho$ of $\alpha$ and put
+  \[
+    \widetilde\lambda:=(\lambda\otimes_k\mathrm{id}_R)\circ\rho\colon M\to R.
+  \]
+  Thus $(\widetilde\lambda\circ D)|_k\in W$ sends $a$ to $1$, proving $k^W=k^p$.
 
-  Let $a_1,\ldots,a_n$ be distinct elements of a $p$-basis of $k$.
-  We claim that evaluation on these elements gives a surjection $W\to k^n$.
-  Let $d$ be its rank and $W_0$ its kernel.
+  Fix a $p$-basis $\mathcal B$ of $k$. For any finite subset $\{a_1,\ldots,a_n\}\subseteq\mathcal B$, we claim that the evaluation map
+  \[
+    \operatorname{ev}\colon W\longrightarrow k^n,\qquad
+    \partial\longmapsto\bigl(\partial(a_1),\ldots,\partial(a_n)\bigr)
+  \]
+  is surjective.
+  Set $d=\operatorname{rank}(\operatorname{ev})$ and $W_0=\ker(\operatorname{ev})$.
   After reordering, we may choose $\partial_1,\ldots,\partial_d\in W$ with $\partial_i(a_j)=\delta_{ij}$ for $1\le i,j\le d$.
   Thus $W_0$ consists of the elements of $W$ annihilating $a_1,\ldots,a_d$.
-  Since $W$ is closed under Lie brackets and $p$-th powers, evaluation on these $d$ elements gives
+  Evaluating on $a_1,\ldots,a_d$ gives
   \[
     [\partial_i,W_0]\subseteq W_0,\qquad
     [\partial_i,\partial_j]\in W_0,\qquad \partial_i^p\in W_0.
   \]
   Hence the $\partial_i$ preserve $E=k^{W_0}$ and act on it as commuting $p$-nilpotent derivations.
-  Set $E_0=E$ and $E_i=E_{i-1}\cap\ker\partial_i$.
-  Since the $\partial_i$ span $W$ modulo $W_0$, we have $E_d=k^W=k^p$.
-  On $E_{i-1}$, the map $\partial_i^{j-1}$ embeds $\ker\partial_i^j/\ker\partial_i^{j-1}$ into $E_i$ as an $E_i$-vector space for $1\le j\le p$.
-  Thus $[E_{i-1}:E_i]\le p$.
-  Since all the $a_j$ lie in $E$, we obtain
+  Since the $\partial_i$ span $W$ modulo $W_0$, their common kernel in $E$ is $k^W=k^p$.
+  For any $k^p$-linear endomorphism $T$ of a vector space $U$ with $T^p=0$, we have
   \[
-    p^n=[k^p(a_1,\ldots,a_n):k^p]\le [E:k^p]\le p^d,
+    \dim_{k^p}U\le p\dim_{k^p}\ker T,
   \]
-  proving $d=n$.
+  since $T^{j-1}$ embeds $\ker T^j/\ker T^{j-1}$ into $\ker T$ for $1\le j\le p$.
+  Set $U_0=E$ and $U_i=U_{i-1}\cap\ker\partial_i$. By commutativity, $\partial_i$ preserves $U_{i-1}$.
+  Applying the above bound successively gives
+  \[
+    p^n\le [E:k^p]\le p^d\dim_{k^p}U_d=p^d.
+  \]
+  Hence $d=n$.
 
-  Write $\kappa=\kappa(b)$.
-  Reducing extensions of the $\partial_i$ to $R$ modulo $\mathfrak m_b$ shows that the images of $da_1,\ldots,da_n$ remain linearly independent over $\kappa$.
-  Since every relation among the differentials of a $p$-basis involves only finitely many terms, the map
+  Finally, write $\kappa=\kappa(b)$. Since $R$ is regular, smoothness of $B$ over $k$ at $b$ follows from \cite[Tag~\href{https://stacks.math.columbia.edu/tag/07E5}{07E5}]{StacksProject} once we prove that the natural map
   \begin{equation}\label{eq:base-cotangent}
     \Omega_{k/\mathbb F_p}\otimes_k\kappa\longrightarrow\Omega_{R/\mathbb F_p}\otimes_R\kappa
   \end{equation}
   is injective.
-  As $R$ is regular, \cite[Tag~\href{https://stacks.math.columbia.edu/tag/07E5}{07E5}]{StacksProject} gives smoothness of $B$ over $k$ at $b$.
+  By surjectivity of $\operatorname{ev}$, choose $\partial_i\in W$ satisfying $\partial_i(a_j)=\delta_{ij}$.
+  Reducing their extensions to $R$ modulo $\mathfrak m_b$ gives linear forms on $\Omega_{R/\mathbb F_p}\otimes_R\kappa$ dual to the images of $da_1,\ldots,da_n$.
+  Since $\{a_1,\ldots,a_n\}\subseteq\mathcal B$ was arbitrary, \eqref{eq:base-cotangent} is injective.
 \end{proof}
 
 \subsection{\texorpdfstring{$\alpha_{\mathcal L}$}{alpha-L}-torsors}\label{sec:alpha-torsors}
@@ -1183,11 +1263,7 @@ Thus every class in the kernel of $F^*\colon H^1(X,\mathcal L)\to H^1(X,\mathcal
   sends $\sum_{j=0}^{p-1}b_jt_i^j$ to $b_{p-1}e_i^{1-p}$ on $U_i$.
   The pairing $(f,g)\mapsto q(fg)$ on $\pi_*\mathcal O_T$ is perfect, since its matrix in the basis $1,t_i,\ldots,t_i^{p-1}$ has ones on the antidiagonal and zeros elsewhere.
   If $X$ is Gorenstein, then so is $T$, since \eqref{eq:alpha-torsor-local} exhibits $T$ locally as a hypersurface in $\mathbb A^1_X$.
-  The perfect pairing induces an isomorphism of $\pi_*\mathcal O_T$-modules
-  \[
-    (\pi_*\mathcal O_T)^\vee\simeq\pi_*\mathcal O_T\otimes\mathcal L^{p-1}.
-  \]
-  The formula for $\omega_T$ now follows from finite duality.
+  The formula for $\omega_T$ follows from Lemma~\ref{lemm:perfect-pairing} with $\mathcal M=\mathcal L^{1-p}$.
 \end{proof}
 
 \begin{lemma}\label{lemm:torsor-height}
@@ -1209,15 +1285,94 @@ Thus every class in the kernel of $F^*\colon H^1(X,\mathcal L)\to H^1(X,\mathcal
   Thus $F_T$ factors through $T\to X\to X/\mathscr G$.
 \end{proof}
 
+Write $P_j(X) = \dim_k H^0(X,\mathcal O_X(jK_X))$ for the $j$-th plurigenus of a normal projective variety $X$ over $k$.
+We use the thickening exponent $\varepsilon(X;\ell/k)$ defined in \S\ref{sec:intersection-numbers}.
+
+\begin{proposition}\label{prop:canonical-torsor-height}
+  Let $X$ be a normal projective variety over an $F$-finite field $k$ with $H^0(X,\mathcal O_X) = k$.
+  Set $\ell = k^{1/p}$ and $Y = (X_\ell)_{\mathrm{red}}^\nu$, and let $Z$ be a regular projective $\ell$-model of $K(Y)$.
+  Let $m\ge1$ be an integer and $D$ an effective divisor on $Z$.
+  Set $\mathcal L = \mathcal O_Z(mK_Z-D)$.
+  Then every integral $\alpha_{\mathcal L}$-torsor $T\to Z$ satisfies $K(T)^p\subseteq K(X)$ if either of the following conditions holds.
+  \begin{enumerate}[label=\textup{(\arabic*)}]
+    \item $P_{pm}(X) < p^{\varepsilon(X;\ell/k)}$;
+    \item $X$ is geometrically non-normal and $K_X\equiv0$.
+  \end{enumerate}
+\end{proposition}
+\begin{proof}
+  \effrevision{Put $j = pm$ and suppose that $K(T)^p\not\subseteq K(X)$ for some such torsor.
+  We first show that $\mathfrak C+jK_Y$ is linearly equivalent to an effective divisor, where $\mathfrak C$ is as in Theorem~\ref{th:geonon-normal}.}
+
+  Let $\phi\colon Y\to X$ be the natural map and set $\mathscr G=T_{Y/X}$.
+  \effrevision{The birational map $Y\dashrightarrow Z$ is defined in codimension one by properness of $Z$, and $\phi_*\mathcal O_Y$ is locally free in codimension one since it is torsion-free.
+  As $\phi$ is finite and $X$ and $Y$ are normal, we may thus choose an open subset $V\subseteq X_{\mathrm{reg}}$ containing all codimension-one points of $X$ such that $U = \phi^{-1}(V)$ is regular, $\phi|_U$ is flat and $Y\dashrightarrow Z$ restricts to a morphism $h\colon U\to Z$.}
+  \[
+    \begin{tikzcd}[row sep=small]
+      && T\times_Z U \ar[r] \ar[d] \ar[rd,phantom,"\square"] & T \ar[d] \\
+      X & Y \ar[l,"\phi"'] & U \ar[l,hook'] \ar[r,"h"] & Z
+    \end{tikzcd}
+  \]
+  \effrevision{The pullback $T\times_Z U$ is integral with function field $K(T)$ since $h$ is birational and $T\to Z$ is flat.
+  Since $K(Y)^{\mathscr G} = K(X)$ and $D\ge0$, Lemma~\ref{lemm:torsor-height} gives a nonzero composite
+  \[
+    \mathscr G|_U\longrightarrow h^*\mathcal O_Z(jK_Z-pD)\hookrightarrow h^*\omega_Z^{\otimes j}.
+  \]}
+
+  \effrevision{To compare canonical bundles, choose a locally closed embedding $U\hookrightarrow\mathbb P^N_Z$ over $Z$ with conormal sheaf $\mathcal I/\mathcal I^2$.
+  This is a regular embedding of codimension $N$ since both schemes are regular.
+  The relative conormal map
+  \[
+    \mathcal I/\mathcal I^2\xrightarrow{d_{/Z}}\Omega_{\mathbb P^N_Z/Z}|_U
+  \]
+  is generically an isomorphism since $h$ is birational.
+  By adjunction, its determinant gives an injection $h^*\omega_Z\hookrightarrow\omega_U$.}
+
+  \effrevision{We thus obtain a nonzero map $\psi\colon\mathscr G|_U\to\omega_U^{\otimes j}$.
+  Since $K(Y) = K(X)\ell$, the evaluations $e_a(\partial) = \partial(a)$ for $a\in\ell$ span the generic dual of $\mathscr G$.
+  Taking the wedge of $\psi$ with $\operatorname{rank}\mathscr G-1$ suitably chosen evaluations gives a nonzero section of
+  \[
+    (\det\mathscr G)^\vee|_U\otimes\omega_U^{\otimes j}
+    \simeq\mathcal O_Y(\mathfrak C+jK_Y)|_U
+  \]
+  by \eqref{eq:foliation-chern-class}.
+  This section extends to $Y$ by reflexivity.}
+
+  \effrevision{By Theorem~\ref{th:geonon-normal},
+  \[
+    \mathfrak C+jK_Y\sim j\phi^*K_X-\bigl(j(p-1)-1\bigr)\mathfrak C.
+  \]
+  Under \textup{(2)}, we have $\mathfrak C>0$, so $j\phi^*K_X$ is linearly equivalent to a nonzero effective divisor, contradicting $K_X\equiv0$.}
+
+  \effrevision{To exclude \textup{(1)}, we use finite duality to bound $P_j(X)$ from below.
+  Since $j(p-1)-1\ge p-1$, the linear system
+  \[
+    \bigl|K_Y+(j-1)\phi^*K_X\bigr| = \bigl|j\phi^*K_X-(p-1)\mathfrak C\bigr|
+  \]
+  is nonempty.
+  Choose $d = [K(Y):K(X)]$ elements of $\ell$ forming a $K(X)$-basis of $K(Y)$.
+  By finite duality \eqref{eq:finite-duality} and evaluation on this basis, we obtain
+  \[
+    H^0\bigl(U,\omega_U\otimes\phi^*\omega_V^{\otimes(j-1)}\bigr)
+    \simeq \operatorname{Hom}_V(\phi_*\mathcal O_U,\omega_V^{\otimes j})
+    \hookrightarrow H^0(X,\mathcal O_X(jK_X))^{\oplus d}.
+  \]
+  Here we identify the canonical sheaves of $U$ over $k$ and $\ell$ by choosing a generator of $\operatorname{Hom}_k(\ell,k)$ over $\ell$.
+  The last map is injective since a homomorphism into a line bundle is determined at the generic point and sections extend across $X\setminus V$ by reflexivity.
+  The left-hand side is a nonzero $\ell$-vector space, so
+  \[
+    P_j(X)\ge \frac{[\ell:k]}{d} = p^{\varepsilon(X;\ell/k)}.\qedhere
+  \]}
+\end{proof}
+
 \subsection[Numerically trivial line bundles on del Pezzo surfaces]{Numerically trivial line bundles on del Pezzo surfaces}\label{sec:del-pezzo-mori-fiber-spaces}
 \begin{proposition}[{\cite[Theorem~4.1]{Bernasconi-Tanaka-22}}]\label{prop-ell_F-del-Pezzo}%
-  Let $X$ be a normal projective surface over $k$ such that $X$ has at worst canonical singularity and $-K_X$ is nef and big.
+  Let $X$ be a normal projective surface over $k$ such that $X$ has at worst canonical singularities and $-K_X$ is nef and big.
   Let $L\in\Pic_{\mathrm{num}=0}(X)$.
-  Then:
+  Then the following statements hold.
   \begin{itemize}
-    \item[\textup{(1)}] if $p\geq5$, then $L\sim0$;
-    \item[\textup{(2)}] if $p=3$, then $3L\sim0$;
-    \item[\textup{(3)}] if $p=2$, then $2^2L\sim0$.
+    \item[\textup{(1)}] If $p\geq5$, then $L\sim0$.
+    \item[\textup{(2)}] If $p=3$, then $3L\sim0$.
+    \item[\textup{(3)}] If $p=2$, then $2^2L\sim0$.
   \end{itemize}
 \end{proposition}
 
@@ -1255,7 +1410,7 @@ For regular del Pezzo surfaces, we will use the following refinements in charact
     \end{tikzcd}
   \]
   Let $R$ be the strict transform of a general ruling fiber or line on $S_{\min}$.
-  Since $R$ moves and its image misses the blowup centres, we have $E\cdot R\ge0$, $H\cdot R\ge1$, and $-K_S\cdot R\le3$.
+  Since $R$ moves and its image misses the blowup centers, we have $E\cdot R\ge0$, $H\cdot R\ge1$, and $-K_S\cdot R\le3$.
   Hence $pa\le na\le naH\cdot R\le -K_S\cdot R\le3$, a contradiction.
 \end{proof}
 
@@ -1293,6 +1448,121 @@ For regular del Pezzo surfaces, we will use the following refinements in charact
   By the same argument as in the proof of Proposition~\ref{prop:del-Pezzo-p3}, $f^*L\sim0$.
 \end{proof}
 
+\subsection{Conic bundles and the relative canonical divisor}\label{sec:conic-bundles}
+\begin{lemma}\label{lemm:conic-torsor}
+  Let $g\colon Z\to B$ be a Mori fiber space from a regular projective surface to a curve with $H^0(B,\mathcal O_B)=k$.
+  Suppose that the generic fiber $F$ is non-smooth.
+  Then $p=2$ and there exists an integral $\alpha_{\omega_{Z/B}}$-torsor $\pi\colon T\to Z$ such that
+  \[
+    \chi(\mathcal O_D)=\chi(\mathcal O_T)=K_Z\cdot K_{Z/B},
+  \]
+  where $T\to D\to B$ is the Stein factorization of $g\circ\pi$.
+  \effrevision{If $K_Z\cdot K_{Z/B}>0$, then $H^1(D,\mathcal O_D)=0$ and $\pi^*\Pic_{\mathrm{num}=0}(Z)=0$.}
+\end{lemma}
+\begin{proof}
+  Since $F$ is a regular non-smooth conic, we have $p=2$ and $F$ is defined by $z^2=ax^2+by^2$ for some $a,b\in K(B)$.
+  Put $\mathcal L=\omega_{Z/B}$.
+  By Proposition~\ref{prop:Mori-f-BT22}, every fiber is an integral conic.
+  For $j=1,2$, the restriction of $\mathcal L^{\otimes j}$ to each fiber has no nonzero sections and has first cohomology of dimension $2j-1$.
+  By cohomology and base change, $R^1g_*\mathcal L^{\otimes j}$ is locally free and
+  \[
+    H^1(Z,\mathcal L^{\otimes j})=H^0(B,R^1g_*\mathcal L^{\otimes j})
+    \hookrightarrow H^1(F,\omega_F^{\otimes j}).
+  \]
+  By adjunction, $\omega_F\simeq\mathcal O_F(-1)$.
+  For the affine cover $U_x=F\cap\{x\ne0\}$ and $U_y=F\cap\{y\ne0\}$, the \v{C}ech cocycle $z/(xy)$ represents a generator of $H^1(F,\omega_F)$.
+  Since $p=2$, its square is the coboundary
+  \[
+    \left(\frac{z}{xy}\right)^2
+    =\frac{a}{y^2}+\frac{b}{x^2}
+    =\delta\left(\frac{b}{x^2},\frac{a}{y^2}\right),
+  \]
+  where $\delta(s_x,s_y)=s_y-s_x$.
+  Thus Frobenius annihilates $H^1(Z,\mathcal L)\simeq H^0(B,\mathcal O_B)$, where the isomorphism is given by relative duality.
+  Hence the class $\xi\in H^1(Z,\mathcal L)$ corresponding to $1\in H^0(B,\mathcal O_B)$ lifts to a nontrivial $\alpha_{\mathcal L}$-torsor $\pi\colon T\to Z$.
+  By Lemma~\ref{lemm:alpha-torsor}, $T$ is integral and, since $p=2$, we have an exact sequence
+  \begin{equation}\label{eq:conic-torsor-sequence}
+    0\longrightarrow\mathcal O_Z\longrightarrow\pi_*\mathcal O_T
+    \longrightarrow\mathcal L^{-1}\longrightarrow0.
+  \end{equation}
+
+  \effrevision{The sheaves $\mathcal O_Z$ and $\mathcal L^{-1}$ have vanishing first cohomology on every conic fiber.
+  By cohomology and base change and \eqref{eq:conic-torsor-sequence}, $R^1(g\circ\pi)_*\mathcal O_T=0$.
+  Write $h\colon D\to B$ for the finite map in the Stein factorization.
+  Since $h_*\mathcal O_D=(g\circ\pi)_*\mathcal O_T$, Leray gives $\chi(\mathcal O_D)=\chi(\mathcal O_T)$.}
+  Since $\chi(\mathcal O_Z)=\chi(\mathcal O_B)=1-p_a(B)$, we have
+  $K_{Z/B}\cdot g^*K_B=-2\deg K_B=4\chi(\mathcal O_Z)$.
+  Thus Riemann--Roch gives
+  \[
+      \chi(\mathcal O_T)
+      =\chi(\mathcal O_Z)+\chi(\mathcal L^{-1})
+      =2\chi(\mathcal O_Z)+\tfrac12 K_{Z/B}\cdot(K_{Z/B}+K_Z)
+      =K_Z\cdot K_{Z/B}.
+  \]
+  \effrevision{If this is positive, then $[k_D:k](1-p_a(D))>0$ since $D$ is integral.
+  Thus $H^1(D,\mathcal O_D)=0$.
+  Every degree-zero line bundle on $D$ is then trivial by Riemann--Roch.
+  By Lemma~\ref{lemm:descent-div}\,\textup{(2)}, every numerically trivial line bundle on $Z$ comes from a degree-zero line bundle on $B$, hence pulls back trivially to $T$ via $D$.}
+\end{proof}
+
+We use Lemma~\ref{lemm:conic-torsor} to show when $K_Z\cdot K_{Z/B}>0$ forces $B$ to have geometric genus zero.
+\begin{lemma}\label{lemm:conic-intersection}
+  Let $g\colon Z\to B$ be a Mori fiber space from a regular projective surface to a curve over $k$.
+  Assume that $H^0(B,\mathcal O_B)=k$, $p_a(B)\ge1$ and $-K_Z$ is nef.
+  Then
+  \[
+    K_Z\cdot K_{Z/B}=K_Z^2+2\deg K_B\ge0,
+  \]
+  with equality if and only if $K_Z^2=0$ and $p_a(B)=1$.
+  If $K_Z\cdot K_{Z/B}>0$, then the generic conic is non-smooth and $B$ has geometric genus zero.
+\end{lemma}
+\begin{proof}
+  \effrevision{The identity follows from $K_{Z/B}=K_Z-g^*K_B$ and $K_Z\cdot g^*K_B=-2\deg K_B$.
+  Since $-K_Z$ is nef and $\deg K_B=2p_a(B)-2\ge0$, both summands are nonnegative, giving the equality criterion.}
+
+  \effrevision{Assume that $K_Z\cdot K_{Z/B}>0$.
+  Suppose the generic conic is smooth.
+  Descend $g$ to a surjective morphism $g_0\colon Z_0\to B_0$ of projective varieties over a finitely generated subfield $k_0\subseteq k$.
+  Regularity of $Z_0$ and $B_0$ and smoothness of the generic fiber of $g_0$ follow by faithfully flat descent.
+  By base change, $H^0(B_0,\mathcal O_{B_0})=k_0$, $-K_{Z_0}$ is nef, $\deg K_{B_0}=\deg K_B$ and $K_{Z_0}^2=K_Z^2$.
+  Since $k_0$ is $F$-finite and the geometric generic fiber of $g_0$ is strongly $F$-regular, Lemma~\ref{lemm:Ejiri-base-curve}\,\textup{(1)} applied to $g_0$ with zero boundary gives $\deg K_{B_0}\le0$, hence $\deg K_{B_0}=0$.
+  Thus $K_{Z_0}^2=K_Z\cdot K_{Z/B}>0$, so $-K_{Z_0}$ is nef and big.
+  Lemma~\ref{lemm:Ejiri-base-curve}\,\textup{(3)} then gives $\deg K_{B_0}<0$, a contradiction.}
+
+  \effrevision{Hence the generic conic is non-smooth, and Lemma~\ref{lemm:conic-torsor} gives a finite cover $D\to B$ with $H^1(D,\mathcal O_D)=0$.
+  The normalization sequence gives $H^1(D^\nu,\mathcal O_{D^\nu})=0$.
+  If $B$ had positive geometric genus, the composite $D^\nu\to B\to\Alb_{B/k}$ would be nonconstant by Lemma~\ref{prop:Alb-eq-dim}\,\textup{(3)}.
+  Since $(\Alb_{B/k})_{k_{D^\nu}}$ is para-abelian, $D^\nu$ would have maximal Albanese dimension over $k_{D^\nu}$.
+  Proposition~\ref{prop:GV0U} over $k_{D^\nu}$ would then make $D^\nu$ a smooth genus-one curve, a contradiction.}
+\end{proof}
+
+\begin{lemma}\label{lemm:ruled-equality}
+  Let $S$ be a regular projective surface with $H^0(S,\mathcal O_S)=k$.
+  Suppose that the $K_S$-MMP ends with a Mori fiber space $g\colon Z\to B$ over a curve $B$, and let $\epsilon\colon S\to Z$ be the induced contraction.
+  Assume that
+  \[
+    -K_S\equiv H+V,
+  \]
+  where $H$ is nef and effective and $V$ is effective and vertical over $B$.
+  Then $-K_Z$ is nef.
+  If $K_Z^2=0$, then $\epsilon$ is an isomorphism, $V=0$, $H^2=0$, and $Z$ contains no curve $E$ with $K_Z\cdot E=0$ and $E^2<0$.
+\end{lemma}
+\begin{proof}
+  \effrevision{Since $\epsilon$ and $g$ are contractions, $H^0(B,\mathcal O_B)=H^0(S,\mathcal O_S)=k$.
+  Pushing forward by $\epsilon$ gives $-K_Z\equiv\epsilon_*H+\epsilon_*V$.
+  The first summand is nef by the projection formula and the second is nef since the fibers of $g$ are integral by Proposition~\ref{prop:Mori-f-BT22}.}
+
+  \effrevision{Suppose that $K_Z^2=0$.
+  Intersecting with $-K_Z$ gives $(-K_Z)\cdot\epsilon_*V=0$.
+  Since $-K_Z$ has positive degree on every fiber of $g$, we have $\epsilon_*V=0$ and hence $(\epsilon_*H)^2=0$.}
+  \effrevision{Since $H$ is nef}, $0\le H^2\le(\epsilon_*H)^2=0$, so $H=\epsilon^*\epsilon_*H$ by negative definiteness.
+  Writing $K_S=\epsilon^*K_Z+E_\epsilon$ with $E_\epsilon\ge0$, we obtain $E_\epsilon+V\equiv0$.
+  Thus $\epsilon$ is an isomorphism \effrevision{and $V=0$}.
+
+  Since $\rho(Z)=2$, $K_Z^2=0$ and $K_Z\not\equiv0$, we have $K_Z^\perp=\mathbb R[K_Z]$.
+  \effrevision{Thus every curve $E$ on $Z$ with $K_Z\cdot E=0$ satisfies $E^2=0$.}
+\end{proof}
+
 \section{The geometrically normal case}\label{sec:caseA}
 \begin{proposition}\label{prop:geo-normal-alb}%
   Let $X$ be a regular projective surface over a field $k$ with $H^0(X,\mathcal O_X)=k$ and $K_X\equiv0$.
@@ -1305,22 +1575,15 @@ For regular del Pezzo surfaces, we will use the following refinements in charact
   \[
   \mu^*K_Y=K_{\widetilde Y}+\sum_i m_iE_i\equiv0, \quad\text{where the $E_i$ are the $\mu$-exceptional curves and } m_i\ge 0.
   \]
-  Recall that $\mu$ is \emph{crepant} if $K_{\widetilde Y}=\mu^*K_Y$, that is, if $m_i=0$ for all $i$.
-  Suppose that $\mu$ is not crepant, so that some $m_i>0$.
+  Suppose that $\mu$ is not crepant, so that $m_i>0$ for some $i$.
   Then $K_{\widetilde Y}$ is not pseudo-effective, so the MMP ends with a Mori fiber space $g\colon Z\to B$.
-  The resulting morphisms fit into the diagram as in Construction~\ref{cons:MMP}:
-  \[
-    \begin{tikzcd}
-      & \widetilde Y \ar[d,"\mu"'] \ar[r,"\epsilon"]
-        \ar[dr,"f"'] & Z \ar[d,"g"] \\
-      X & Y \ar[l,"\phi"'] & B \rlap{\,.}
-    \end{tikzcd}
-  \]
+  Let $\epsilon\colon\widetilde Y\to Z$ be the resulting contraction.
+
   If $\dim B=0$, then $Z$ is a smooth del Pezzo surface and hence rational, so $\widetilde Y$ is rational too.
   Suppose now that $\dim B=1$.
   After descending the resolution to $k^{1/p^n}$ for some $n$, we apply Lemma~\ref{lemm:height-n} to the relative Frobenius $X^{1/p^n}\to X_{k^{1/p^n}}$ to conclude that every $E_i$ is rational.
-  If $p_a(B)>0$, this implies that every $E_i$ is vertical over $B$, so pushing forward $K_{\widetilde Y}+\sum_i m_iE_i\equiv0$ along $\epsilon$ gives $K_Z+V\equiv0$ for some vertical divisor $V$, which contradicts the relative ampleness of $-K_Z$ over $B$.
-  Therefore $p_a(B)=0$, so $\widetilde Y$ is rational.
+  For a general fiber $F$ of $g\circ\epsilon$, we have $\sum_i m_i E_i\cdot F=-K_{\widetilde Y}\cdot F=2$.
+  Thus some rational curve $E_i$ dominates $B$, so $B$ is rational and hence so is $\widetilde Y$.
 \end{proof}
 
 \begin{proposition}\label{prop:geo-normal}
@@ -1333,46 +1596,45 @@ For regular del Pezzo surfaces, we will use the following refinements in charact
   Let $\mu\colon\widetilde Y\to Y$ be the minimal resolution.
   By Proposition~\ref{prop:geo-normal-alb}, either $\mu$ is crepant or $\widetilde Y$ is rational.
   If $\mu$ is crepant, then $K_{\widetilde Y} \equiv 0$, and it follows that $12 K_{\widetilde Y} \sim 0$ (\cite{BM-II,BM-III}).
-  In turn, we have $12 K_Y \sim 0$.
   If $\widetilde Y$ is rational, then $\mu^*K_Y\sim 0$, since a smooth rational surface has no nontrivial numerically trivial line bundles.
-  The equality $\mu_*\mathcal O_{\widetilde Y}=\mathcal O_Y$ and the projection formula then give $K_Y\sim 0$.
+  In either case $12\mu^*K_Y\sim0$.
+  Since $\mu_*\mathcal O_{\widetilde Y}=\mathcal O_Y$, the projection formula gives $12K_Y\sim0$ and even $K_Y\sim0$ in the rational case.
 \end{proof}
 
-The following lemma supplies the second fibration used in the proof of Theorem~\ref{thm:albanese-structure-intro}\,\textup{(2)}.
-\begin{lemma}\label{lemm:geo-normal-pencil}
-  Let $X$ be a regular, geometrically normal projective surface over a separably closed field $k$ of characteristic $p>0$, with $H^0(X,\mathcal O_X)=k$ and $K_X\equiv0$.
+We conclude this section by constructing a second fibration transverse to the Albanese morphism.
+\begin{proposition}\label{prop:geo-normal-pencil}
+  Let $X$ be a regular, geometrically normal projective surface over a separably closed field $k$ with $H^0(X,\mathcal O_X)=k$ and $K_X\equiv0$.
   If $\dim\alb_{X/k}(X)=1$, then $\dim\Alb_{X/k}=1$ and there is a fibration $h\colon X\to\mathbb P^1_k$ with smooth generic fiber of genus one such that $\alb_{X/k}$ does not factor through $h$.
-\end{lemma}
+\end{proposition}
 \begin{proof}
   Set $Y=X_{\bar k}$ and let $\mu\colon\widetilde Y\to Y$ be the minimal resolution.
-  By Lemma~\ref{prop:Alb-eq-dim}\,\textup{(1)}, the Albanese image of $Y$ is a curve, so $\widetilde Y$ is not rational.
-  Proposition~\ref{prop:geo-normal-alb} gives $K_{\widetilde Y}\equiv0$, so $\widetilde Y$ is abelian or (quasi-)bielliptic by the classification of surfaces \cite{BM-II,BM-III}.
-  Any $\mu$-exceptional curve would be a $(-2)$-curve by adjunction, and neither type contains such a curve \cite[\S2, proof of Theorem~3]{BM-II}.
-  Thus $\mu$ is an isomorphism, and the one-dimensional Albanese image forces $Y$ to be (quasi-)bielliptic.
-  In particular, $\dim\Alb_{X/k}=\dim\Alb_{Y/\bar k}=1$.
-  By \cite[\S2, Theorem~3]{BM-II}, there is an elliptic fibration $\bar h\colon Y\to\mathbb P^1_{\bar k}$ transverse to the Albanese fibration.
+  Since the Albanese image of $Y$ is a curve (Lemma~\ref{prop:Alb-eq-dim}\,\textup{(1)}), $\widetilde Y$ is not rational, so $K_{\widetilde Y}\equiv0$ by Proposition~\ref{prop:geo-normal-alb}.
+  Thus $\widetilde Y$ is abelian or (quasi-)bielliptic by \cite{BM-II,BM-III}.
+  Neither type contains a $(-2)$-curve \cite[\S2, proof of Theorem~3]{BM-II}, so $\mu$ is an isomorphism by adjunction.
+  Hence $Y$ is (quasi-)bielliptic, $\dim\Alb_{X/k}=1$, and $Y$ admits an elliptic fibration $\bar h\colon Y\to\mathbb P^1_{\bar k}$ transverse to its Albanese fibration \cite[\S2, Theorem~3]{BM-II}.
 
-  Since $k$ is separably closed, $\bar h$ is defined over $k^{1/q}$ for some $q = p^e$.
-  For the standard affine coordinate $t$ on $\mathbb P^1$, we have $(\bar h^*t)^q\in K(X)$, so the composite $Y \xrightarrow{\bar h} \mathbb P^1_{\bar k} \xrightarrow{F^e_{\mathbb P^1_{\bar k}/\bar k}} \mathbb P^1_{\bar k}$ descends to a morphism $g\colon X\to\mathbb P^1_k$.
-  Write $X\xrightarrow{h}B\xrightarrow{\pi}\mathbb P^1_k$ for the Stein factorization of $g$, which is preserved by flat base change.
-  The Stein factorization of $g_{\bar k}$ is $\bar h$ followed by the relative Frobenius.
-  Uniqueness of Stein factorization gives an isomorphism $\iota\colon B_{\bar k}\xrightarrow{\sim}\mathbb P^1_{\bar k}$.
-  Thus $B$ is a smooth genus zero curve.
-  Since $k$ is separably closed, $B$ has a $k$-point and hence $B\simeq\mathbb P^1_k$.
+  Since $k$ is separably closed, $\bar h$ descends to a morphism $h_0$ over $k^{1/q}$ for some $q=p^e$.
+  Let $h_0^{(q)}$ be its base change along $k^{1/q}\to k$, $a\mapsto a^q$, and consider the composite
+  \[
+    g\colon X\xrightarrow{F^e_{X/k}}X^{(q)}\xrightarrow{h_0^{(q)}}\mathbb P^1_k.
+  \]
+  By functoriality of relative Frobenius, $g_{\bar k}=F^e_{\mathbb P^1_{\bar k}/\bar k}\circ\bar h$.
+  Since Stein factorization commutes with field extension, the first map in the Stein factorization $X\xrightarrow{h}B\to\mathbb P^1_k$ of $g$ recovers $\bar h$ over $\bar k$.
+  Thus $B$ is a smooth genus-zero curve, hence $B\simeq\mathbb P^1_k$ since $k$ is separably closed.
   The map $\alb_{X/k}$ does not factor through $h$ since $\bar h$ is transverse to the Albanese fibration.
 \end{proof}
 
 \section{Albanese fibrations and effective nonvanishing}\label{sec:caseB}\label{sec:caseB-proof}%
-We devote this section to the proof of the following proposition.
+In this section we prove the following proposition.
 
 \begin{proposition}\label{prop:a_X-surjective}%
   Let $X$ be a regular, geometrically non-normal, projective surface over $k$ such that $H^0(X,\mathcal O_X) = k$, $K_X \equiv 0$ and $\dim \Alb_{X/k} > 0$.
-  Then:
+  Then the following statements hold.
   \begin{itemize}
-    \item[\textup{(1)}] $p=2$ or $3$;
-    \item[\textup{(2)}] $6K_X \sim 0$ if $p=3$, and $12K_X \sim 0$ if $p=2$;
-    \item[\textup{(3)}] $\dim \Alb_{X/k} = 1$, and the Albanese morphism $\alb_{X/k}\colon X\to\Alb_{X/k}$ is a fibration; and
-    \item[\textup{(4)}] after a finite separable field extension $k'/k$ and a choice of origin $0$ on $E:=(\Alb_{X/k})_{k'}$, there exists an integer $n\geq1$ such that
+    \item[\textup{(1)}] $p=2$ or $3$.
+    \item[\textup{(2)}] $6K_X \sim 0$ if $p=3$, and $12K_X \sim 0$ if $p=2$.
+    \item[\textup{(3)}] $\dim \Alb_{X/k} = 1$, and the Albanese morphism $\alb_{X/k}\colon X\to\Alb_{X/k}$ is a fibration.
+    \item[\textup{(4)}] After a finite separable field extension $k'/k$ and a choice of origin $0$ on $E:=(\Alb_{X/k})_{k'}$, there exists an integer $n\geq1$ such that
       \[
         X_{k'}\simeq(E\times_{k'}C)/E[n],
         \qquad C:=(\alb_{X/k})_{k'}^{-1}(0),
@@ -1381,9 +1643,9 @@ We devote this section to the proof of the following proposition.
   \end{itemize}
 \end{proposition}
 
-We begin the proof with the following reductions and notation.
-First, we may assume, without loss of generality, that $k$ is $F$-finite and separably closed.
+We may assume that $k$ is $F$-finite and separably closed.
 Set $k_1:=k^{1/p}$ and $X_1:=(X\times_k k_1)_{\mathrm{red}}^\nu$, and let $\phi\colon X_1\to X$ be the natural morphism.
+Since $\phi$ is purely inseparable of height one and $X$ is regular, $X_1$ is $\mathbb Q$-factorial by Lemma~\ref{lemma-finite-Cartier}\,\textup{(3)}.
 Since $X$ is geometrically non-normal, it is not para-abelian, so $\dim\alb_{X/k}(X)\ne2$ by Proposition~\ref{prop:GV0U}, and hence $\dim\alb_{X/k}(X)=1$.
 By \cite[Theorem~1.1]{tanaka_abundance_2020}, we have $K_X\simQ0$.
 By Theorem~\ref{th:geonon-normal}, there is an effective divisor $\mathfrak C>0$ such that
@@ -1400,51 +1662,49 @@ As in Construction~\ref{cons:MMP}, the MMP on the minimal resolution $\widetilde
   \end{tikzcd}
 \end{equation}
 We have $k_{X_1}=k_{\widetilde X_1}=k_Z=k_{B_1}=k_1$.
-By Lemma~\ref{lemm:height-n} and Proposition~\ref{prop:Mori-f-BT22}, the exceptional curves of $\mu$ and $\epsilon$, as well as the fibers of $g$, have trivial Albanese image.
-Hence the Albanese morphism of $X_1$ factors as
+Since every $(-1)$-curve has trivial Albanese image, $\alb_{X_1/k_1}\circ\mu$ descends through the successive contractions in $\epsilon$ to $Z$.
+Its image is again a curve by the proof of Lemma~\ref{prop:Alb-eq-dim}\,\textup{(2)}, so $\rho(Z)\ge2$.
+Thus $B_1$ is a curve, and every fiber of $g$ is a conic by Proposition~\ref{prop:Mori-f-BT22}.
+Since these fibers have trivial Albanese image, the map from $Z$ factors through $B_1$.
+The induced map $B_1\to\Alb_{X_1/k_1}$ is finite, so $g\circ\epsilon$ contracts every $\mu$-exceptional curve and descends to $X_1$.
+We obtain the factorization
 \[
   X_1\xrightarrow{f_1}B_1\longrightarrow\Alb_{X_1/k_1}.
 \]
 Since the Albanese morphism is nonconstant, it follows that $p_a(B_1)>0$.
-Let $X\to B_0\to\Alb_{X/k}$ be the Stein factorization of $\alb_{X/k}$. Then we have the following commutative diagram
+Let $X\to B_0\to\Alb_{X/k}$ be the Stein factorization of $\alb_{X/k}$.
+Then we have the following commutative diagram
 \[
   \begin{tikzcd}
     X_1 \ar[r,"f_1"] \ar[d,"\phi"'] & B_1 \ar[r] \ar[d] & \Alb_{X_1/k_1} \ar[d] \\
     X \ar[r] & B_0 \ar[r] & \Alb_{X/k}\rlap{\,.}
   \end{tikzcd}
 \]
-Let $F$ be the generic fiber of $f_1$. It is a regular projective curve over $k_F:=K(B_1)$.
+Let $F$ be the generic fiber of $f_1$.
+It is a regular projective curve over $k_F:=K(B_1)$.
 Since $F$ is isomorphic to the generic fiber of $g$, it is an integral conic over $k_F$ by Proposition~\ref{prop:Mori-f-BT22}.
 Restricting \eqref{eq:canonical-caseB} to $F$ and applying the adjunction formula, we obtain
 \begin{equation}\label{eq:adjunction-F}
   0=\deg_{k_F}K_F+(p-1)\mathfrak C\cdot_{k_F}F =-2+(p-1)\mathfrak C\cdot_{k_F}F.
 \end{equation}
-Thus $p=2$ or $3$, which proves Proposition~\ref{prop:a_X-surjective}\,(1).  Moreover, one of the following holds:
-\begin{itemize}
-  \item[(a)] $\mathfrak C$ has a component $C_1$  satisfying
-    $C_1\cdot_{k_F}F=1$;
-  \item[(b)] $p=2$ and the horizontal part of $\mathfrak C$ is an
-    irreducible curve $C_1$ satisfying $C_1\cdot_{k_F}F=2$.
-\end{itemize}
-In Case~(a), the induced morphism $\sigma\colon C_1\to B_1$ is birational and we can write
-\begin{equation}\label{eq:boundary-case-a}
-  (p-1)\mathfrak C=C_1+C_1'+\mathfrak C_v,
-\end{equation}
-where $\mathfrak C_v$ is the vertical part and $C_1+C_1'$ is the horizontal part (possibly with
-$C_1'=C_1$).  In Case~(b), the induced morphism $\sigma\colon C_1\to B_1$ is of degree two and we write
-$\mathfrak C=C_1+\mathfrak C_v$.
+Thus $p-1$ divides $2$, so $p=2$ or $3$, proving Proposition~\ref{prop:a_X-surjective}\,\textup{(1)}.
 
+Equation~\eqref{eq:adjunction-F} also shows that $\mathfrak C$ has a horizontal component.
+Let $C_1$ be any horizontal prime component of $\mathfrak C$, let $\mathfrak C_v$ be the vertical part of $\mathfrak C$, and set $\sigma=f_1|_{C_1}$.
 Denote by $C_0$ the image of $C_1$ in $X$.
 Since $\phi$ is a homeomorphism, $\phi^*C_0=\alpha C_1$ for some integer $\alpha\geq1$.
 
 \begin{lemma}\label{lemm:C1^2}
-  Under the notation above:
+  With the notation above, the following statements hold.
   \begin{itemize}
     \item[\textup{(i)}] $C_1$ is smooth over $k_{C_1}:=H^0(C_1,\mathcal O_{C_1})$ with $p_a(C_1)=1$, and $C_1\cdot\mathfrak C_v=0$.
-      In Case~(a), $\sigma$ is an isomorphism and $k_{C_1}=k_1$.
-    \item[\textup{(ii)}] $C_1^2=0$ and $C_1$ is semi-ample.
+      If $\deg\sigma=1$, $\sigma$ is an isomorphism and $k_{C_1}=k_1$.
+    \item[\textup{(ii)}] Both $C_0$ and $C_1$ are semi-ample and satisfy $C_0^2=C_1^2=0$.
+    \item[\textup{(iii)}] We have $X_1=\widetilde X_1=Z$, $\mathfrak C_v=0$, and $B_1$ is smooth of genus one.
+      The horizontal components of $\mathfrak C$ are pairwise disjoint.
   \end{itemize}
 \end{lemma}
+
 \begin{proof}
   First, we claim that $C_1^2\geq0$. Otherwise $C_0^2<0$ (Corollary~\ref{cor:self-intersection-insep}), and restricting $K_X+C_0\equiv C_0$ to $C_0^\nu$ and applying the adjunction formula would then give
   \[
@@ -1455,131 +1715,51 @@ Since $\phi$ is a homeomorphism, $\phi^*C_0=\alpha C_1$ for some integer $\alpha
 
   Restricting \eqref{eq:canonical-caseB} to $C_1^\nu$ and applying the adjunction formula, we obtain
   \[
-  K_{C_1^\nu}+C_1'|_{C_1^\nu}+\mathfrak C_v|_{C_1^\nu}
-  +\operatorname{Diff}_{C_1^\nu}\simQ0 ~\text{in Case~(a)},
+    \effrevision{0=\deg_{k_1}K_{C_1^\nu}+\deg_{k_1}\operatorname{Diff}_{C_1^\nu}
+       +((p-1)\mathfrak C-C_1)\cdot C_1.}
   \]
-  and 
-  \[
-  K_{C_1^\nu}+\mathfrak C_v|_{C_1^\nu}
-  +\operatorname{Diff}_{C_1^\nu}\simQ0  ~\text{in Case~(b)}.
-  \]
-  Since $C_1$ dominates $B_1$, it follows that $\deg K_{C_1^\nu}\geq0$. All the other terms in the above equalities have non-negative degrees.
-  In either case, we conclude that
+  Since $C_1$ dominates $B_1$, it follows that $\deg K_{C_1^\nu}\geq0$. \effrevision{The remaining terms are nonnegative since $(p-1)\mathfrak C-C_1$ is effective and $C_1^2\ge0$.}
+  \effrevision{We} conclude that
   \[
     \deg K_{C_1^\nu}=0,\qquad \operatorname{Diff}_{C_1^\nu}=0,
-    \qquad C_1\cdot\mathfrak C_v=0,
+    \qquad C_1\cdot\mathfrak C_v=0.
   \]
-  and $C_1'\cdot C_1=0$ in case (a).
 
   By Proposition~\ref{prop:adj}, $\operatorname{Diff}_{C_1^\nu}=0$ implies that $C_1$ is regular and that $X_1$ is regular along $C_1$.
   Since the composite $C_1\to B_1\to\Alb_{X_1/k_1}$ is nonconstant and $\deg K_{C_1^\nu}=0$, it follows that $C_1$ is smooth over $k_{C_1}$.
-  In Case~(a), since $C_1$ and $B_1$ are normal, the finite birational morphism $\sigma\colon C_1\to B_1$ is an isomorphism, so $k_{C_1}\simeq H^0(B_1,\mathcal O_{B_1})=k_1$, which completes the proof of (i).
+  \effrevision{Suppose $\deg\sigma=1$.} Since $C_1$ and $B_1$ are normal, the finite birational morphism $\sigma\colon C_1\to B_1$ is an isomorphism, so $k_{C_1}\simeq H^0(B_1,\mathcal O_{B_1})=k_1$.
 
   \smallskip
-  Next, we prove (ii).
-  We first deal with Case~(a). If $C_1'=C_1$, then $C_1^2= C_1'\cdot C_1=0$.
+  \effrevision{Consequently each strict transform of a horizontal component is nef, since $\mu$ is an isomorphism along it.
+  All $\mu$-exceptional curves are vertical since $g\circ\epsilon=f_1\circ\mu$.
+  Taking $H$ to be the horizontal part of the boundary in \eqref{eq:JJXM}, we obtain the nefness of $-K_Z$ by Lemma~\ref{lemm:ruled-equality}.}
+  \effrevision{Since $B_1$ maps nontrivially to an abelian variety, its geometric genus is positive.
+  Lemma~\ref{lemm:conic-intersection} therefore gives $K_Z^2=0$ and $p_a(B_1)=1$.
+  Lemma~\ref{lemm:ruled-equality} now gives $\widetilde X_1=Z$, $\mathfrak C_v=0$ and $H^2=0$.
+  For any $\mu$-exceptional curve $E$, minimality of $\mu$ and nefness of $-K_Z$ would give $K_Z\cdot E=0$.
+  The same lemma rules this out since $E^2<0$.
+  Hence $X_1=Z$.
+  Proposition~\ref{prop:GV0U} gives smoothness of $B_1$.
+  Since the components of $H$ are nef and $H^2=0$, they have square zero and are pairwise disjoint.}
+
   Thus the image $C_0$ of $C_1$ on $X$ also satisfies $C_0^2=0$.
   Since $K_X\simQ0$, the adjunction formula gives
   \[
-   0\simQ (K_X+C_0)|_{C_0^\nu}\simQ K_{C_0^\nu}+\operatorname{Diff}_{C_0^\nu}.
+   \effrevision{0=(K_X+C_0)\cdot C_0=\deg K_{C_0^\nu}+\deg\operatorname{Diff}_{C_0^\nu}.}
   \]
   Since $\deg K_{C_0^\nu}\ge 0$, this implies that $\operatorname{Diff}_{C_0^\nu}=0$, $C_0$ is regular, and $(K_X+C_0)|_{C_0}\sim K_{C_0}\sim0$.
   Since $K_X\simQ0$, we have $C_0|_{C_0}\simQ0$ and $K_{X}\cdot C_0=0$.
   It follows from Proposition~\ref{prop:tanaka-abun-3.1} that $C_0$ is semi-ample.
   Since $\phi^*C_0 = \alpha C_1$, the curve $C_1$ is semi-ample as well.
-
-  If $C_1'\neq C_1$, we have $C_1\cdot C_1'=0$.
-  We have shown that $C_1^2\geq0$, and the same argument gives $C_1'^2\geq0$.
-  By the Hodge index theorem, $C_1^2=C_1'^2=0$.
-  The argument above then shows that both $C_1$ and $C_1'$ are semi-ample.
-  
-  \smallskip
-  We next deal with Case~(b).
-  As in Case~(a), it suffices to show that $C_1^2=0$.
-  We take the base change
-  \begin{equation}\label{eq:KN13}
-    \begin{tikzcd}
-      X_2:=X_1\times_{B_1}C_1 \ar[r,"\phi_2"] \ar[d,"f_2"']
-        & X_1 \ar[d,"f_1"]\\
-      B_2:=C_1 \ar[r,"\sigma"'] & B_1.
-    \end{tikzcd}
-  \end{equation}
-  The fiber product $X_2$ is integral since $K(B_1)$ is algebraically closed in $K(X_1)$ and $\sigma$ is either separable of purely inseparable of degree $p=2$ (see \cite[Lemma~3.3]{tanaka_behavior_2018}).
-  If $\sigma$ is separable, the pullback of $C_1$ is $C_2+C_2'$, and the induced morphism $C_2\to B_2$ is birational.
-
-  Suppose first that $\sigma$ is separable.
-  Then $k_{C_1}=k_1$ since $k_1$ is separably closed.
-  The Riemann--Hurwitz formula (Lemma~\ref{lemma-canonical-curve-comparison}) gives $K_{C_1}\sim\sigma^*K_{B_1}+R$ with $R\geq0$.
-  As $\deg K_{C_1}=0$ and $\deg K_{B_1}\geq0$, we get $R=0$ and $p_a(B_1)=1$.
-  Hence $\sigma$ is an \'etale double cover and $K_{B_1}\sim0$.
-  It follows that $\phi_2$ is \'etale, so $X_2$ is normal, and that
-    \[
-      K_{X_2}+C_2+C_2'+\phi_2^*\mathfrak C_v\sim\phi_2^*(K_{X_1}+C_1+\mathfrak C_v)\simQ0.
-    \]
-  Restricting to $C_2$ and applying the adjunction formula, we obtain \[
-    K_{C_2}+C_2'|_{C_2}+\phi_2^*\mathfrak C_v|_{C_2}\simQ0.
-  \]
-  Since $C_2\simeq B_2=C_1$ has arithmetic genus one, $\deg K_{C_2}=0$. As $\phi_2^*\mathfrak C_v$ is $f_2$-vertical, we have $\phi_2^*\mathfrak C_v|_{C_2}\ge 0$. 
-  Therefore, we have $C_2\cdot C_2'=0$.
-  Let $\iota$ be the nontrivial automorphism of $C_1$ over $B_1$.
-  Then $\mathrm{id}_{X_1}\times\iota$ is an automorphism of $X_2$ exchanging $C_2$ and $C_2'$, so $C_2^2=C_2'^2$.
-  Since $2C_1^2=(\phi_2^*C_1)^2=(C_2+C_2')^2=2C_2^2$, we get $C_2^2=C_1^2\geq0$, and the Hodge index theorem gives $C_2^2=0$.
-  Hence $C_1^2=0$.
-
-  Suppose now that $\sigma$ is inseparable.
-  Let $\nu\colon X_2^\nu\to X_2$ be the normalization.
-  The surface $X_2$ is Gorenstein in codimension one, where we have
-  \[
-    K_{X_2}\sim\phi_2^*K_{X_1}+f_2^*(K_{C_1}-\sigma^*K_{B_1}).
-  \]
-  The conductor formula, applied in codimension one, gives $K_{X_2^\nu}+\mathfrak D\sim\nu^*K_{X_2}$, where $\mathfrak D\geq0$ is the conductor divisor of $\nu$.
-  Write $\nu^*\phi_2^*C_1=mC_2$ and $\mathfrak D=dC_2+\mathfrak D'$ with $C_2\not\subset\Supp\mathfrak D'$.
-  As $K_{C_1}\sim0$ and $K_{X_1}\simQ-C_1-\mathfrak C_v$, we get
-  \begin{equation}\label{eq:caseB-insep}
-    (K_{X_2^\nu}+C_2)+(m+d-1)C_2+\mathfrak D'+\nu^*\phi_2^*\mathfrak C_v+\nu^*f_2^*\sigma^*K_{B_1}\simQ0.
-  \end{equation}
-  The coefficient $m+d-1$ is positive.
-  Indeed, $m\ge1$, and if $d=0$, then $X_2$ is normal at the generic point of $\nu(C_2)$.
-  The non-reduced scheme-theoretic preimage $X_2\times_{X_1}C_1=C_1\times_{B_1}C_1$ then forces $m\ge2$.
-  Restricting \eqref{eq:caseB-insep} to $C_2^\nu$ and applying the adjunction formula, we obtain
-  \[
-    K_{C_2^\nu}+\operatorname{Diff}_{C_2^\nu}+(m+d-1)C_2|_{C_2^\nu}+(\mathfrak D'+\nu^*\phi_2^*\mathfrak C_v+\nu^*f_2^*\sigma^*K_{B_1})|_{C_2^\nu}\simQ0.
-  \]
-  Every term has nonnegative degree, since $C_2^\nu$ has nontrivial Albanese morphism, $m^2C_2^2=2C_1^2\geq0$, $\nu^*\phi_2^*\mathfrak C_v$ is vertical over $B_2$, and $p_a(B_1)>0$.
-  Hence $C_2^2=0$, so $C_1^2=0$.
-  This completes the proof.
 \end{proof}
-
-\begin{proposition}\label{prop:caseB-regularity}%
-  With the notation above, the surface $X_1$ is regular and $\mathfrak C_v=0$.
-\end{proposition}
-\begin{proof}
-  Let $h_1\colon X_1\to D_1$ be the fibration induced by the semi-ample divisor $C_1$ from Lemma~\ref{lemm:C1^2}\,\textup{(ii)}.
-  Let $G$ be an arbitrary fiber of $h_1$. Since $G\equiv rC_1$ for some $r>0$ and $C_1\cdot F>0$, we may write $G=nT+G'$, where $T$ is an $f_1$-horizontal prime divisor and $G'$ is an effective divisor such that $T\not\subset\Supp G'$.
-  We also write $(p-1)\mathfrak C=bT+\mathfrak D$, with $T\not\subset\operatorname{Supp}\mathfrak D$ and $b\ge0$.
-  
-  Since $G|_{T^\nu}\sim 0$ and $\phi^*K_X\simQ 0$, we have \[0\simQ (\phi^*K_X+G)|_{T^\nu}=(K_{X_1}+(p-1)\mathfrak C+G)|_{T^\nu}=(K_{X_1}+T+(n+b-1)T+\mathfrak D+G')|_{T^\nu}.\] Applying the adjunction formula, we obtain
-  \begin{equation}\label{eq:adj-X1-reg}
-    0\simQ K_{T^\nu}+\operatorname{Diff}_{T^\nu} +(n+b-1)T|_{T^\nu}+(\mathfrak D+G')|_{T^\nu}.
-  \end{equation}
-  The argument proving $C_1^2\ge 0$ in Lemma~\ref{lemm:C1^2} also gives $T^2\geq0$.
-  Therefore, all the terms in \eqref{eq:adj-X1-reg} have nonnegative degrees. We conclude that
-  $\operatorname{Diff}_{T^\nu}=0$ and $G'\cdot T=0$.  Since the fiber $G$ is connected, it follows from $G'\cdot T=0$ that $G'=0$. Hence, every fiber of $h_1$ has irreducible support. By Proposition~\ref{prop:adj}, $\operatorname{Diff}_{T^\nu}=0$ implies that $X_1$ is regular along $T$.
-  Since $G$ was an arbitrary fiber and the fibers of $h_1$ cover $X_1$, the surface $X_1$ is regular. 
-  
-  Finally, it remains to show that $\mathfrak C_v=0$. Suppose, to the contrary, that $\mathfrak C_v\neq 0$. 
-  Since $C_1$ is semi-ample and its induced fibration $h_1$ has irreducible fibers, $C_1\cdot \mathfrak C_v=0$ implies that $\mathfrak C_v$ is numerically equivalent to $mC_1$ for some $m>0$. Then $\mathfrak C_v\cdot F=mC_1\cdot F>0$, contradicting $\mathfrak C_v \cdot F=0$. 
-\end{proof}
-
-
 
 \begin{lemma}\label{lemm:caseB-normal-bundle}%
-  In Case~(a), suppose that $\mathfrak C=mC_1$ for some positive integer $m$, and put $N:=\mathcal O_{C_1}(C_1)$.
+  \effrevision{Suppose that $\deg\sigma=1$ and} $\mathfrak C=mC_1$ for some positive integer $m$, and put $N:=\mathcal O_{C_1}(C_1)$.
   Then either $N^{\otimes m}\simeq\mathcal O_{C_1}$ or $N^{\otimes(m+1)}\simeq\mathcal O_{C_1}$.
 \end{lemma}
 \begin{proof}
   By Lemma~\ref{lemm:C1^2}, $C_1$ is a smooth curve of genus one over $k_1$ and $\deg N=C_1^2=0$.
-  Since $X_1$ is regular by Proposition~\ref{prop:caseB-regularity}, Lemma~\ref{lemma-smooth-Cartier-divisor} shows that $X_1$ is smooth over $k_1$ along $C_1$.
+  Since $X_1$ is regular by \effrevision{Lemma~\ref{lemm:C1^2}}, Lemma~\ref{lemma-smooth-Cartier-divisor} shows that $X_1$ is smooth over $k_1$ along $C_1$.
 
   Let $\mathscr G:=T_{X_1/X}$ and put $q:=\operatorname{rank}\mathscr G$.
   By \eqref{eq:foliation-chern-class}, we have $\det\mathscr G\simeq\mathcal O_{X_1}(-mC_1)$.
@@ -1606,13 +1786,13 @@ Since $\phi$ is a homeomorphism, $\phi^*C_0=\alpha C_1$ for some integer $\alpha
 \end{proof}
 
 % \begin{proof}
-%   As $\mathfrak C_v=0$ by Proposition~\ref{prop:caseB-regularity}, we have
+%   As $\mathfrak C_v=0$ by Lemma~\ref{lemm:C1^2}, we have
 %   \[
 %     \phi^*K_X=K_{X_1}+2C_1.
 %   \]
 %   By Lemma~\ref{lemm:C1^2}, the curve $C_1\simeq B_1$ is smooth over $k_1$ of arithmetic genus one.
-%   As $X_1$ is regular (Proposition~\ref{prop:caseB-regularity}), $C_1$ is an effective Cartier divisor, and Lemma~\ref{lemma-smooth-Cartier-divisor} shows that $X_1$ is smooth over $k_1$ along $C_1$.
-%   Moreover, $H^0(X_1,\mathcal O_{X_1})=k_1$ and $C_1^2=0$.
+%   As $X_1$ is regular (Lemma~\ref{lemm:C1^2}), $C_1$ is an effective Cartier divisor, and Lemma~\ref{lemma-smooth-Cartier-divisor} shows that $X_1$ is smooth over $k_1$ along $C_1$.
+%   Moreover, $H^0(X_1,\mathcal O_{X_1})=k_1$ and $C_1^2=0$. 
 %
 %   Put $N:=\mathcal O_{C_1}(C_1)$, so $N\in\operatorname{Pic}^0(C_1)$.
 %   If $C_1$ is movable, there is an effective divisor $D\sim C_1$ that does not contain $C_1$.
@@ -1668,7 +1848,7 @@ Since $\phi$ is a homeomorphism, $\phi^*C_0=\alpha C_1$ for some integer $\alpha
 %   Let $M$ be an $r\times r$ matrix over $\mathcal O_{X_1,x}$ representing $\iota_x$.
 %   Since the zero divisor of $\det(\iota)$ is $C_1$, $\det M$ is a unit times $t$.
 %   If $r = 1$, then, after rescaling, $M=(t)$.
-%   If $r > 1$, then not all entries of $M$ lie in $\mathfrak m$ (otherwise, $\det M\in\mathfrak m^r\subseteq\mathfrak m^2$, a contradiction).
+%   If $r > 1$, then not all entries of $M$ lie in $\mathfrak m$ (otherwise, $\det M\in\mathfrak m^r\subseteq\mathfrak m^2$, a contradiction). 
 %   Using elementary row and column operations to clear a unit entry and inducting on $r$, we reduce $M$ to $\operatorname{diag}(1,\ldots,1,t)$.
 %   In either case, the cokernel of $\iota$ is a line bundle $A$ on $C_1$, which induces an exact sequence near $C_1$:
 %   \begin{equation}\label{eq:foliation-elementary-transform}
@@ -1704,7 +1884,7 @@ Since $\phi$ is a homeomorphism, $\phi^*C_0=\alpha C_1$ for some integer $\alpha
 %   The exact sequence \eqref{eq:PGA} and the restriction of \eqref{eq:tangent-field-extension} to $C_1$ fit into the following commutative diagram with exact rows:
 %   \[
 %     \begin{tikzcd}
-%       0 \ar[r]
+%       0 \ar[r] 
 %         & P \ar[r] \ar[d,hook,"\theta"']
 %         & \mathscr G|_{C_1} \ar[r,"\iota|_{C_1}"] \ar[d,hook]
 %         & \mathscr G'|_{C_1} \ar[r] \ar[d,equal]
@@ -1734,227 +1914,57 @@ Since $\phi$ is a homeomorphism, $\phi^*C_0=\alpha C_1$ for some integer $\alpha
 %   Thus $N^{\otimes2}\simeq\mathcal O_{C_1}$ in both cases.
 % \end{proof}
 
-\begin{proposition}\label{prop:caseB-torsion-p3}
-  With the notation above, suppose that $p=3$.
-  Then $6K_X\sim0$.
-\end{proposition}
-
-\begin{proof}
-	Since $X_1$ is regular, we have $\mu=\mathrm{id}$, so $f_1=g\circ\epsilon$. We have the following commutative diagram
-	\begin{equation*}
-		\begin{tikzcd}[row sep=normal]
-			X & X_1 \ar[l,"\phi"']\ar[dr,"f_1"] \\[2ex]
-			&C_1\ar[u,hook]\ar[r,"\sigma"] & B_1\rlap{\,.}
-		\end{tikzcd}
-	\end{equation*}
-  The morphism $\sigma$ is an isomorphism.
-  Since $C_1$ is a regular curve of arithmetic genus one, adjunction gives $(K_{X_1}+C_1)|_{C_1}\sim K_{C_1}\sim0$, so
-	\[
-	\phi^*K_X|_{C_1} =(K_{X_1}+2C_1)|_{C_1} \sim C_1|_{C_1}.
-	\]
-  By Lemma~\ref{lemm:descent-div}\,\textup{(2)}, there is a line bundle $M$ on $B_1$ such that $\phi^*K_X\simeq f_1^*M$.
-  Restricting to $C_1$ gives $\sigma^*M\simeq\mathcal O_{C_1}(C_1)$.
-  Since $\mathfrak C=C_1$, Lemma~\ref{lemm:caseB-normal-bundle} gives $2M\sim0$ via the isomorphism $\sigma$, hence $2\phi^*K_X\sim0$.
-  Lemma~\ref{lemma-finite-Cartier}\,\textup{(2)} gives $6K_X\sim0$.
-\end{proof}
-
-\begin{proposition}\label{prop:caseB-torsion-p2}
-  With the notation above, suppose that $p=2$.
-  Then $12K_X\sim0$.
-\end{proposition}
-\begin{proof}
-  Since $X_1$ is regular, we have $\mu=\mathrm{id}$ and $f_1=g\circ\epsilon$.
-	In Case~(a), we have $\phi^*K_X=K_{X_1}+C_1+C_1'$ and $\sigma\colon C_1\to B_1$ is an isomorphism.
-	If $C_1\neq C'_1$, we obtain $C_1\cap C'_1=\emptyset$ by $C_1\cdot C'_1=0$. Since $C_1$ is a regular curve of arithmetic genus one, it follows that
-	\[
-	\phi^*K_X|_{C_1}
-	=(K_{X_1}+C_1+C_1')|_{C_1}=K_{C_1}\sim0.
-	\]
-	As in the proof of Proposition~\ref{prop:caseB-torsion-p3}, Lemma~\ref{lemm:descent-div}\,\textup{(2)} gives $\phi^*K_X\simeq f_1^*M$ for a line bundle $M$ on $B_1$, and $\sigma^*M\sim0$ forces $M\sim0$.
-	Hence $\phi^*K_X\sim0$, and Lemma~\ref{lemma-finite-Cartier}(2) gives $2K_X\sim0$.
-	
-  Next we consider the case $C_1=C_1'$.
-  Since $\mathfrak C=2C_1$, Lemma~\ref{lemm:caseB-normal-bundle} gives $6C_1|_{C_1}\sim0$.
-  By adjunction, $\phi^*K_X|_{C_1}=(K_{X_1}+2C_1)|_{C_1}\sim C_1|_{C_1}$, so $6\phi^*K_X|_{C_1}\sim0$.
-  As above, writing $6\phi^*K_X\simeq f_1^*M$ by Lemma~\ref{lemm:descent-div}\,\textup{(2)}, we get $\sigma^*M\sim0$, hence $M\sim0$ and $6\phi^*K_X\sim0$.
-  By Lemma~\ref{lemma-finite-Cartier}\,\textup{(2)}, we obtain $12K_X\sim0$.
-
-	In Case~(b), we have $\phi^*K_X=K_{X_1}+C_1$ and $\sigma\colon C_1\to B_1$ is a morphism of degree two. Since $C_1$ is a regular curve of genus one, we obtain $\phi^*K_X|_{C_1}=(K_{X_1}+C_1)|_{C_1}=K_{C_1}\sim0$.
-	Writing $\phi^*K_X\simeq f_1^*M$ by Lemma~\ref{lemm:descent-div}\,\textup{(2)}, we get $\sigma^*M\sim0$, so $2M\sim0$ by Lemma~\ref{lemma-finite-Cartier}\,\textup{(1)} since $\sigma$ has degree two.
-	Hence $2\phi^*K_X\sim0$.
-	Therefore, we obtain $4K_X\sim0$ by Lemma~\ref{lemma-finite-Cartier}(2).
-
-	
-    We conclude that $12K_X\sim0$ if $p=2$.
-\end{proof}
-
-
-
-\begin{lemma}\label{lemm:caseB-second-fibration}%
-  We have $\dim\Alb_{X/k}=1$.
-  Moreover, there is a fibration $h\colon X\to D$ onto a regular projective curve whose generic fiber $\Gamma$ satisfies $p_a(\Gamma)=1$, and $\alb_{X/k}$ does not factor through $h$.
-\end{lemma}
-\begin{proof}
-  Set $A:=\Alb_{X/k}$ and $\alb:=\alb_{X/k}$.
-  Since the Albanese morphism of $X_1$ factors through $f_1\colon X_1\to B_1$, the universal property identifies $\Alb_{X_1/k_1}$ with $\Alb_{B_1/k_1}$.
-  The normalization of $(B_1\otimes_{k_1}\bar k)_{\mathrm{red}}$ is an elliptic curve, since it is dominated by the elliptic curve $(C_1\otimes_{k_1}\bar k)_{\mathrm{red}}$ and maps nonconstantly to an abelian variety. Hence $\dim\Alb_{B_1/k_1}=1$ by Lemma~\ref{prop:Alb-eq-dim}\,\textup{(3)}.
-  By Lemma~\ref{prop:Alb-eq-dim}, we see that $\dim A=1$.
-
-  By the proof of Lemma~\ref{lemm:C1^2}, the curve $C_0$ satisfies $C_0^2=0$ and is semi-ample.
-  Let $h\colon X\to D$ be the fibration induced by $C_0$.
-  Since $C_0\neq0$ and $C_0^2=0$, the base $D$ is a curve, and it is regular because $X$ is normal.
-  The generic fiber $\Gamma$ of $h$ is a regular curve with $H^0(\Gamma,\mathcal O_\Gamma)=K(D)$, and $p_a(\Gamma)=1$ because $K_X\equiv0$ and the adjunction formula give $\deg K_\Gamma=0$.
-  Finally, $\alb$ does not factor through $h$, since the $h$-vertical curve $C_0$ has nonconstant image under $\alb$.
-\end{proof}
-
 \begin{proof}[Proof of Proposition~\ref{prop:a_X-surjective}]
-  Assertion~(1) follows from \eqref{eq:adjunction-F}, while assertion~(2) follows from Propositions~\ref{prop:caseB-torsion-p3} and~\ref{prop:caseB-torsion-p2}.
-  Lemma~\ref{lemm:caseB-second-fibration} shows that $\dim\Alb_{X/k}=1$ and provides a fibration $h\colon X\to D$.
-  Since $k$ is assumed to be separably closed, we may choose an origin on $\Alb_{X/k}$, so that it is an elliptic curve.
-  Since $K_X\equiv0$, the divisor $K_{X/D}$ is $h$-numerically trivial, hence $h$-nef.
-  Assertions~(3) and~(4) now follow from Lemma~\ref{lemm:sur-second-fibration}.
+  \effrevision{\textbf{Step 1.} We bound the order of $K_X$.
+  Since $X_1=Z$ by Lemma~\ref{lemm:C1^2}\,\textup{(iii)}, Lemma~\ref{lemm:descent-div}\,\textup{(2)} gives a line bundle $M$ on $B_1$ such that $\phi^*K_X\simeq f_1^*M$.
+  Let $a$ be the coefficient of $C_1$ in $(p-1)\mathfrak C$ and put $d=\deg\sigma$.
+  By \eqref{eq:adjunction-F}, $ad\le2$.
+  Since the components of $\mathfrak C$ are pairwise disjoint by Lemma~\ref{lemm:C1^2}\,\textup{(iii)}, adjunction gives
+  \[
+    \sigma^*M\sim K_{C_1}+(a-1)C_1|_{C_1}\sim(a-1)C_1|_{C_1}.
+  \]}
+
+  \effrevision{If $a=1$, then $p=2$ and $\sigma^*M\sim0$.
+  Taking the norm along $\sigma$ gives $dM\sim0$ by Lemma~\ref{lemma-finite-Cartier}\,\textup{(1)}.}
+
+  \effrevision{If $a=2$, then $d=1$ and $\mathfrak C=mC_1$ with $m=2/(p-1)$ by \eqref{eq:adjunction-F} and Lemma~\ref{lemm:C1^2}\,\textup{(iii)}.
+  The isomorphism $\sigma$ identifies $M$ with the normal bundle $\mathcal O_{C_1}(C_1)$, so Lemma~\ref{lemm:caseB-normal-bundle} gives $mM\sim0$ or $(m+1)M\sim0$.}
+
+  \effrevision{Combining the two cases, we obtain $2M\sim0$ for $p=3$ and $6M\sim0$ for $p=2$.
+  Since $\phi$ has height one, Lemma~\ref{lemma-finite-Cartier}\,\textup{(2)} gives $6K_X\sim0$ for $p=3$ and $12K_X\sim0$ for $p=2$, proving \textup{(2)}.}
+
+  \par\smallskip
+  \noindent\effrevision{\textbf{Step 2.} We prove \textup{(3)} and \textup{(4)}.
+  Since $\alb_{X_1/k_1}$ factors through $f_1$, the universal property gives $\Alb_{X_1/k_1}\simeq\Alb_{B_1/k_1}$.
+  As $B_1$ is smooth of genus one by Lemma~\ref{lemm:C1^2}\,\textup{(iii)}, Lemma~\ref{prop:Alb-eq-dim}\,\textup{(2)} gives $\dim\Alb_{X/k}=1$.
+  Since $k$ is separably closed, we may choose an origin on $\Alb_{X/k}$.}
+
+  \effrevision{By Lemma~\ref{lemm:C1^2}\,\textup{(ii)}, $C_0$ is semi-ample with $C_0^2=0$, hence induces a fibration $h\colon X\to D$ onto a regular projective curve.
+  Since $K_X\equiv0$, the generic fiber has arithmetic genus one by adjunction and $K_{X/D}$ is $h$-nef.
+  The curve $C_0$ is contracted by $h$ and dominates $B_0$, so $\alb_{X/k}$ does not factor through $h$.
+  The assertions follow from Lemma~\ref{lemm:sur-second-fibration}.}
 \end{proof}
+
+\effrevision{\begin{remark}
+  In the notation of Step~1 of the proof of Proposition~\ref{prop:a_X-surjective}, suppose that $d=2$.
+  Then $p=2$, $a=1$ and $2M\sim0$, so $4K_X\sim0$.
+  If $k_{C_1}\ne k_1$ or $\sigma$ is separable, we in fact have $2K_X\sim0$.
+  By Lemma~\ref{lemma-finite-Cartier}\,\textup{(2)}, it suffices to show that $M\sim0$.
+
+  If $k_{C_1}\ne k_1$, geometric integrality of $B_1$ gives $[k_{C_1}:k_1]=2$.
+  The induced finite birational map $C_1\to (B_1)_{k_{C_1}}$ is an isomorphism since $B_1$ is smooth.
+  Thus $\sigma^*M\sim0$ implies $M\sim0$ by base change.
+
+  If $\sigma$ is separable, then $k_{C_1}=k_1$ since $k_1$ is separably closed.
+  As both curves have genus one, the Riemann--Hurwitz formula \cite[Theorem~7.4.16]{Liu-AGAC} shows that $\sigma$ is an \'etale double cover.
+  The involution acts trivially on the one-dimensional $k_1$-vector space $H^0(C_1,\sigma^*M)$ in characteristic two.
+  Hence a trivializing section descends to $B_1$, giving $M\sim0$.
+\end{remark}}
 
 \section{The case of trivial Albanese variety}\label{sec:proof}
-We prove that $p\Pic_{\mathrm{num}=0}(X)=0$ for every regular, geometrically non-normal projective $k$-surface $X$ such that $k_X=k$, $-K_X$ is nef and $\Alb_{X/k}$ is trivial.
+In this section, we prove that $pL\sim0$ for every numerically trivial line bundle $L$ on a surface as in Theorem~\ref{thm:nef-anticanonical}.
+We defer the proof of $L\sim0$ when $K_X\equiv0$ and $p\ge7$ to Section~\ref{sec:case-C-p-ge7}.
 
-\begin{lemma}[Height of canonical torsors]\label{lemm:canonical-torsor-height}
-  Let $X$ be a regular, geometrically non-normal projective $n$-fold over an $F$-finite field $k$ with $H^0(X,\mathcal O_X)=k$.
-  Assume that $K_X\cdot H^{n-1}\le0$ for some ample Cartier divisor $H$.
-  Set $Y=(X_{k^{1/p}})_{\mathrm{red}}^\nu$ and let $Z$ be a regular projective $k^{1/p}$-model of $K(Y)$.
-  Then every integral $\alpha_{\omega_Z^{\otimes m}}$-torsor $T\to Z$ with $m\ge1$ satisfies $K(T)^p\subseteq K(X)$.
-\end{lemma}
-\begin{proof}
-  Let $\phi\colon Y\to X$ be the natural map and set $\mathscr G=T_{Y/X}$.
-  Since $Y$ is normal and $Z$ is proper, the birational map $Y\dashrightarrow Z$ is defined in codimension one by the valuative criterion of properness.
-  Write $h\colon U\to Z$ for its restriction to an open subset $U\subseteq Y_{\mathrm{reg}}$ containing all codimension-one points of $Y$.
-  \[
-    \begin{tikzcd}[row sep=small]
-      && T\times_Z U \ar[r] \ar[d] \ar[rd,phantom,"\square"] & T \ar[d] \\
-      X & Y \ar[l,"\phi"'] & U \ar[l,hook'] \ar[r,"h"] & Z
-    \end{tikzcd}
-  \]
-  To apply Lemma~\ref{lemm:torsor-height} with the foliation $\mathscr G|_U$, we pull back $T\to Z$ along $h$ to obtain an $\alpha_{h^*\omega_Z^{\otimes m}}$-torsor $T\times_Z U\to U$.
-  Since $h$ is birational and $T\to Z$ is flat, $T\times_Z U$ is integral with function field $K(T)$.
-  Since $K(Y)^{\mathscr G}=K(X)$, Lemma~\ref{lemm:torsor-height} reduces the assertion to showing that
-  \[
-    \operatorname{Hom}_U(\mathscr G|_U,h^*\omega_Z^{\otimes pm})=0.
-  \]
-
-  For a locally closed embedding $U\hookrightarrow\mathbb P^N_Z$ over $Z$ with conormal sheaf $\mathcal I/\mathcal I^2$, the relative conormal map
-  \[
-    \mathcal I/\mathcal I^2\xrightarrow{d_{/Z}}\Omega_{\mathbb P^N_Z/Z}|_U
-  \]
-  is generically an isomorphism since $h$ is birational.
-  Since $U$ and $\mathbb P^N_Z$ are regular, the embedding is regular of codimension $N$.
-  By adjunction,
-  \[
-    \omega_U\simeq h^*\omega_Z\otimes
-    \det(\Omega_{\mathbb P^N_Z/Z}|_U)\otimes
-    \bigl(\det(\mathcal I/\mathcal I^2)\bigr)^\vee.
-  \]
-  Thus $\det(d_{/Z})$ is a nonzero section of $\omega_U\otimes(h^*\omega_Z)^\vee$, giving an injection $h^*\omega_Z\hookrightarrow\omega_U$.
-  Taking the $pm$-th tensor power of this injection, we see that it suffices to prove
-  \[
-    \operatorname{Hom}_U(\mathscr G|_U,\omega_U^{\otimes pm})=0.
-  \]
-
-  Suppose there is a nonzero map $\psi\colon\mathscr G|_U\to\omega_U^{\otimes pm}$.
-  Put $q=\operatorname{rank}\mathscr G$ and, for $a\in k^{1/p}$, define $e_a\colon\mathscr G|_U\to\mathcal O_U$ by $e_a(\partial)=\partial(a)$.
-  Since the $e_a$ span the generic dual of $\mathscr G$, we can choose $b_2,\ldots,b_q\in k^{1/p}$ such that
-  \[
-    (\psi,e_{b_2},\ldots,e_{b_q})\colon \mathscr G|_U\longrightarrow\omega_U^{\otimes pm}\oplus\mathcal O_U^{\oplus(q-1)}
-  \]
-  is generically an isomorphism.
-  Taking determinants and using \eqref{eq:foliation-chern-class}, we obtain a nonzero section of
-  \[
-    \bigl((\det\mathscr G)^\vee\bigr)|_U\otimes\omega_U^{\otimes pm}
-    \simeq\mathcal O_Y(\mathfrak C+pmK_Y)|_U,
-  \]
-  which extends uniquely to $Y$ by reflexivity since $Y\setminus U$ has codimension at least two.
-  On the other hand, Theorem~\ref{th:geonon-normal} gives
-  \[
-    \mathfrak C+pmK_Y\sim pm\phi^*K_X-(pm(p-1)-1)\mathfrak C
-    \qquad\text{with }\mathfrak C>0.
-  \]
-  By the projection formula and ampleness of $\phi^*H$, this divisor has negative intersection with $(\phi^*H)^{n-1}$, a contradiction.
-\end{proof}
-
-\begin{lemma}\label{lemm:conic-torsor}
-  Let $g\colon Z\to B$ be a Mori fiber space from a regular projective surface to a curve with $H^0(B,\mathcal O_B)=k$.
-  Suppose that the generic fiber $F$ is not smooth.
-  Then $p=2$ and there exists an integral $\alpha_{\omega_{Z/B}}$-torsor $\pi\colon T\to Z$ with the following properties.
-  \begin{enumerate}[label=\textup{(\arabic*)}]
-    \item We have $\chi(\mathcal O_T)=K_Z\cdot K_{Z/B}$, and if $K_Z\cdot K_{Z/B}>0$, then $\pi^*\Pic_{\mathrm{num}=0}(Z)=0$.
-    \item If $p_a(B)\ge1$, then $T$ is birational over $Z$ to an integral $\alpha_{\omega_Z}$-torsor.
-  \end{enumerate}
-\end{lemma}
-\begin{proof}
-  Since $F$ is a regular non-smooth conic, we have $p=2$ and $F$ is defined by $z^2=ax^2+by^2$ for some $a,b\in K(B)$.
-  Put $\mathcal L=\omega_{Z/B}$.
-  By Proposition~\ref{prop:Mori-f-BT22}, every fiber is an integral conic.
-  For $j=1,2$, the restriction of $\mathcal L^{\otimes j}$ to each fiber has no nonzero sections and has first cohomology of dimension $2j-1$.
-  By cohomology and base change, $R^1g_*\mathcal L^{\otimes j}$ is locally free and
-  \[
-    H^1(Z,\mathcal L^{\otimes j})=H^0(B,R^1g_*\mathcal L^{\otimes j})
-    \hookrightarrow H^1(F,\omega_F^{\otimes j}).
-  \]
-  By adjunction, $\omega_F\simeq\mathcal O_F(-1)$.
-  For the affine cover $U_x=F\cap\{x\ne0\}$ and $U_y=F\cap\{y\ne0\}$, the \v{C}ech cocycle $z/(xy)$ represents a generator of $H^1(F,\omega_F)$.
-  Since $p=2$, its square is the coboundary
-  \[
-    \left(\frac{z}{xy}\right)^2
-    =\frac{a}{y^2}+\frac{b}{x^2}
-    =\delta\left(\frac{b}{x^2},\frac{a}{y^2}\right),
-  \]
-  where $\delta(s_x,s_y)=s_y-s_x$.
-  Thus Frobenius annihilates $H^1(Z,\mathcal L)\simeq H^0(B,\mathcal O_B)$, where the isomorphism is given by relative duality.
-  Hence the class $\xi\in H^1(Z,\mathcal L)$ corresponding to $1\in H^0(B,\mathcal O_B)$ lifts to a nontrivial $\alpha_{\mathcal L}$-torsor $\pi\colon T\to Z$.
-  By Lemma~\ref{lemm:alpha-torsor}, $T$ is integral and, since $p=2$, we have an exact sequence
-  \begin{equation}\label{eq:conic-torsor-sequence}
-    0\longrightarrow\mathcal O_Z\longrightarrow\pi_*\mathcal O_T
-    \longrightarrow\mathcal L^{-1}\longrightarrow0.
-  \end{equation}
-
-  Let $M\in\Pic_{\mathrm{num}=0}(Z)$.
-  For $j=0,1$, Serre duality and restriction to the generic fiber give
-  \[
-    H^2(Z,M\otimes\mathcal L^{-j})^\vee
-    \simeq H^0(Z,\omega_Z\otimes M^{-1}\otimes\mathcal L^j)
-    \hookrightarrow H^0(F,\omega_F^{\otimes(j+1)}\otimes M^{-1}|_F)=0.
-  \]
-  Tensoring \eqref{eq:conic-torsor-sequence} with $M$ and using the projection formula for $\pi$, we obtain $H^2(T,\pi^*M)=0$.
-  By Riemann--Roch, twisting the two outer terms by $M$ preserves their Euler characteristics, so $\chi_k(T,\pi^*M)=\chi(\mathcal O_T)$.
-  Since $\chi(\mathcal O_Z)=\chi(\mathcal O_B)=1-p_a(B)$, we have
-  $K_{Z/B}\cdot g^*K_B=-2\deg K_B=4\chi(\mathcal O_Z)$.
-  Thus Riemann--Roch gives
-  \[
-      \chi(\mathcal O_T)
-      =\chi(\mathcal O_Z)+\chi(\mathcal L^{-1})
-      =2\chi(\mathcal O_Z)+\tfrac12 K_{Z/B}\cdot(K_{Z/B}+K_Z)
-      =K_Z\cdot K_{Z/B}.
-  \]
-  If $K_Z\cdot K_{Z/B}>0$, then
-  \[
-    h^0_k(T,\pi^*M)\ge\chi_k(T,\pi^*M)=\chi(\mathcal O_T)>0.
-  \]
-  Since $\pi^*M$ is numerically trivial, this section vanishes nowhere, proving \textup{(1)}.
-
-  For \textup{(2)}, assume that $p_a(B)\ge1$ and choose a nonzero section $s\in H^0(B,\omega_B)$.
-  Multiplication by $g^*s$ gives a map
-  \[
-    \mathcal L\xrightarrow{\cdot\,g^*s}\mathcal L\otimes g^*\omega_B\simeq\omega_Z.
-  \]
-  Since $s\ne0$, this map is an isomorphism over the generic fiber $F$ of $g$.
-  By \eqref{eq:alpha-torsor-sequence}, the induced homomorphism $u\colon\alpha_{\mathcal L}\to\alpha_{\omega_Z}$ is also an isomorphism over $F$.
-  Let $T'\to Z$ be the $\alpha_{\omega_Z}$-torsor corresponding to the image of $[T]$ under
-  \[
-    u_*\colon H^1_{\mathrm{fppf}}(Z,\alpha_{\mathcal L})\longrightarrow H^1_{\mathrm{fppf}}(Z,\alpha_{\omega_Z}).
-  \]
-  Thus $T'$ is birational to $T$ over $Z$ and integral by flatness.
-\end{proof}
-
-\subsection{The case \texorpdfstring{$K_X\equiv0$}{K\_X numerically trivial}}\label{sec:caseC-numerically-trivial}
 \begin{proposition}\label{prop:Alb-trivial}
   Let $X$ be a regular, geometrically non-normal projective surface over a field $k$ of characteristic $p>0$ such that $H^0(X,\mathcal O_X)=k$, $K_X\equiv0$ and $\dim\Alb_{X/k}=0$.
   Then $p\Pic_{\mathrm{num}=0}(X)=0$.
@@ -1992,8 +2002,8 @@ We prove that $p\Pic_{\mathrm{num}=0}(X)=0$ for every regular, geometrically non
 
   Assume henceforth that $L_Z\not\sim0$.
   For $p\ge3$, we will derive a contradiction in both the del Pezzo and the ruled cases.
-  For $p=2$, it suffices to trivialize $L_Z$ on the normalization of an integral $\alpha_{\omega_Z^{\otimes m}}$-torsor $T\to Z$ for some $m\ge1$.
-  Indeed, by Lemma~\ref{lemm:canonical-torsor-height}, the normalization $X'$ of $X$ in $K(T)$ has height one over $X$.
+  \effrevision{For $p=2$, it suffices to trivialize $L_Z$ on the normalization of an integral $\alpha_{\mathcal L}$-torsor $T\to Z$ with $\mathcal L = \mathcal O_Z(mK_Z-D)$ for some $m\ge1$ and effective divisor $D$.}
+  Indeed, by \effrevision{Proposition~\ref{prop:canonical-torsor-height}\,\textup{(2)}}, the normalization $X'$ of $X$ in $K(T)$ has height one over $X$.
   The normalization $W$ of $\widetilde X_1$ in $K(T)$ maps to the normalization of $T$, so $L$ pulls back trivially to $W$ by \eqref{eq:caseC-descent-Z}.
   Since $W\to X'$ is proper birational, the pullback of $L$ to $X'$ is trivial by the projection formula, whence $2L\sim0$ by Lemma~\ref{lemma-finite-Cartier}\,\textup{(2)}.
 
@@ -2001,10 +2011,10 @@ We prove that $p\Pic_{\mathrm{num}=0}(X)=0$ for every regular, geometrically non
   \noindent\textbf{The del Pezzo case.}
   Suppose that $\dim B=0$.
   Since $L_Z\not\sim0$, Proposition~\ref{prop-ell_F-del-Pezzo} gives $p\le3$.
-  If $p=3$, Proposition~\ref{prop:del-Pezzo-p3} forces $Z$ to be geometrically non-reduced; and so is $X$.
+  If $p=3$, Proposition~\ref{prop:del-Pezzo-p3} forces $Z$ to be geometrically non-reduced, and so is $X$.
   Then $\mathfrak C$ has a nonzero movable part $\mathfrak M$ by Theorem~\ref{th:geonon-normal}.
   For a general choice of $\mathfrak M$, the divisor $\epsilon_*\Delta\equiv-K_Z$ from \eqref{eq:caseC-boundary} contains $2\epsilon_*\widetilde{\mathfrak M}>0$, contradicting Proposition~\ref{prop:del-Pezzo-p3}.
-  Thus $p=2$, and Proposition~\ref{prop:del-Pezzo-p2} gives the required torsor since $\rho(Z)=1$.
+  \effrevision{Thus $p=2$, and since $\rho(Z)=1$, Proposition~\ref{prop:del-Pezzo-p2} gives the required torsor with $D=0$.}
 
   \par\smallskip
   \noindent\textbf{The ruled case.}
@@ -2029,7 +2039,7 @@ We prove that $p\Pic_{\mathrm{num}=0}(X)=0$ for every regular, geometrically non
       +\underset{\text{fixed horizontal}}{H_0}}^{H}
     +\underset{\text{fixed vertical}}{V_0}.
   \]
-  Since $M$ is nef, every fiber of $g$ is integral, and $-K_Z\equiv\epsilon_*\Delta$, it suffices to show that $H_0$ is nef.
+  \effrevision{Since $M$ is nef, it suffices by Lemma~\ref{lemm:ruled-equality} to show that $H_0$ is nef.}
   For this, we prove that every irreducible component of $H_0$ has nonnegative self-intersection.
 
   Let $\Gamma$ be a horizontal component of $\Delta$.
@@ -2050,7 +2060,7 @@ We prove that $p\Pic_{\mathrm{num}=0}(X)=0$ for every regular, geometrically non
     0=2p_a(B)-2+\deg_{k_1}\operatorname{Diff}_{C^\nu}
       +((p-1)\mathfrak C-C)\cdot C.
   \]
-  All the terms on the right hand side are nonnegative.
+  All the terms on the right-hand side are nonnegative.
   Hence $X_1$ is regular along $C$ by Proposition~\ref{prop:adj}, so $\Gamma^2=C^2\ge0$.
 
   We now show that $\Gamma$ cannot be a bisection. Suppose otherwise.
@@ -2145,20 +2155,11 @@ We prove that $p\Pic_{\mathrm{num}=0}(X)=0$ for every regular, geometrically non
 
   \par\smallskip
   \noindent\textbf{Step 2.} We show that $K_Z\cdot K_{Z/B}>0$.
-  Since $K_Z\cdot g^*K_B=-2\deg K_B$, we have
-  \[
-    K_Z\cdot K_{Z/B}=K_Z^2+2\deg K_B.
-  \]
-  Both terms on the right are nonnegative by Step 1 and the assumption $p_a(B)\ge1$.
-  Thus if the claimed inequality fails, then $K_Z^2=0$ and $p_a(B)=1$.
-  Since $-K_Z$ is nef of self-intersection zero and has positive degree on every fiber of $g$, we have $\epsilon_*V_0=0$ and $(\epsilon_*H)^2=0$.
-  By Step 1, $0\le H^2\le(\epsilon_*H)^2=0$, so $H=\epsilon^*\epsilon_*H$ by negative definiteness.
-  Writing $K_{\widetilde X_1}=\epsilon^*K_Z+E_\epsilon$ with $E_\epsilon\ge0$, we obtain $E_\epsilon+V_0\equiv0$.
-  Thus $\epsilon$ is an isomorphism.
-  If $E$ is a $\mu$-exceptional curve, then $K_Z\cdot E=0$ by the minimality of $\mu$ and the nefness of $-K_Z$.
-  Since $\rho(Z)=2$, $K_Z^2=0$ and $K_Z\not\equiv0$, we have $K_Z^\perp=\mathbb R[K_Z]$.
-  Thus $E^2=0$, a contradiction.
-  Hence $X_1=\widetilde X_1=Z$.
+  \effrevision{By Step 1 and Lemma~\ref{lemm:conic-intersection}, $K_Z\cdot K_{Z/B}\ge0$.
+  Suppose equality holds, so that $p_a(B)=1$ and $K_Z^2=0$.
+  Since $H=M+H_0$ is nef by Step 1, Lemma~\ref{lemm:ruled-equality} gives $\widetilde X_1=Z$.
+  Any $\mu$-exceptional curve $E$ would satisfy $E^2<0$ and $0\le K_Z\cdot E\le0$ by minimality of $\mu$ and nefness of $-K_Z$.
+  The same lemma excludes such curves, so $X_1=Z$.}
 
   We have $(p-1)\mathfrak C\equiv-K_Z$, so $\mathfrak C$ is nef, $\mathfrak C^2=0$ and $\deg(\mathfrak C|_F)=2/(p-1)\le2$.
   For each $b\in B$, set $F_b=g^{-1}(b)$ and $\mathcal L_b=\mathcal O_Z(\mathfrak C)|_{F_b}$.
@@ -2222,26 +2223,18 @@ We prove that $p\Pic_{\mathrm{num}=0}(X)=0$ for every regular, geometrically non
     V_{\mathscr G}\otimes_{k_1}\kappa(b)\to H^0(F_b,\mathcal O_{F_b}(\mathfrak C))
   \]
   for every closed point $b\in B$.
+  \effrevision{Here $k_1\cap K(Z)^{\mathscr G}=k_1\cap K(X)=k_1^p$.}
   By Lemma~\ref{lemm:foliation-lifting}\,\textup{(2)}, this implies that $B$ is smooth, a contradiction.
 
   \par\smallskip
-  \noindent\textbf{Step 3.} We construct the required torsor.
-  Suppose $F$ is smooth. Then the geometric generic fiber is strongly $F$-regular.
-  Since $-K_Z$ is nef by Step 1, Lemma~\ref{lemm:Ejiri-base-curve}\,\textup{(1)} applied to $g$ with zero boundary gives $\deg K_B\le0$.
-  As $p_a(B)\ge1$, we have $\deg K_B=0$ and $p_a(B)=1$.
-  Thus $K_Z^2>0$ by Step 2, so $-K_Z$ is big.
-  Lemma~\ref{lemm:Ejiri-base-curve}\,\textup{(3)} then gives $\deg K_B<0$, a contradiction.
-
-  Hence $F$ is not smooth, so Lemma~\ref{lemm:conic-torsor} gives $p=2$ and an integral $\alpha_{\omega_{Z/B}}$-torsor $\pi\colon T\to Z$.
-  By Step 2 and Lemma~\ref{lemm:conic-torsor}\,\textup{(1)}, $\pi^*L_Z\sim0$.
-  Since $p_a(B)\ge1$, Lemma~\ref{lemm:conic-torsor}\,\textup{(2)} gives an integral $\alpha_{\omega_Z}$-torsor birational to $T$ over $Z$.
-  The two torsors have the same normalization over $Z$, on which $L_Z$ is therefore trivial.
-  The reduction at the beginning of the proof now gives $2L\sim0$. Thus $pL\sim0$ in all cases, proving that $p\Pic_{\mathrm{num}=0}(X)=0$.
+  \noindent\textbf{Step 3.} \effrevision{By Step 2 and Lemma~\ref{lemm:conic-intersection}, $F$ is not smooth.
+  Lemma~\ref{lemm:conic-torsor} gives $p=2$ and an integral $\alpha_{\omega_{Z/B}}$-torsor $\pi\colon T\to Z$ with $\pi^*L_Z\sim0$.
+  Since $p_a(B)\ge1$, we may choose $K_B\ge0$.
+  As $K_{Z/B}=K_Z-g^*K_B$, the reduction at the beginning of the proof applies with $m=1$ and $D=g^*K_B$, giving $2L\sim0$.}
 \end{proof}
 
-\subsection{The case \texorpdfstring{$-K_X$ nef and $K_X\not\equiv0$}{-K\_X nef and K\_X numerically nontrivial}}\label{sec:caseC-nef-nontrivial}
 \begin{proposition}\label{prop:Alb-trivial-nef}
-  Let $k$ be a field of characteristic $p > 0$, and let $X$ be a regular, geometrically non-normal projective $k$-surface such that $H^0(X,\mathcal O_X) = k$, $-K_X$ is nef and $K_X\not\equiv0$, and $\dim \Alb_{X/k} = 0$.
+  Let $k$ be a field of characteristic $p > 0$, and let $X$ be a regular, geometrically non-normal projective $k$-surface such that $H^0(X,\mathcal O_X) = k$, $-K_X$ is nef, $K_X\not\equiv0$, and $\dim \Alb_{X/k} = 0$.
   Then $\Pic_{\mathrm{num}=0}(X)=0$ if $p\ge5$ and $p\Pic_{\mathrm{num}=0}(X)=0$ if $p\in\{2,3\}$.
 \end{proposition}
 
@@ -2260,10 +2253,8 @@ We prove that $p\Pic_{\mathrm{num}=0}(X)=0$ for every regular, geometrically non
   Since $\Alb_{X/k}$ is trivial, $g_{\mathrm{geom}}(B)=0$.
   If $p_a(B)\leq1$, Lemma~\ref{lemm:geometric-genus-zero-torsion}\,\textup{(2)--(3)} gives the claimed bounds for $L_B$.
   We may therefore assume that $p_a(B)\geq2$.
-  If the generic conic of $g$ were smooth, Lemma~\ref{lemm:Ejiri-base-curve}\,\textup{(1)} applied to $g$ would give $\deg K_B\leq0$.
-  Thus the generic fiber is not smooth and $p=2$.
-  Since $-K_Z$ is nef and $p_a(B)\ge2$, we have $K_Z\cdot K_{Z/B}=K_Z^2+2\deg K_B>0$.
-  Thus Lemma~\ref{lemm:conic-torsor}\,\textup{(1)} gives an integral $\alpha_{\omega_{Z/B}}$-torsor $\pi\colon T\to Z$ with $\pi^*g^*L_B\sim0$.
+  \effrevision{Since $-K_Z$ is nef and $p_a(B)\ge2$, Lemma~\ref{lemm:conic-intersection} gives $K_Z\cdot K_{Z/B}>0$ and shows that the generic conic is non-smooth.}
+  Thus Lemma~\ref{lemm:conic-torsor} gives \effrevision{$p=2$ and} an integral $\alpha_{\omega_{Z/B}}$-torsor $\pi\colon T\to Z$ with $\pi^*g^*L_B\sim0$.
   Applying Lemma~\ref{lemma-finite-Cartier}\,\textup{(2)} to the normalization of $T$ over $Z$, we obtain $2g^*L_B\sim0$, so $2L\sim0$.
 \end{proof}
 
@@ -2283,7 +2274,7 @@ $X_K$ by $L_K$ and $\tau_K$, respectively, and define the trivialization
 \[
   \tau_t\colon L_K^{\otimes p}\xrightarrow{\sim}\mathcal O_{X_K},\qquad v\longmapsto t^{-1}\tau_K(v).
 \]
-Regarding $\tau_t$ as a nowhere vanishing section of $L_K^{-p}=\mathcal H\!om(L_K^{\otimes p},\mathcal O_{X_K})$, let $\lambda_t\colon L_K^{-p}\xrightarrow{\sim}\mathcal O_{X_K}$ be the isomorphism with $\lambda_t(\tau_t)=1$.
+Regarding $\tau_t$ as a nowhere-vanishing section of $L_K^{-p}=\mathcal H\!om(L_K^{\otimes p},\mathcal O_{X_K})$, let $\lambda_t\colon L_K^{-p}\xrightarrow{\sim}\mathcal O_{X_K}$ be the isomorphism with $\lambda_t(\tau_t)=1$.
 We define an $\mathcal O_{X_K}$-algebra
 \[
   \mathcal A_{L,t}:=\bigoplus_{i=0}^{p-1}L_K^{-i}
@@ -2362,10 +2353,11 @@ algebra.  Hence the cover over $U_K$ is
     \Gamma(U_K,\mathcal A_{L,t}) =\bigoplus_{i=0}^{p-1}(R\otimes_kK)z^i \simeq (R\otimes_kK)[z]/(z^p-tu^{-1}).
   \]
   Since $R\otimes_kK$ is the localization of $R[t]$ at $k[t]\setminus\{0\}$, the coordinate ring $(R\otimes_kK)[z]/(z^p-tu^{-1})$ of $\pi^{-1}(U_K)$ is a localization of $R[t,z]/(z^p-tu^{-1})$.
-  The latter ring is isomorphic to $R[z]$ via $t\mapsto uz^p$, which is regular since $U$ is open in the regular variety $X$, so $\pi^{-1}(U_K)$ is regular.
+  The latter ring is isomorphic to $R[z]$ via $t\mapsto uz^p$.
+  Since $U$ is open in the regular variety $X$, $R[z]$ is regular, and hence so is $\pi^{-1}(U_K)$.
   These inverse images cover $\widehat Y$, proving its regularity.
   Finally, $\pi$ is finite, hence projective, and $X_K$ is projective over $K$.
-  Their composition shows that $\widehat Y$ is projective over $K$.
+  It follows that $\widehat Y$ is projective over $K$.
 
   Next, for $1\le i\le p-1$, the line bundle $L^{-i}$ is nontrivial and $(L^{-i})^{\otimes p}\simeq\mathcal O_X$, so $H^0(X,L^{-i})=0$.
   Therefore $H^0(X_K,L_K^{-i}) = 0$.
@@ -2375,41 +2367,10 @@ algebra.  Hence the cover over $U_K$ is
   Thus $\widehat Y$ is connected, hence integral because it is regular.
 
   \smallskip
-  (2) We first compute the canonical sheaf of $\widehat Y$.
-  Multiplication followed by projection onto the degree-zero summand defines an $\mathcal O_{X_K}$-bilinear pairing
-  \[
-    \mathcal A_{L,t}\otimes\mathcal A_{L,t}
-      \longrightarrow\mathcal O_{X_K},
-    \qquad a\otimes b\longmapsto\operatorname{pr}_0(ab).
-  \]
-  This pairing is perfect, because $\lambda_t\colon L_K^{-i}\otimes L_K^{-(p-i)}=L_K^{-p}\to\mathcal O_{X_K}$ is an isomorphism for $1\le i<p$.
-  Therefore the induced map \[
-    \mathcal A_{L,t}\longrightarrow
-      \mathcal H\!om_{X_K}(\mathcal A_{L,t},\mathcal O_{X_K}),
-    \qquad
-    a\longmapsto\bigl(b\mapsto\operatorname{pr}_0(ab)\bigr),
-  \]
-  is an isomorphism of $\mathcal A_{L,t}$-modules, where $\mathcal A_{L,t}$ acts on the target by precomposition with multiplication.
-  Since $\pi\colon\widehat Y\to X_K$ is a finite flat morphism of regular varieties, duality for finite morphisms gives
-  \[
-    \pi_*\omega_{\widehat Y}
-      \simeq
-    \mathcal H\!om_{X_K}(\mathcal A_{L,t},\omega_{X_K}).
-  \]
-  The algebra $\mathcal A_{L,t}$ is locally free over $\mathcal O_{X_K}$, so its self-duality gives
-  \begin{align*}
-    \mathcal H\!om_{X_K}(\mathcal A_{L,t},\omega_{X_K})
-      &\simeq
-        \mathcal H\!om_{X_K}(\mathcal A_{L,t},\mathcal O_{X_K})
-          \otimes\omega_{X_K}\\
-      &\simeq \mathcal A_{L,t}\otimes\omega_{X_K}
-       \simeq \pi_*\pi^*\omega_{X_K}.
-  \end{align*}
-  These are isomorphisms of $\mathcal A_{L,t}$-modules.
-  Since $\pi_*$ identifies quasi-coherent $\mathcal O_{\widehat Y}$-modules with quasi-coherent $\mathcal A_{L,t}$-modules, we obtain
-  \[
-    \omega_{\widehat Y}\simeq\pi^*\omega_{X_K}.
-  \]
+  (2) 
+  Let $\operatorname{pr}_0\colon\mathcal A_{L,t}\to\mathcal O_{X_K}$ be the projection onto the degree-zero summand.
+  The pairing $(a,b)\mapsto\operatorname{pr}_0(ab)$ is perfect, since the degree-zero summand pairs with itself and $\lambda_t$ identifies $L_K^{-i}\otimes L_K^{-(p-i)}$ with $\mathcal O_{X_K}$ for $1\le i<p$.
+  Thus $\omega_{\widehat Y}\simeq\pi^*\omega_{X_K}$ by Lemma~\ref{lemm:perfect-pairing} with $\mathcal M=\mathcal O_{X_K}$.
 
   Next, we trivialize $\pi^*L_K$.
   Under the adjunction $\operatorname{Hom}_{\mathcal O_{\widehat Y}}(\pi^*L_K^{-1},\mathcal O_{\widehat Y})=\operatorname{Hom}_{\mathcal O_{X_K}}(L_K^{-1},\pi_*\mathcal O_{\widehat Y})$, the inclusion of the degree-one summand $L_K^{-1}\hookrightarrow\mathcal A_{L,t}=\pi_*\mathcal O_{\widehat Y}$ corresponds to the homomorphism
@@ -2441,7 +2402,7 @@ algebra.  Hence the cover over $U_K$ is
 \end{proof}
 
 \begin{corollary}\label{cor:case-C-p-ge7}
-  Let $k$ be a field of characteristic $p\ge7$, and let $X$ be a regular, geometrically non-normal projective $k$-surface such that $H^0(X,\mathcal O_X)=k$, $K_X\equiv0$. 
+  Let $k$ be a field of characteristic $p\ge7$, and let $X$ be a regular, geometrically non-normal projective $k$-surface such that $H^0(X,\mathcal O_X)=k$ and $K_X\equiv0$.
   Then $\Pic_{\mathrm{num}=0}(X)=0$.
 \end{corollary}
 
@@ -2460,105 +2421,46 @@ algebra.  Hence the cover over $U_K$ is
 \end{proof}
 
 \section{Examples}\label{sec:examples}
-\subsection{Diagonal quotients in characteristics two and three}\label{sec:caseB-examples}%
-By Proposition~\ref{prop:a_X-surjective}\,\textup{(4)}, every surface in Case~\textup{(B)} is essentially a diagonal quotient $(E\times C)/G$, where $E$ is the Albanese variety, $C$ is an Albanese fiber, and $G\subset E$ is a finite subgroup scheme. 
-Table~\ref{tab:caseB-examples} lists four such examples $X=(C\times_kE)/G$.
-They show that the bounds $12$ and $6$ in Case~\textup{(B)} are optimal for $p=2$ and $p=3$, respectively.
-
-\par\medskip\noindent
-\begin{minipage}{\linewidth}
-  \centering
-  \begin{tabular}{cccccc}
-    \hline
-    Example & $p$ & $k$ & $C$ & $G$ & $\ord(K_X)$\\
-    \hline
-    \ref{ex:caseB-char2-order4} & $2$ & $\mathbf F_2(a,b)$ & $y^2=ax^4+bz^4$ & $\mu_4$, non-reduced & $4$\\
-    \ref{ex:caseB-char2-order3} & $2$ & $\mathbf F_2(s)$ & $y^2z=x^3+sz^3$ & $\mu_3$, \'{e}tale & $3$\\
-    \ref{ex:caseB-order2} & $3$ & $\mathbf F_3(s)$ & $y^2z=x^3+sz^3$ & $\mu_2$, \'{e}tale & $2$\\
-    \ref{ex:caseB-order3} & $3$ & $\mathbf F_3(s,t)$ & $sx^3+ty^3+z^3=0$ & $\mu_3$, non-reduced & $3$\\
-    \hline
-  \end{tabular}
-  \captionof{table}{Examples in Case~\textup{(B)}; $C\subset\mathbb P^2_k$ except in Example~\ref{ex:caseB-char2-order4}, where $C\subset\mathbb P_k(1,2,1)$.}
-  \label{tab:caseB-examples}
-\end{minipage}
-\par\medskip
+\subsection[Diagonal quotients in Case~\textup{(B)}]{Diagonal quotients in Case~\textup{(B)}}\label{sec:caseB-examples}
 
 \begin{lemma}\label{lem:canonical-character-descent}
-  Let $G$ be a finite $k$-group scheme that is commutative, \'{e}tale, or linearly reductive, and let $q\colon Y\to X$ be a $G$-torsor between projective Gorenstein $k$-schemes such that $H^0(Y,\mathcal O_Y)=k$ and $\omega_Y\simeq\mathcal O_Y$.
-  Then $G$ acts on the one-dimensional $k$-vector space $H^0(Y,\omega_Y)$ through a character $\chi\colon G\to\mathbb G_m$, and
+  Let $G$ be a finite commutative $k$-group scheme.
+  Let $q\colon Y\to X$ be a $G$-torsor between projective Gorenstein $k$-schemes such that $H^0(Y,\mathcal O_Y)=k$ and $n:=\ord(K_Y)<\infty$.
+  Then $G$ acts on the one-dimensional $k$-vector space $H^0(Y,\omega_Y^{\otimes n})$ through a character $\chi\colon G\to\mathbb G_m$, and
   \[
-    \ord(K_X)=\ord(\chi),
+    \ord(K_X)=n\,\ord(\chi).
   \]
-  where $\ord(\chi)$ is the least positive integer $m$ such that $\chi^m=1$.
 \end{lemma}
 
 \begin{proof}
-  Regard $Y$ as a left $G$-torsor.
-  We first construct a $G$-invariant generator of $\omega_{Y/X}$.
-  Put $A = k[G]$ and identify $\Gamma(G,\omega_{G/k})$ with $A^\vee := \operatorname{Hom}_k(A,k)$ by finite duality.
-  Let $I\subset A^\vee$ be the subspace of invariants under the left translation action of $G$.
-  Since $G\to\operatorname{Spec}k$ is a left $G$-torsor, fpqc descent for $\omega_{G/k}$ gives an isomorphism of $A$-modules
+  Since $G$ is commutative, we have by \cite[Corollary~7.60 and Remark~11.21]{Hashimoto-2015} a $G$-equivariant isomorphism
   \[
-    A\otimes_k I\xrightarrow{\sim} A^\vee,\qquad
-    a\otimes\ell\longmapsto \bigl(b\mapsto\ell(ab)\bigr)
+    \omega_Y\cong q^*\omega_X.
   \]
-  as in \cite[\S4.1, equation~(1)]{Vial-2026}.
-  Comparing dimensions gives $\dim_k I = 1$.
+  Taking norms of $q^*(\omega_X^{\otimes n})\simeq\mathcal O_Y$ gives $\omega_X^{\otimes n\deg q}\simeq\mathcal O_X$.
+  If $\omega_X^{\otimes m}\simeq\mathcal O_X$, then pulling back to $Y$ gives $n\mid m$.
+  It remains to find the least $r\ge1$ for which $\omega_X^{\otimes nr}$ is trivial.
 
-  Right translations commute with left translations, so they preserve $I$.
-  We claim that they act trivially on $I$.
-  If $G$ is commutative, then left and right translations coincide.
-  If $G$ is \'{e}tale, then $\operatorname{Tr}_{A/k}$ is nonzero and invariant under both actions, since over a separable closure it is the sum of the coordinates.
-  If $G$ is linearly reductive, then taking left invariants in the surjection $A^\vee\to k$ given by $\ell\mapsto\ell(1)$ yields a surjection $I\to k$.
-  This map is an isomorphism and is equivariant for right translations, proving the claim.
-
-  Choose $0\ne\ell\in I$.
-  In any fppf trivialization $Y_U\simeq G\times_k U$ of the torsor, the pullback of $\ell$ generates $\omega_{Y_U/U}$ by the displayed isomorphism.
-  On these charts $G$ acts by left translations and the transition maps are right translations.
-  Since $\ell$ is invariant under both actions, the local generators glue to a $G$-invariant generator of $\omega_{Y/X}$ (cf.~\cite[Lemma~4.3.1(ii)]{Brion-equivariantly-normal} in the linearly reductive case).
-  By functoriality of finite duality \cite[Tag~\href{https://stacks.math.columbia.edu/tag/0C10}{0C10}]{StacksProject}, we obtain $G$-equivariant isomorphisms
+  Fix a generator $\eta$ of $\omega_Y^{\otimes n}$.
+  Since $H^0(Y,\mathcal O_Y)=k$, the group $G$ acts on $H^0(Y,\omega_Y^{\otimes n})=k\eta$ through a character $\chi\colon G\to\mathbb G_m$.
+  Every generator of $\omega_Y^{\otimes nr}$ is a nonzero scalar multiple of $\eta^{\otimes r}$.
+  Hence fpqc descent along $q$ gives
   \[
-    \omega_Y\simeq q^*\omega_X\otimes\omega_{Y/X}\simeq q^*\omega_X.
-  \]
-
-  Fix a generator $\eta$ of $\omega_Y$.
-  Since $H^0(Y,\omega_Y) = k\eta$, flat base change gives $g^*\eta = \chi(g)\eta$ for every $k$-scheme $T$ and every $g\in G(T)$, where $\chi(g)\in\Gamma(T,\mathcal O_T)^\times$.
-  The assignment $g\mapsto\chi(g)$ is functorial in $T$ and multiplicative, so it defines a character $\chi\colon G\to\mathbb G_m$.
-  For every $m\ge1$, all generators of $\omega_Y^{\otimes m}$ are constant multiples of $\eta^{\otimes m}$ since $H^0(Y,\mathcal O_Y) = k$.
-  Hence fpqc descent gives
-  \[
-    \omega_X^{\otimes m}\simeq\mathcal O_X
+    \omega_X^{\otimes nr}\simeq\mathcal O_X
     \quad\Longleftrightarrow\quad
-    \eta^{\otimes m}\ \text{is $G$-invariant}
-    \quad\Longleftrightarrow\quad \chi^m = 1.
+    \eta^{\otimes r}\ \text{is $G$-invariant}
+    \quad\Longleftrightarrow\quad \chi^r=1.
   \]
-  Taking norms of $q^*\omega_X\simeq\mathcal O_Y$ gives $\omega_X^{\otimes\deg q}\simeq\mathcal O_X$, so the two orders are finite and equal.
+  The least such $r$ is $\ord(\chi)$, so $\ord(K_X)=n\,\ord(\chi)$.
 \end{proof}
 
-\medskip
-For a scheme $Y$ over a field $k$ and a point $y\in Y(k)$, write $y_S\colon S\to Y_S$ for the induced section over a $k$-scheme $S$.
-The \emph{stabilizer} $\operatorname{Stab}(y)\subset\operatorname{Aut}_k(Y)$ is the subgroup functor defined by
-\[
-  \operatorname{Stab}(y)(S)
-  :=\{\varphi\in\operatorname{Aut}_S(Y_S)\mid\varphi\circ y_S=y_S\}.
-\]
-Given an action $\alpha\colon H\to\operatorname{Aut}_k(Y)$ of a $k$-group scheme $H$, the \emph{fixed point functor} $Y^H\subset Y$ is defined on each $k$-scheme $S$ by
-\[
-  Y^H(S):=\{x\in Y(S)\mid h\cdot x_{S'}=x_{S'}
-  \text{ for every }S'\to S\text{ and every }h\in H(S')\},
-\]
-where $x_{S'}$ denotes the pullback of $x$ to $S'$.
-The action fixes $y$ scheme-theoretically if $y\in Y^H(k)$, or equivalently, if $\alpha(H)\subseteq\operatorname{Stab}(y)$; see \cite[Definition~2.2.5 and Theorem~2.2.6]{Brion-structure-2017}.
-
 \begin{lemma}[Regular geometrically non-normal diagonal quotients]\label{prop:diagonal-quotient-nonnormal}
-  Let $C$ be a regular curve over $k$.
-  Let $G:=\mu_n$ act on $C$, and let $E\to B$ be a $G$-torsor with $E$ a smooth curve over $k$.
-  Then the quotient $X:=(C\times_kE)/G$ exists as a $k$-scheme.
-  Write $\alpha\colon G_{\bar k}\to\operatorname{Aut}(C_{\bar k})$ for the induced action.
+  Let $G$ be a finite group scheme over $k$ acting on a regular curve $C$ over $k$.
+  Let $E\to B$ be a left $G$-torsor with $E$ a smooth curve over $k$.
   \begin{enumerate}[label=\textup{(\arabic*)}]
-    \item The scheme $X$ is regular.
-      If $C$ is geometrically reduced, then $X$ is geometrically reduced.
-    \item If $C_{\bar k}$ has a singular point $c\in C_{\bar k}(\bar k)$ such that $\alpha(G_{\bar k})\subseteq\operatorname{Stab}(c)$, then $X$ is geometrically non-normal.
+    \item The quotient $X:=(C\times_kE)/G$ exists as a regular $k$-scheme.
+      If $C$ is geometrically reduced, then so is $X$.
+    \item If $G_{\bar k}$ fixes a singular point of $C_{\bar k}$ scheme-theoretically, then $X$ is geometrically non-normal.
   \end{enumerate}
 \end{lemma}
 
@@ -2570,122 +2472,105 @@ The action fixes $y$ scheme-theoretically if $y\in Y^H(k)$, or equivalently, if 
   If $C$ is geometrically reduced, then $C_{\bar k}\times_{\bar k}E_{\bar k}$ is reduced, and reducedness descends to $X_{\bar k}$.
   This proves \textup{(1)}.
 
-  For \textup{(2)}, work over $\bar k$ and write $\overline C:=C_{\bar k}$, $\overline E:=E_{\bar k}$, $\overline B:=B_{\bar k}$, $\overline G:=G_{\bar k}$, and $\overline X:=X_{\bar k}$.
-  The fixed point $c$ gives a $\overline G$-equivariant section $\overline E\to\overline C\times_{\bar k}\overline E$, which descends to a section
-  \[
-    s\colon\overline B\longrightarrow\overline X
-  \]
-  of the natural morphism $f\colon\overline X\to\overline B$.
-  The curve $\overline B$ is smooth, since geometric regularity descends through the torsor $\overline E\to\overline B$ by \cite[Tag~\href{https://stacks.math.columbia.edu/tag/07NH}{07NH}]{StacksProject}.
-  The two projections induce the following diagram:
+  For \textup{(2)}, we use bars to denote base change to $\bar k$.
+  For example, $\overline C=C\times_k\bar k$.
+  Let $c\in\overline C(\bar k)$ be a singular point fixed scheme-theoretically by $\overline G$.
+  The second projection induces a morphism $f\colon\overline X\to\overline B$ and a Cartesian square
   \[
     \begin{tikzcd}
-      \overline C \times_{\bar k} \overline E \rar["q_{\bar k}"] & \overline X \rar \dar["f"'] & \overline C/\overline G \\
-      & \overline B \ar[u,bend right,"s"']
+      \overline C\times_{\bar k}\overline E \rar["q_{\bar k}"] \dar["\operatorname{pr}_2"'] & \overline X \dar["f"] \\
+      \overline E \rar & \overline B .
     \end{tikzcd}
   \]
+  Indeed, the induced map to $\overline X\times_{\overline B}\overline E$ is a morphism of $\overline G$-torsors over $\overline X$, hence an isomorphism.
+  Consider the section of $\operatorname{pr}_2$ given by
+  \[
+    \overline E\longrightarrow\overline C\times_{\bar k}\overline E,
+    \qquad e\longmapsto(c,e).
+  \]
+  Since $\overline G$ fixes $c$ scheme-theoretically, this section is $\overline G$-equivariant and hence descends to a section $s\colon\overline B\to\overline X$ of $f$.
+
+  We show that $\overline X$ is not normal at the generic point of each component of $s(\overline B)$.
+  The curve $\overline B$ is smooth by descent along the torsor $\overline E\to\overline B$ \cite[Tag~\href{https://stacks.math.columbia.edu/tag/07NH}{07NH}]{StacksProject}.
   Let $\eta$ be the generic point of a component of $\overline B$, put $\ell:=\kappa(\eta)$, and let $\xi:=s(\eta)\in\overline X_\eta(\ell)$.
-  Let $\Omega$ be an algebraic closure of $\ell$ and choose a point $e\in\overline E_\eta(\Omega)$.
-  The point $e$ trivializes the torsor $(\overline E_\eta)_\Omega$, so the map $x\mapsto(x,e)$ followed by the quotient map gives an isomorphism $\overline C_\Omega\simeq(\overline X_\eta)_\Omega$.
-  By the construction of $s$, this isomorphism sends $c_\Omega$ to $\xi_\Omega$.
-  Thus $\overline X_\eta$ is not smooth at $\xi$.
-  Since $\xi$ is $\ell$-rational, its local ring is not regular by \cite[Tag~\href{https://stacks.math.columbia.edu/tag/00TV}{00TV}]{StacksProject}.
-  As $\xi$ is a closed point of the curve $\overline X_\eta$, the local ring $\mathcal O_{\overline X,\xi} = \mathcal O_{\overline X_\eta,\xi}$ has dimension one and hence is not normal.
+  Let $\Omega$ be an algebraic closure of $\ell$ and choose a point $e_0\in\overline E_\eta(\Omega)$.
+  Pulling back the Cartesian square along $e_0\colon\operatorname{Spec}\Omega\to\overline E$ identifies $(\overline X_\eta)_\Omega$ with $\overline C_\Omega$ and $\xi_\Omega$ with $c_\Omega$.
+  Since $c$ is singular, $\overline X_\eta$ is not smooth at $\xi$.
+  As $\xi$ is $\ell$-rational, $\mathcal O_{\overline X_\eta,\xi}$ is not regular.
+  Thus the one-dimensional local ring $\mathcal O_{\overline X,\xi}=\mathcal O_{\overline X_\eta,\xi}$ is not normal.
 \end{proof}
 
 \begin{remark}\label{rmk:diagonal-quotient-cusp}
-  In Lemma~\ref{prop:diagonal-quotient-nonnormal}\textup{(2)}, the orbit morphism $G_{\bar k}\to C_{\bar k}$ of $c$ must be constant.
+  In Lemma~\ref{prop:diagonal-quotient-nonnormal}\,\textup{(2)}, a point $c\in C_{\bar k}(\bar k)$ is fixed scheme-theoretically if the orbit morphism $G_{\bar k}\to C_{\bar k}$, $g\mapsto g\cdot c$, is constant with value $c$ (see \cite[Definition~2.2.5 and Theorem~2.2.6]{Brion-structure-2017}).
   If $G$ is \'{e}tale and $c$ is the unique singular point, then every geometric point of $G$ fixes $c$, which suffices since $G_{\bar k}$ is reduced.
   For non-reduced $G$, the orbit morphism may be nonconstant even when all geometric points fix $c$.
 \end{remark}
 
-\medskip
-\noindent\textbf{The four diagonal quotients.}
-Let $C$ and $G = \mu_n$ be as in Table~\ref{tab:caseB-examples}.
-Assume that $C$ is regular with $H^0(C,\mathcal O_C) = k$ and let $d$ be the weight of $y$.
-On the chart $z = 1$, write $x,y$ for $x/z,y/z^d$, respectively.
-In each example we order these coordinates as $(u,v)$ so that the equation and the action are
-\[
-  f := u^n-h(v) = 0,\qquad
-  \lambda\cdot(u,v) = (\lambda u,v),
-\]
-where $h\in k[v]$ is nonconstant and $h' = 0$.
-The action extends to $C$ by scaling the corresponding homogeneous coordinate.
+\begin{example}\label{ex:caseB-diagonal-quotients}
+  We construct four surfaces $X=(C\times_k E)/G$ in Case~\textup{(B)} of Theorem~\ref{thm:main} with $\ord(K_X)=n$, where $G=\mu_n$.
 
-We take $E$ to be the base change to $k$ of an elliptic curve $E_0/\mathbf F_p$ such that $E_0(\mathbf F_p)$ is cyclic of order $m$ divisible by $n$.
-If $\pi$ denotes the Frobenius endomorphism of $E_0$, then $1-\pi$ is separable with constant kernel $\mathbb Z/m\mathbb Z$.
-By \href{https://www.jmilne.org/math/CourseNotes/AV.pdf\#page=47}{duality for isogenies}, the dual endomorphism of $E_0\simeq E_0^\vee$ has kernel $\mu_m$, giving an embedding $G\hookrightarrow E$ after base change.
-% J. S. Milne, Abelian Varieties (v2.0), Theorem 9.1.
-Let $G$ act on $E$ by translations and set
-\[
-  B := E/G,\qquad X := (C\times_k E)/G.
-\]
-The surface $X$ is regular by Lemma~\ref{prop:diagonal-quotient-nonnormal}\textup{(1)}, and $H^0(X,\mathcal O_X) = k$ since $H^0(C\times_k E,\mathcal O_{C\times_k E}) = k$.
-The monomials of weighted degree two give a $G$-equivariant closed immersion $C\hookrightarrow\mathbb P^N_k$ with a diagonal action on the coordinates.
-By descent along $E\to B$, the induced immersion $C\times_k E\hookrightarrow\mathbb P^N_k\times_k E$ gives a closed immersion of $X$ into a projective bundle over $B$, so $X$ is projective.
-The second projection induces a surjection $X\to B$ onto an elliptic curve, so the Albanese morphism of $X$ is nontrivial.
+  \par\medskip\noindent
+  \begin{minipage}{\linewidth}
+    \centering
+    \small
+    \setlength{\tabcolsep}{3pt}
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}cccr@{\extracolsep{0pt}}l@{\extracolsep{\fill}\hspace{2\tabcolsep}}ccc@{}}
+      \hline
+      Case & $p$ & $k$ & \multicolumn{2}{c}{$C$} & $G$ & $E_0$ & $m=\#E_0(\mathbf F_p)$\\
+      \hline
+      (a) & $2$ & $\mathbf F_2(a,b)$ & $\{y^2=ax^4+bz^4\}$ & ${}\subset \mathbb P_k(1,2,1)$ & $\mu_4$ & $w^2+rw=r^3+1$ & $4$\\
+      (b) & $2$ & $\mathbf F_2(s)$ & $\{y^2z=x^3+sz^3\}$ & ${}\subset \mathbb P^2_k$ & $\mu_3$ & $w^2+w=r^3$ & $3$\\
+      (c) & $3$ & $\mathbf F_3(s)$ & $\{y^2z=x^3+sz^3\}$ & ${}\subset \mathbb P^2_k$ & $\mu_2$ & $w^2=r^3+r^2+1$ & $6$\\
+      (d) & $3$ & $\mathbf F_3(s,t)$ & $\{sx^3+ty^3+z^3=0\}$ & ${}\subset \mathbb P^2_k$ & $\mu_3$ & $w^2=r^3+r^2+1$ & $6$\\
+      \hline
+    \end{tabular*}
+  \end{minipage}
+  \par\medskip
 
-On the chart $z = 1$, the open subset $U$ of $C$ given by $u\ne0$ is a $G$-torsor over $V := \operatorname{Spec}k[v,1/h(v)]$ via $v$.
-The morphism $(U\times_k E)/G\to V$ becomes the projection $U\times_k E\to U$ after base change along $U\to V$, so it is smooth by \cite[Tag~\href{https://stacks.math.columbia.edu/tag/02VL}{02VL}]{StacksProject}.
-Since $V$ is smooth over $k$, the dense open $(U\times_k E)/G\subset X$ is smooth over $k$.
-Thus $X$ is geometrically reduced by \cite[Tag~\href{https://stacks.math.columbia.edu/tag/056V}{056V}]{StacksProject}.
-For any root $\beta\in\bar k$ of $h$, the point $(0,\beta)$ of $C_{\bar k}$ is singular since $n>1$ and $h'=0$.
-The action fixes this point scheme-theoretically, so $X$ is geometrically non-normal by Lemma~\ref{prop:diagonal-quotient-nonnormal}\textup{(2)}.
-
-By adjunction, a global generator $\tau$ of $\omega_C$ is represented on $z = 1$ by
-\[
-  \tau = (du\wedge dv)\otimes f^\vee,
-\]
-where $f^\vee$ is dual to the class of $f$ in $(f)/(f^2)$.
-For the plane cubics this is the usual adjunction formula.
-For the weighted quartic we take $(u,v) = (x,y)$.
-The charts $z = 1$ and $x = 1$ cover this curve.
-Passing to $(1/u,v/u^2)$ multiplies the equation by $u^{-4}$ and the two-form by $-u^{-4}$, so the generator extends across $z = 0$.
-Let $\sigma$ be a nonzero translation-invariant differential on $E$, so that $\tau\otimes\sigma$ generates $\omega_{C\times_k E}$.
-For every $k$-scheme $T$ and every $\lambda\in\mu_n(T)$, the action fixes $f$ and hence $f^\vee$, so
-\[
-  \lambda^*\tau = (\lambda\,du\wedge dv)\otimes f^\vee = \lambda\tau,\qquad
-  \lambda^*(\tau\otimes\sigma) = \lambda(\tau\otimes\sigma).
-\]
-The character $\lambda\mapsto\lambda$ has exact order $n$ since $1,t,\ldots,t^{n-1}$ form a basis of $k[\mu_n] = k[t]/(t^n-1)$.
-Hence Lemma~\ref{lem:canonical-character-descent} gives $\ord(K_X) = n$, and all four surfaces belong to Case~\textup{(B)}.
-
-\begin{example}[$p=2$ and $\ord(K_X)=4$]\label{ex:caseB-char2-order4}%
-  Let $k = \mathbf F_2(a,b)$ with $a,b$ algebraically independent and let
+  In each case, $C$ is regular and $H^0(C,\mathcal O_C)=k$.
+  Let $d$ be the weight of $y$, so $d=2$ in Case~(a) and $d=1$ in the other cases.
+  On the chart $z=1$, write $x$ and $y$ for $x/z$ and $y/z^d$, respectively.
+  Set $(u,v)=(x,y)$ in (a), (b) and (d), and $(u,v)=(y,x)$ in (c).
+  In these coordinates, the equation of $C$ and the $G$-action are
   \[
-    C = \{y^2 = ax^4+bz^4\}\subset\mathbb P_k(1,2,1).
+    f := u^n-h(v) = 0,\qquad
+    \lambda\cdot(u,v) = (\lambda u,v),
   \]
-  Eliminating $b$ on $z = 1$ and $a$ on $x = 1$ identifies both coordinate rings with localizations of polynomial rings over $\mathbf F_2$, so $C$ is regular.
-  The projection $[x:y:z]\mapsto[x:z]$ pushes $\mathcal O_C$ forward to $\mathcal O_{\mathbb P^1}\oplus\mathcal O_{\mathbb P^1}(-2)$, giving $H^0(C,\mathcal O_C) = k$ and $p_a(C) = 1$.
-  Take $(u,v) = (x,y)$ and $n = 4$.
-  Then $h(v) = (v^2-b)/a$ and the fixed singular point is $[0:\sqrt b:1]$.
-  The elliptic curve $E_0\colon w^2+rw = r^3+1$ has four $\mathbf F_2$-points, and $(1,0)$ has order four since its inverse is $(1,1)$.
-\end{example}
+  where $h\in k[v]$ is nonconstant and $h' = 0$.
+  The action extends to $C$ by scaling the corresponding homogeneous coordinate.
 
-\begin{example}[$p=2$ and $\ord(K_X)=3$]\label{ex:caseB-char2-order3}%
-  Let $k = \mathbf F_2(s)$ and let $C\subset\mathbb P^2_k$ be the cubic $y^2z = x^3+sz^3$.
-  Eliminating $s$ on $z = 1$ proves regularity there, and $C$ is smooth at $[0:1:0]$.
-  The hypersurface exact sequence gives $H^0(C,\mathcal O_C) = k$.
-  Take $(u,v) = (x,y)$ and $n = 3$.
-  Then $h(v) = v^2-s$ and the fixed cusp is $[0:\sqrt s:1]$.
-  The elliptic curve $E_0\colon w^2+w = r^3$ has three $\mathbf F_2$-points.
-\end{example}
+  Set $E:=E_0\times_{\mathbf F_p}k$.
+  In each case, $E$ contains a subgroup scheme isomorphic to $G=\mu_n$.
+  Let $G$ act on $E$ by translations and set
+  \[
+    B := E/G,\qquad X := (C\times_k E)/G.
+  \]
 
-\begin{example}[$p=3$ and $\ord(K_X)=2$]\label{ex:caseB-order2}%
-  Let $k = \mathbf F_3(s)$ and let $C\subset\mathbb P^2_k$ be the cubic $y^2z = x^3+sz^3$.
-  As in Example~\ref{ex:caseB-char2-order3}, $C$ is regular with $H^0(C,\mathcal O_C) = k$.
-  Take $(u,v) = (y,x)$ and $n = 2$.
-  Then $h(v) = v^3+s$ and the fixed cusp is $[-\sqrt[3]{s}:0:1]$.
-  The elliptic curve $E_0\colon w^2 = r^3+r^2+1$ has six $\mathbf F_3$-points, which form a cyclic group.
-\end{example}
+  We show that $X$ belongs to Case~\textup{(B)} and that $\ord(K_X)=n$.
+  The surface $X$ is regular (Lemma~\ref{prop:diagonal-quotient-nonnormal}\,\textup{(1)}), satisfies $H^0(X,\mathcal O_X) = k$ and is projective.
+  The second projection induces a surjection $X\to B$ onto an elliptic curve, so the Albanese morphism of $X$ is nontrivial.
 
-\begin{example}[$p=3$ and $\ord(K_X)=3$]\label{ex:caseB-order3}%
-  Let $k = \mathbf F_3(s,t)$ and let $C\subset\mathbb P^2_k$ be the cubic $sx^3+ty^3+z^3 = 0$.
-  The charts $x = 1$ and $y = 1$ cover $C$.
-  Eliminating $s$ and $t$, respectively, proves regularity, and the hypersurface exact sequence gives $H^0(C,\mathcal O_C) = k$.
-  Take $(u,v) = (x,y)$ and $n = 3$.
-  Then $h(v) = -(tv^3+1)/s$ and the fixed singular point is $[0:-1/\sqrt[3]{t}:1]$.
-  Take $E_0$ as in Example~\ref{ex:caseB-order2}.
+  On the chart $z = 1$, the open subset $U$ of $C$ given by $u\ne0$ is a $G$-torsor over $V := \operatorname{Spec}k[v,1/h(v)]$ via $v$.
+  The morphism $(U\times_k E)/G\to V$ becomes the projection $U\times_k E\to U$ after base change along $U\to V$, so it is smooth.
+  Since $V$ is smooth over $k$, the dense open $(U\times_k E)/G\subset X$ is smooth over $k$.
+  Thus $X$ is geometrically reduced.
+  For any root $\beta\in\bar k$ of $h$, the point $(0,\beta)$ of $C_{\bar k}$ is singular since $n>1$ and $h'=0$.
+  The action fixes this point scheme-theoretically, so $X$ is geometrically non-normal by Lemma~\ref{prop:diagonal-quotient-nonnormal}\,\textup{(2)}.
+
+  By adjunction, a global generator $\tau$ of $\omega_C$ is represented on $z = 1$ by
+  \[
+    \tau = (du\wedge dv)\otimes f^\vee,
+  \]
+  where $f^\vee$ is dual to the class of $f$ in $(f)/(f^2)$.
+  Let $\sigma$ be a nonzero translation-invariant differential on $E$, so that $\tau\otimes\sigma$ generates $\omega_{C\times_k E}$.
+  For every $k$-scheme $T$ and every $\lambda\in\mu_n(T)$, the action fixes $f$ and hence $f^\vee$, so
+  \[
+    \lambda^*\tau = (\lambda\,du\wedge dv)\otimes f^\vee = \lambda\tau,\qquad
+    \lambda^*(\tau\otimes\sigma) = \lambda(\tau\otimes\sigma).
+  \]
+  This is the tautological character of $\mu_n$ and has order $n$.
+  Hence Lemma~\ref{lem:canonical-character-descent} gives $\ord(K_X) = n$.
 \end{example}
 
 \subsection{A foliation quotient in characteristic five}\label{sec:caseC-order-five-example}%
@@ -2832,7 +2717,7 @@ The following example constructs a geometrically non-normal regular projective s
   This relation does not hold in any of the six charts in the above table.
   For example, on \(V_1\), the congruences \(-c_1\equiv\vartheta(g)\), \(c_2\equiv\vartheta(g)\,t\), \(2t\equiv\vartheta(g)\,w\), and \(3w\equiv0\) force \(w(x)=0\), then \(t(x)=0\), then \(c_2(x)=0\), which is absurd.
   Thus $\vartheta$ does not vanish at $s$.
-  At \(s_0\), recall from \cite{WZ26} that, 
+  At \(s_0\), recall from \cite{WZ26} that
   \[
     \mathcal O_{X,P}=k\bigl[U^aT^b:\ 0\le2b\le5a\bigr]_{\mathfrak m},\qquad
     \partial=T\partial_T+U(T\partial_{c_1}+T^2\partial_{c_2}),
@@ -2888,22 +2773,31 @@ The following example constructs a geometrically non-normal regular projective s
   Moreover, $X$ carries a numerically trivial line bundle of exact order $p$.
 \end{example}
 \begin{proof}
-  First form the product over $k_0=\mathbb F_p(a,b)$.
-  Its affine chart $z=w=1$ is regular since eliminating $a,b$ identifies its coordinate ring with a localization of $\mathbb F_p[x,y,u,v]$.
-  The same argument applies to each affine cubic.
-  Both cubics are smooth at their respective points at infinity $O_C=(0:1:0)$ and $O_D=(0:1:0)$, since the partial derivatives with respect to $z$ and $w$ are nonzero there.
-  Near the boundary the product is therefore smooth over the other regular factor.
-  For $p=2$ the equation $s^3=t^2-a$ makes $k$ finite separable over $k_0(t)$, and for $p=3$ the equation $t^2=s^3+a$ makes $k$ finite separable over $k_0(s)$.
-  Thus $X$ remains regular over $k$.
+  Let $X_0=C_0\times_{k_0}D_0$, where $C_0$ and $D_0$ are defined by the same equations over $k_0=\mathbb F_p(a,b)$.
+  On the affine chart $U$ given by $z=w=1$, substituting $a=y^2-x^3$ and $b=v^2-u^3$ gives
+  \[
+    \frac{k_0[x,y,u,v]}{(y^2-x^3-a,\,v^2-u^3-b)}
+    \simeq S^{-1}\mathbb F_p[x,y,u,v],
+    \qquad S=\mathbb F_p[y^2-x^3,v^2-u^3]\setminus\{0\}.
+  \]
+  Thus $U$ is regular.
+  The same argument gives regularity of $C_0$ and $D_0$ away from their points at infinity $O_C=(0:1:0)$ and $O_D=(0:1:0)$, where they are smooth.
+  At any point outside $U$, at least one factor is smooth over $k_0$, so the projection onto the other factor is smooth there.
+  Hence $X_0$ is regular.
 
-  Over $\bar k$ both cubics are integral and cuspidal, so $X$ is geometrically integral with $H^0(X,\mathcal O_X)=k$.
+  For $p=2$, the equation $s^3=t^2-a$ makes $k$ finite separable over $k_0(t)$, and for $p=3$, the equation $t^2=s^3+a$ makes $k$ finite separable over $k_0(s)$.
+  Thus $X=X_0\times_{k_0}k$ is regular.
+
+  Over $\bar k$, both cubics are integral and cuspidal, so $X$ is geometrically integral with $H^0(X,\mathcal O_X)=k$.
   The normalization of $X_{\bar k}$ is $\mathbb P^1\times\mathbb P^1$, so $\dim\Alb_{X/k}=0$.
   Adjunction gives $\omega_C\simeq\mathcal O_C$ and $\omega_D\simeq\mathcal O_D$, hence $\omega_X\simeq\mathcal O_X$.
   Since both cubics have arithmetic genus one, the K\"unneth formula gives $h^1(X,\mathcal O_X)=2$ and $h^2(X,\mathcal O_X)=1$, so $\chi(\mathcal O_X)=0$.
 
   Put $P=(s:t:1)\in C(k)$.
-  On the chart $z=1$, the line $x=s$ cuts out $(y-t)^2=0$ if $p=2$, and the line $y=t$ cuts out $(x-s)^3=0$ if $p=3$.
-  Since $O_C$ is the only possible pole, we obtain
+  On $z=1$, the equation of $C$ is $y^2-t^2=x^3-s^3$.
+  If $p=2$, setting $x=s$ gives $(y-t)^2=0$, so the zero divisor of $x/z-s$ is $2P$.
+  If $p=3$, setting $y=t$ gives $(x-s)^3=0$, so the zero divisor of $y/z-t$ is $3P$.
+  Since $O_C$ is the only possible pole and principal divisors have degree zero, we obtain
   \[
     \begin{cases}
       \operatorname{div}_C(x/z-s)=2P-2O_C & \text{if }p=2,\\
@@ -2912,30 +2806,6 @@ The following example constructs a geometrically non-normal regular projective s
   \]
   Since $h^0(C,\mathcal O_C(O_C))=1$ by Riemann--Roch, $\mathcal O_C(P-O_C)$ has exact order $p$.
   Its pullback to $X$ is numerically trivial and has the same order by restriction to $C\times\{O_D\}$.
-\end{proof}
-
-\subsection{The optimal uniform exponent}\label{sec:optimal-uniform-exponent}
-\begin{proof}[Proof of Corollary~\ref{cor:torsion-all-characteristics}]
-  Suppose first that $X$ is geometrically non-normal.
-  Then $p>0$ and $pL\sim0$ by Proposition~\ref{prop:Alb-trivial}.
-  If $p\ge7$, Corollary~\ref{cor:case-C-p-ge7} gives $L\sim0$.
-
-  Now suppose that $X$ is geometrically normal and let $S\to X_{\bar k}$ be the minimal resolution.
-  In positive characteristic, Proposition~\ref{prop:geo-normal-alb} and its proof show that $S$ is rational or the resolution is crepant, and every exceptional curve is rational.
-  In characteristic zero the resolution is the identity since $X$ is smooth.
-  Since the exceptional curves are rational and the fibers are connected, the Albanese morphism of $S$ descends to $X_{\bar k}$, so $b_1(S)=0$ by Lemma~\ref{prop:Alb-eq-dim}\,\textup{(1)}.
-  If $S$ is rational, then $\chi(\mathcal O_S)=1$.
-  In the crepant case $K_S\equiv0$, so Noether's formula gives $12\chi(\mathcal O_S)=2+b_2(S)>0$.
-  Thus Leray, Riemann--Roch and Serre duality give
-  \[
-    h^0(X,L)+h^0(X,\omega_X\otimes L^{-1})
-    \ge\chi(X,L)=\chi(\mathcal O_X)\ge\chi(\mathcal O_S)>0.
-  \]
-  A numerically trivial line bundle with a nonzero section is trivial, so $L$ is isomorphic to $\mathcal O_X$ or $\omega_X$.
-  Hence $\lvert\Pic_{\mathrm{num}=0}(X)\rvert\le2$, so $2L\sim0$.
-
-  Example~\ref{ex:p2-torsion-chi-zero-order-two} realizes orders two and three, and the canonical bundle in Example~\ref{ex:case-C-p5} has order five.
-  Thus the least uniform exponent is $\operatorname{lcm}(2,3,5)=30$.
 \end{proof}
 
 % \bibliographystyle{alpha}
@@ -2986,12 +2856,6 @@ Fabio Bernasconi and Gebhard Martin.
 Michel Brion.
 \newblock Some structure theorems for algebraic groups.
 \newblock In {\em Algebraic groups: structure and actions}, volume~94 of {\em Proc. Sympos. Pure Math.}, pages 53--126. American Mathematical Society, Providence, RI, 2017.
-
-\bibitem[Bri]{Brion-equivariantly-normal}
-Michel Brion.
-\newblock Equivariantly normal varieties.
-\newblock Preprint, author's version.
-\newblock \url{https://www-fourier.univ-grenoble-alpes.fr/~mbrion/env.pdf}.
 
 \bibitem[BT22]{Bernasconi-Tanaka-22}
 Fabio Bernasconi and Hiromu Tanaka.
@@ -3059,6 +2923,11 @@ Murray Gerstenhaber.
 Robin Hartshorne.
 \newblock {\em Algebraic geometry}, volume 52 of {\em Graduate Texts in Mathematics}.
 \newblock Springer-Verlag, New York-Heidelberg, 1977.
+
+\bibitem[Has15]{Hashimoto-2015}
+Mitsuyasu Hashimoto.
+\newblock Equivariant class group. {III}. Almost principal fiber bundles.
+\newblock \href{https://arxiv.org/abs/1503.02133v1}{arXiv:1503.02133v1}, 2015.
 
 \bibitem[HPZ19]{HPZ19}
 Christopher~D. Hacon, Zsolt Patakfalvi, and Lei Zhang.
@@ -3196,11 +3065,6 @@ Hiromu Tanaka.
 Hiromu Tanaka.
 \newblock Unboundedness of regular del {Pezzo} surfaces over imperfect fields.
 \newblock \href{https://arxiv.org/abs/2611.24087v2}{arXiv:2611.24087}, 2026.
-
-\bibitem[Via26]{Vial-2026}
-Charles Vial.
-\newblock Fundamental group schemes of globally {$F$}-regular varieties, 2026.
-\newblock \href{https://arxiv.org/abs/2607.26785}{arXiv:2607.26785}.
 
 \bibitem[Wit08]{Wittenberg-2008}
 Olivier Wittenberg.
