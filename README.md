@@ -1,4 +1,4 @@
-# Regular surfaces over imperfect fields
+# Algebraic Geometry over Imperfect Fields
 
 When does a regular projective surface with numerically trivial canonical
 class remain integral or normal after base change? How large can the order of
