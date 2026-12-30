@@ -1,14 +1,16 @@
 # Lean plan for Riemann–Hurwitz and Geometric Singularities via Arithmetic Tensor Geometry
 
-[Manuscript](../main.tex) · [PDF](../main.pdf) · [Dependency diagram](../main.tex#L308) · [Lean checks](Targets.lean)
+[Manuscript](../main.tex) · [PDF](../main.pdf) · [Dependency diagram](../main.tex#L311) · [Lean checks](Targets.lean)
 
-**Next target — Example 4.9, comparing étale and wild separable factors.** Lean proves
+**Theorems A, B and C are proved.** Lean verifies
 [Theorem A](../../../lean/Ramification/Ramification/GlobalLoss.lean#L126),
 [Theorem B(1)](../../../lean/Ramification/Ramification/TheoremBOne.lean),
-[Theorem B(2)](../../../lean/Ramification/Ramification/TheoremBTwo.lean), its
-[finite cutoff](../../../lean/Ramification/Ramification/FiniteTheoremB.lean) and
+[recovery in Theorem B(2)](../../../lean/Ramification/Ramification/TheoremBTwo.lean), its
+[explicit linear system](../../../lean/Ramification/Ramification/TheoremBLinear.lean) and
 [Theorem B(3)](../../../lean/Ramification/Ramification/TheoremBThree.lean).
-[Theorem C under the hypotheses of A](../../../lean/Ramification/Ramification/TameComparison.lean) is proved. [Theorem C](../../../lean/Ramification/Ramification/TheoremC.lean) also holds for the determinant-corrected filtration loss on arbitrary covers. The
+[Theorem C](../../../lean/Ramification/Ramification/TheoremC.lean) is proved for
+full loss data, and [TameEven](../../../lean/Ramification/Ramification/TameEven.lean)
+proves the even-derivative assertion. The
 [verified foundations](#verified-foundations) also include the finite-support
 formula and Definition 2.1 through Lemma 2.5. Manuscript numbers identify
 results and do not set the work order.
@@ -19,7 +21,7 @@ results and do not set the work order.
 | --- | --- | --- |
 | 1 · [Theorem A](#theorem-a) | Intrinsic global loss, the Euler characteristic identity and nonnegative slope. | Finite-support sheaves, trace and different, normalization of a Frobenius twist. |
 | 2 · [Theorem B](#theorem-b) | Recover the genus congruence, delta multiset and smoothness criterion from higher odd derivatives. | The decomposition in A, separable symmetry, conductor lengths, Tate divisibility and stabilization. |
-| 3 · [Theorem C](#theorem-c) | Recover both loss functions and the weighted ramification indices for tame covers of arbitrary inseparable degree. | The arbitrary-cover construction, the polynomial in 6.3 and the tame calculation in 6.6. This can proceed independently of B. |
+| 3 · [Theorem C](#theorem-c) | Recover both losses from the full loss and the separable loss and weighted indices from even derivatives alone. | The arbitrary-cover construction, the polynomial in 6.3 and the tame calculation in 6.6. This can proceed independently of B. |
 
 For each goal, work back from its statement to the first missing input. Prove
 the needed part of a supporting result and return to the main proof.
@@ -42,7 +44,7 @@ the needed part of a supporting result and return to the main proof.
 projective integral curves, the [trace pairing](#trace-pairing) embeds
 $\mathcal B=h_*\mathcal O_Z$ into its dual. Its cokernel $T$ has finite
 support. The [finite-support formula](#finite-support) gives the weighted
-length sum over closed points of $Y$ in the [proof of A](../main.tex#L992).
+length sum over closed points of $Y$ in the [proof of A](../main.tex#L995).
 
 At a closed point $Q$ of $Y$, let $A=\mathcal O_{Y,Q}$ and let $B$ be its
 integral closure in $K(Z)$. The [stalk comparison](#stalk-comparison) and
@@ -105,7 +107,7 @@ The [trace-dual inverse columns](../../../lean/Ramification/Ramification/TraceIn
 give [zero residue for the separable loss](../../../lean/Ramification/Ramification/SeparableResidue.lean).
 The [local conductor calculation](../../../lean/Ramification/Ramification/ConductorResidue.lean)
 and [normalization sum](../../../lean/Ramification/Ramification/NormalizationResidue.lean)
-give the first identity in [Proposition 4.1](../main.tex#L1065).
+give the first identity in [Proposition 4.1](../main.tex#L1068).
 For [any intermediate model](../../../lean/Ramification/Ramification/CoverGenus.lean)
 this is $R_f=qC-2\Delta_e$ with $C$ a natural number and
 $\Delta_e=g_X-g_{Z_e}$. [Signed arithmetic](../../../lean/Ramification/Ramification/SignedGenus.lean)
@@ -220,15 +222,18 @@ with inseparable residue. Its weighted conductor would be at least $p^e(p-1)$,
 contradicting the pointwise bound. [Stabilization](../../../lean/Ramification/Ramification/Stabilization.lean)
 deduces smoothness and the full geometric genus drop without invoking Hilario–Stöhr.
 
-**B(2) proved.** [TheoremBTwo](../../../lean/Ramification/Ramification/TheoremBTwo.lean)
+**B(2) recovery and finite cutoff.** [TheoremBTwo](../../../lean/Ramification/Ramification/TheoremBTwo.lean)
 compares covers at independently specified exponents, recovers the [bivariate
 loss](../../../lean/Ramification/Ramification/Bivariate.lean) from the global loss,
 and proves Corollary 4.5. [FiniteTheoremB](../../../lean/Ramification/Ramification/FiniteTheoremB.lean)
-gives a uniform, noncomputable cutoff for each fixed degree.
+gives a uniform cutoff for each fixed degree.
+[TheoremBLinear](../../../lean/Ramification/Ramification/TheoremBLinear.lean)
+proves the explicit formula for the cutoff and reconstructs the multiset
+by solving the linear system in the [revised statement](../main.tex#L266).
 
 ### Self-contained proof of Lemma 2.9
 
-[Lemma 2.9](../main.tex#L777) is proved in
+[Lemma 2.9](../main.tex#L780) is proved in
 [GorensteinColength](../../../lean/Ramification/Ramification/GorensteinColength.lean).
 The older proof from `~/math/tasks/ATGRamification/recovery-arbitrary-q.tex`,
 lines 87–96, is also formalized and used for twists. Neither proof invokes
@@ -267,7 +272,9 @@ the slope, real functional equation and higher odd derivative criterion.
 
 [Theorem C](../../../lean/Ramification/Ramification/TheoremC.lean) recovers both
 functions and the weighted indices for the determinant-corrected loss of arbitrary
-covers in positive characteristic. The proof uses no degree as input.
+tame covers in positive characteristic given the full loss. Neither degree is needed.
+[The even-derivative assertion](#revision-review) recovers the separable loss
+and weighted indices under the same tame hypotheses.
 
 - [GenericFiltration](../../../lean/Curves/Curves/GenericFiltration.lean) and
   [GenericInjection](../../../lean/Curves/Curves/GenericInjection.lean) contract
@@ -278,12 +285,12 @@ covers in positive characteristic. The proof uses no degree as input.
   proves independence of the parameter in every rank.
 - [GeneralLoss](../../../lean/Ramification/Ramification/GeneralLoss.lean) uses
   the correction $\chi_k(Z)-\chi_k(X)$ minus the sum of layer colengths.
-  This gives the numerical identity of [6.1](../main.tex#L1592).
+  This gives the numerical identity of [6.1](../main.tex#L1678).
   [ReducedComparison](../../../lean/Ramification/Ramification/ReducedComparison.lean)
   identifies the layers for a reduced twist with the normalization loss.
   [LossAgreement](../../../lean/Ramification/Ramification/LossAgreement.lean)
   proves agreement with A under its hypotheses, including vanishing of the linear correction.
-- **[Lemma 6.2](../main.tex#L1606) is proved.**
+- **[Lemma 6.2](../main.tex#L1692) is proved.**
   [TwistFactorization](../../../lean/Curves/Curves/TwistFactorization.lean)
   gives the unique finite dominant lift through any finite regular modification
   of the reduced twist. [TensorLength](../../../lean/Curves/Curves/TensorLength.lean)
@@ -317,7 +324,7 @@ covers in positive characteristic. The proof uses no degree as input.
   identifies the correction with the difference of vector-bundle degrees for
   any separable factor, using [TwistDegree](../../../lean/Ramification/Ramification/TwistDegree.lean)
   to realize the Frobenius factorization.
-- **[Theorem 6.1](../main.tex#L1592) is proved in positive characteristic.**
+- **[Theorem 6.1](../main.tex#L1678) is proved in positive characteristic.**
   [DeterminantDegree](../../../lean/Curves/Curves/DeterminantDegree.lean) compares
   a bundle and a free bundle using a common subbundle. The top exterior power
   preserves each local colength. [LayerDeterminant](../../../lean/Ramification/Ramification/LayerDeterminant.lean)
@@ -329,15 +336,15 @@ covers in positive characteristic. The proof uses no degree as input.
 - [GeneralPolynomial](../../../lean/Ramification/Ramification/GeneralPolynomial.lean)
   and [GeneralIndependence](../../../lean/Ramification/Ramification/GeneralIndependence.lean)
   give the limiting slope, logarithmic polynomial and fixed-degree independence
-  of [6.3](../main.tex#L1685). [GeneralCongruence](../../../lean/Ramification/Ramification/GeneralCongruence.lean)
-  proves [6.4](../main.tex#L1711) using the signed residue and Tate divisibility.
-- **[Lemma 6.6](../main.tex#L1756) is proved.** [TameLocalLoss](../../../lean/Ramification/Ramification/TameLocalLoss.lean)
+  of [6.3](../main.tex#L1771). [GeneralCongruence](../../../lean/Ramification/Ramification/GeneralCongruence.lean)
+  proves [6.4](../main.tex#L1797) using the signed residue and Tate divisibility.
+- **[Lemma 6.6](../main.tex#L1842) is proved.** [TameLocalLoss](../../../lean/Ramification/Ramification/TameLocalLoss.lean)
   uses the different criterion for tameness. Residue lifts times powers of a
   uniformizer give an integral basis. The different gives equality in the
   determinant bound for the columns of the embedding matrix, which determines
   the Smith exponents. [TameIndices](../../../lean/Ramification/Ramification/TameIndices.lean)
   collects the geometric sums with residue-degree multiplicities.
-- **[Theorem C](../main.tex#L296)** is proved for the covers of A in
+- The full-loss assertion of **[Theorem C](../main.tex#L298)** is proved for the covers of A in
   [TameComparison](../../../lean/Ramification/Ramification/TameComparison.lean).
   [TameInversion](../../../lean/Ramification/Ramification/TameInversion.lean)
   recovers multiplicities from the least remaining exponent after clearing
@@ -362,7 +369,7 @@ with the third suffice by [finite moment detection](../../../lean/Ramification/R
 [Corollary 4.5](../../../lean/Ramification/Ramification/TheoremBTwo.lean) recovers the geometric genus
 under the stated genus bound.
 
-[Corollary 5.2](../../../lean/Ramification/Ramification/CorollaryFiveTwo.lean) is proved.
+[Corollary 5.4](../../../lean/Ramification/Ramification/CorollaryFiveFour.lean) is proved.
 [CircleCover](../../../lean/Ramification/Ramification/CircleCover.lean) clears the denominators of the
 separable exponents. [EvenSeparation](../../../lean/Ramification/Ramification/EvenSeparation.lean)
 separates the two symmetric products by coprimality on the unit circle.
@@ -393,7 +400,7 @@ the global losses and computes the first geometric delta multiset.
 The four sharpness conclusions are fields of `SharpPair`.
 [SharpWitness](../../../lean/Ramification/Ramification/SharpWitness.lean) gives the completed image $k[[u^p]][u^{q+1}]$
 on the normalized twist in `Source.cusp_witness`. Its `rational_examples` specializes
-to $k=k_0(a)$ for any constant field of characteristic $p$, including the manuscript's
+to $k=k_0(a)$ for any constant field of characteristic $p$, including
 $k_0=\overline{\mathbb F}_p$.
 
 [Theorem 4.8](../../../lean/Ramification/Ramification/TheoremFourEight.lean) is proved in
@@ -426,14 +433,98 @@ twist kills the normalization losses. The two losses are $(1-p)t$ and $0$.
 Their higher odd derivatives agree, but the first slopes differ modulo
 $p^2(p-1)/2$, including when $p=2$.
 
-### Remaining results
+### Revision review
 
-Example 4.9 comes first, followed by Proposition 5.3.
+**[Theorem C](../main.tex#L298) is complete.**
+In [TameEven](../../../lean/Ramification/Ramification/TameEven.lean),
+`Ramification.Curve.theoremC_even` assumes equality of even derivatives
+of positive order at zero. It concludes equality of the separable losses
+and the multisets of residue-weighted tame indices greater than one.
+
+1. [SameEven.sum_eq](../../../lean/Ramification/Ramification/EvenData.lean)
+   uses analyticity and vanishing at zero to identify $L(t)+L(-t)$.
+2. The separable functional equation rewrites $H(t)+H(-t)$ as
+   $2H(t)-2H'(0)t$. The inseparable polynomial becomes $PP^*$ after
+   absorbing a linear correction. Thus `Tame.Presentation.even` gives
+   a presentation with the tame multiset doubled.
+3. [Tame.recover](../../../lean/Ramification/Ramification/TameRecovery.lean)
+   recovers $2H$ and the doubled multiset. Cancelling two pointwise and
+   in each multiplicity yields the assertion.
+
+**[Lemma 5.1](../main.tex#L1446) includes strict positivity.**
+[PositiveSmith](../../../lean/Ramification/Ramification/PositiveSmith.lean)
+proves `branchFactors_positive` for the same branch conditions used in
+[BranchConditions](../../../lean/Ramification/Ramification/BranchConditions.lean).
+The constant and leading coefficients are positive. In degree two,
+[smith_pairs](../../../lean/Ramification/Ramification/TheoremTwoTen.lean)
+counts $d(2q-c)>0$ indices whose paired exponents sum to one.
+One exponent in each such pair is one, giving the linear coefficient.
+Normalization by the positive value at one preserves positivity.
+
+**[Theorem B(2)](../main.tex#L262) includes explicit linear reconstruction.**
+[Ramification.Curve.theoremB_linear](../../../lean/Ramification/Ramification/TheoremBLinear.lean)
+uses the same degree and delta bounds as the original recovery theorem.
+The construction follows the [fixed-degree argument](../main.tex#L1497).
+
+1. [ReconstructionMatrix](../../../lean/Ramification/Ramification/ReconstructionMatrix.lean)
+   enumerates integer coefficients summing to $q$ and normalizes each factor
+   at one. It retains the irreducible, oriented factors with strictly positive
+   coefficients and degree one or two, with only linear factors for $p=2$.
+   For $L=\sum_{F\in\mathcal U}\deg F$, the rows use orders $3,5,\ldots,2L+1$.
+2. [ReconstructionLog](../../../lean/Ramification/Ramification/ReconstructionLog.lean)
+   differentiates the logarithm of the odd quotient. Each denominator is
+   $FF^*$. [ReconstructionFactors](../../../lean/Ramification/Ramification/ReconstructionFactors.lean)
+   proves coprimality of $F$ with its numerator and all other denominators.
+3. [ReconstructionSum](../../../lean/Ramification/Ramification/ReconstructionSum.lean)
+   clears the denominators, bounding the numerator degree by $2L$.
+   [ReconstructionJet](../../../lean/Ramification/Ramification/ReconstructionJet.lean)
+   uses the vanishing derivatives of a kernel vector and finite moment
+   detection to prove that this numerator is zero. Reduction modulo each
+   factor then forces the corresponding coordinate to vanish.
+4. [ReconstructionData](../../../lean/Ramification/Ramification/ReconstructionData.lean)
+   proves $An=b$ for the actual multiplicities. The columns are independent,
+   so [ReconstructionSolve](../../../lean/Ramification/Ramification/ReconstructionSolve.lean)
+   recovers $n=(A^\mathsf{T}A)^{-1}A^\mathsf{T}b$ and repeats each normalized
+   value $qF'(1)$ according to its count. The proof uses exact real numbers
+   and verifies that the counts and delta values are natural numbers.
+
+**Other changes.** [Proposition 4.7](../main.tex#L1274) already accepts an
+arbitrary field of characteristic $p$ with $a\notin k^p$. The field in
+[Theorem 4.8](../main.tex#L1318) is unchanged.
+[Corollary 5.4](../main.tex#L1601) is now `corollaryFiveFour`.
+The former imports and names `corollaryFiveTwo` and `corollaryFiveThree`
+remain available for compatibility.
+
+### Examples 5.2 and 5.3
+
+[Example 5.2](../main.tex#L1516) is proved in
+[ExampleFiveTwo](../../../lean/Ramification/Ramification/ExampleFiveTwo.lean).
+The theorem `exampleFiveTwo` takes any characteristic-two constant field and
+$b\ne 0,1$. It realizes the equation over the rational function field in $a$.
+[EightMarked](../../../lean/Ramification/Ramification/EightMarked.lean)
+computes the completed colengths at the roots and proves vanishing everywhere
+else, including infinity. [EightTwist](../../../lean/Ramification/Ramification/EightTwist.lean)
+transfers the three contributions to the geometric delta multiset.
+The purely inseparable map with coordinate $x^4$ has degree eight and loss
+$2\ell_1+\ell_2$. [EightMatrix](../../../lean/Ramification/Ramification/EightMatrix.lean)
+derives the columns by differentiating the logarithmic derivative identity.
+For any characteristic-two cover with $q=8$ and $2\delta_{\max}<8$,
+`reconstruction` proves that the derivative triple $(132,-5520,40992)$
+is equivalent to the multiset $\{1,1,2\}$.
+
+[Example 5.3](../main.tex#L1555) is proved in
+[ExampleFiveThree](../../../lean/Ramification/Ramification/ExampleFiveThree.lean).
+The lemmas `cubic_rank`, `quintic_rank` and `pole_rank` identify the local
+ranks. Theorem `exampleFiveThree` gives the exact zeros and the collision
+at $\delta=2$. The lemmas `zero_lines` and `center_zeros` give the two
+vertical lines and invariance under centering.
+
+### Remaining results
 
 | Result | Estimated difficulty | Main work |
 | --- | --- | --- |
-| [Example 4.9](../main.tex#L1396) | Hard | Construct both double covers of the same genus-one target. Prove one is étale and locate the two wild poles of the other. Reuse the cusp and pole losses. |
-| [Proposition 5.3](../main.tex#L1541) | Very hard | Compute the completed images for a double root and two simple roots in odd characteristic. Compare the Smith exponents for every $e\ge 2$. |
+| [Example 4.9](../main.tex#L1399) | Hard | Construct both double covers of the same genus-one target. Prove one is étale and locate the two wild poles of the other. Reuse the cusp and pole losses. |
+| [Proposition 5.5](../main.tex#L1627) | Very hard | Compute the completed images for a double root and two simple roots in odd characteristic. Compare the Smith exponents for every $e\ge 2$. |
 
 ## Verified foundations
 
@@ -717,7 +808,7 @@ to the Smith orders twice even though it appears just once in the product index.
 
 ### Local slope
 
-For the derivative assertion of [Theorem 2.6(3)](../main.tex#L641), let $E/F$
+For the derivative assertion of [Theorem 2.6(3)](../main.tex#L644), let $E/F$
 be finite separable and $L/F$ finite normal separable containing $E$.
 The [trace Gram matrix](../../../lean/Ramification/Ramification/EmbeddingTrace.lean#L89)
 over $\mathcal O_L$ is $D^{\mathsf t}D$ in integral bases, where $D$ is
@@ -854,7 +945,7 @@ The [audit](Targets.lean#L680) covers the curve theory and the
 Let $C/k$ be a regular proper integral curve and $(k')^q\subseteq k$ for
 $q=p^e$. Write $D=C_{k'}$, $W=D_{\rm red}$ and $\nu:V\to W$ for its
 normalization. The [Lean statement](../../../lean/Ramification/Ramification/ConstantNormalization.lean#L33)
-of [Proposition 2.11](../main.tex#L862) uses the [canonical normalization](../../../lean/Ramification/Ramification/NormalizationIdentity.lean#L63)
+of [Proposition 2.11](../main.tex#L865) uses the [canonical normalization](../../../lean/Ramification/Ramification/NormalizationIdentity.lean#L63)
 and the [following identity](../../../lean/Ramification/Ramification/NormalizationIdentity.lean#L33).
 $$
 \chi_{k'}(V)-\chi_k(C)=
@@ -981,7 +1072,7 @@ lake --wfail build Ramification Curves
 lake env lean -j1 -DautoImplicit=false -DwarningAsError=true ../../papers/ramification/lean-blueprint/Targets.lean
 ```
 
-The 2,917 `#print axioms` checks report only `propext`, `Classical.choice` and
+The 3,040 `#print axioms` checks report only `propext`, `Classical.choice` and
 `Quot.sound`. Record any extra hypotheses alongside each future theorem, especially
 Stöhr's conductor formulas and the Hilario–Stöhr
 stabilization bound. Mark a manuscript result complete only after checking its full

@@ -8,7 +8,7 @@ module
 public import Ramification.CircleBranch
 public import Ramification.Bivariate
 
-/-! # The separable summand under the hypotheses of Corollary 5.2 -/
+/-! # The separable summand under the hypotheses of Corollary 5.4 -/
 
 @[expose] public section
 noncomputable section

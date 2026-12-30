@@ -5,10 +5,14 @@ Lean formalization of
 The [proof plan](../../papers/ramification/lean-blueprint/README.md) prioritizes
 Theorems A, B and C and the prerequisites needed for each. [Theorem A](Ramification/GlobalLoss.lean#L126),
 [Theorem B(1)](Ramification/TheoremBOne.lean),
-[Theorem B(2)](Ramification/TheoremBTwo.lean) and
-[Theorem B(3)](Ramification/TheoremBThree.lean) are proved. [TameComparison](Ramification/TameComparison.lean) proves Theorem C under the
-hypotheses of A. [TheoremC](Ramification/TheoremC.lean) proves recovery for
-the determinant-corrected filtration loss of arbitrary covers in positive characteristic.
+[Theorem B(2)](Ramification/TheoremBTwo.lean), its
+[explicit linear system](Ramification/TheoremBLinear.lean) and
+[Theorem B(3)](Ramification/TheoremBThree.lean) are proved. [TheoremC](Ramification/TheoremC.lean)
+recovers both losses and the weighted indices from the full loss for tame
+covers in positive characteristic. [TameEven](Ramification/TameEven.lean)
+proves the second assertion of Theorem C. The even derivatives at zero
+determine the separable loss and all residue-weighted tame indices greater
+than one, without either degree as input.
 [GeneralLoss](Ramification/GeneralLoss.lean) proves its Euler characteristic
 identity. [LossAgreement](Ramification/LossAgreement.lean) proves equality with
 the loss of Theorem A and vanishing of the linear correction under its hypotheses.
@@ -96,7 +100,24 @@ with the third suffice by [finite moment detection](Ramification/Moments.lean).
 [Corollary 4.5](Ramification/TheoremBTwo.lean) recovers the geometric genus
 under the stated genus bound.
 
-[Corollary 5.2](Ramification/CorollaryFiveTwo.lean) is proved.
+[Lemma 5.1](Ramification/PositiveSmith.lean) now includes strict positivity
+of every coefficient through the degree of each geometric factor.
+For a quadratic factor the Smith pairing gives a pair summing to one,
+so the linear coefficient is positive.
+
+[Example 5.2](Ramification/ExampleFiveTwo.lean) constructs the regular projective
+model and its purely inseparable degree-eight cover with coordinate $x^4$.
+[EightTwist](Ramification/EightTwist.lean) computes the geometric deltas
+$\{1,1,2\}$. [EightMatrix](Ramification/EightMatrix.lean) computes all nine
+matrix entries. Under $2\delta_{\max}<8$, the third, fifth and seventh derivatives
+$(132,-5520,40992)$ determine this multiset by
+[EightRecovery](Ramification/EightRecovery.lean).
+
+[Example 5.3](Ramification/ExampleFiveThree.lean) computes the two cusp ranks
+and the rank at an Artin–Schreier pole of order three. It gives the exact
+complex zeros, proves $W_2=W_{\mathrm{sep}}$ and checks that centering preserves zeros.
+
+[Corollary 5.4](Ramification/CorollaryFiveFour.lean) is proved.
 [CircleCover](Ramification/CircleCover.lean) clears the denominators of the
 separable exponents. [EvenSeparation](Ramification/EvenSeparation.lean)
 separates the two symmetric products by coprimality on the unit circle.
@@ -127,7 +148,7 @@ the global losses and computes the first geometric delta multiset.
 The four sharpness conclusions are fields of `SharpPair`.
 [SharpWitness](Ramification/SharpWitness.lean) gives the completed image $k[[u^p]][u^{q+1}]$
 on the normalized twist in `Source.cusp_witness`. Its `rational_examples` specializes
-to $k=k_0(a)$ for any constant field of characteristic $p$, including the manuscript's
+to $k=k_0(a)$ for any constant field of characteristic $p$, including
 $k_0=\overline{\mathbb F}_p$.
 
 [Theorem 4.8](Ramification/TheoremFourEight.lean) is proved in
@@ -255,8 +276,18 @@ inseparable degree equal to the characteristic and geometric genus recovery
 for every positive exponent when twice the genus is below $p(p-1)$.
 [DefectGrowth](Ramification/DefectGrowth.lean) and [Stabilization](Ramification/Stabilization.lean)
 extend the argument to every positive exponent. [TheoremBTwo](Ramification/TheoremBTwo.lean)
-proves B(2) and Corollary 4.5. [FiniteTheoremB](Ramification/FiniteTheoremB.lean)
+proves recovery in B(2) and Corollary 4.5. [FiniteTheoremB](Ramification/FiniteTheoremB.lean)
 proves that a uniform finite prefix suffices at fixed degree.
+
+[TheoremBLinear](Ramification/TheoremBLinear.lean) proves the revised
+[fixed-degree assertion](../../papers/ramification/main.tex#L266) in
+`Ramification.Curve.theoremB_linear`. [ReconstructionMatrix](Ramification/ReconstructionMatrix.lean)
+forms the candidate set and proves full column rank for the matrix of
+odd derivatives of orders $3$ through $2L+1$, where $L$ is the sum of
+the candidate degrees. [ReconstructionSolve](Ramification/ReconstructionSolve.lean)
+solves the normal equations over the reals. The resulting multiplicities
+recover the geometric delta multiset, including repeated values.
+
 [SmoothCover](Ramification/SmoothCover.lean) proves smoothness implies vanishing
 without these hypotheses. [ExactGenus](Ramification/ExactGenus.lean) proves exact
 genus drop recovery below the modulus.

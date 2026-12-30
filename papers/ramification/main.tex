@@ -100,21 +100,20 @@ For every finite cover $f\colon X\to Y$ of regular projective integral curves ov
 where $n_s$ is the separable degree and $\chi_k$ is the Euler characteristic of the structure sheaf.
 This extends the classical Riemann--Hurwitz formula to arbitrary finite covers.
 
-We investigate how much information the global loss retains.
+We investigate how much information the global loss function retains.
 By conductor duality, the higher odd derivatives of $\LL_f$ at zero depend only on $X$ and the inseparable degree of $f$.
 For geometrically integral $X$ in characteristic $p>0$, these derivatives together with the inseparable degree $q>1$ determine the genus drop of the purely inseparable factor modulo $q(p-1)/2$.
 This congruence refines Tate's genus change theorem, and the modulus is optimal.
-Under tame ramification, the global loss recovers the individual ramification indices with their residue degree multiplicities for every $q$.
+In positive characteristic, if the separable factor is tame, the even derivatives of the global loss at zero recover its ramification indices greater than one with their residue degree multiplicities for every $q$.
 
-For geometrically integral $X$ and $q>1$, the global loss recovers the geometric delta invariants with multiplicities if each is less than $q/2$.
-In characteristic two this bound is sharp.
-A cusp $y^2=x^{q+1}$ with $\delta=q/2$ contributes exactly the same loss as an Artin--Schreier pole of order $q-1$.
-For $q=2$ and any $m\ge1$, degree-four covers with identical loss and arithmetic genus $2m$ realize every geometric genus from $0$ to $m$.
+For geometrically integral $X$ and $q>1$, the global loss recovers the geometric delta invariants with multiplicities whenever $2\delta_{\max}<q$.
+This bound is sharp in characteristic two.
+For $q=2$ and every $m\ge1$, we construct degree-four covers with identical loss and arithmetic genus $2m$ but geometric genera ranging from $0$ to $m$.
 %\par\smallskip\noindent\emph{Keywords.}\enspace\paperkeywords.
 \end{abstract}
 
 \setcounter{tocdepth}{1}
-\tableofcontents
+%\tableofcontents
 
 \section{Introduction}
 For a proper curve $C$ over a field $k$, write $\chi_k(C)=\chi_k(C,\OO_C)=\dim_k H^0(C,\OO_C)-\dim_k H^1(C,\OO_C)$.
@@ -264,7 +263,7 @@ Let $f=h\circ\pi_e$ be as above, with $X$ geometrically integral.
 Then the higher odd derivatives of $\LL_f$ at zero determine $\LL_{\pi_e}$ and the multiset $\{\delta_1,\ldots,\delta_s\}$ without prior knowledge of $q$.
 If $X$ is not smooth over $k$, they also determine $q$.
 Thus $\LL_f$ determines the bivariate loss.
-For given $q$, finitely many odd derivatives at zero starting with the third suffice to recover the multiset.
+For fixed $q$, the multiset can be recovered from finitely many odd derivatives at zero starting with the third by solving an explicit system of linear equations.
 \item Suppose that $2\delta_{\max}<q(p-1)$.
 Then
 \[
@@ -274,6 +273,8 @@ Then
 \]
 \end{enumerate}
 \end{mainthm}
+
+
 
 The modulus in Theorem~\ref{thm:delta}\,\textup{(1)} is optimal.
 For every $q=p^e>1$, there exist two covers over a common field of characteristic $p$ with inseparable degree $q$ and identical global loss whose genus drops differ by $q(p-1)/2$ (Proposition~\ref{prop:sharp-modulus}).
@@ -286,8 +287,9 @@ Taking $f=\pi_e$ gives recovery of the multiset from $\LL_{\pi_e}$ for all suffi
 
 
 In odd characteristic the bound on $\delta_{\max}$ in Theorem~\ref{thm:delta}\,\textup{(2)} is sharp for $q=p^2$ (Proposition~\ref{prop:split}).
-In characteristic two the bound becomes $2\delta_{\max}<q$ and is sharp for every $q$ (Proposition~\ref{prop:sharp-modulus}).
-Indeed, a cusp $y^2=x^{q+1}$ with $\delta=q/2$ contributes exactly the same loss as an Artin--Schreier pole of order $q-1$ (Lemma~\ref{lem:matching-factors}).
+In characteristic two, the bound $2\delta_{\max}<q$ is sharp for every $q$ (Proposition~\ref{prop:sharp-modulus}).
+At the boundary $\delta=q/2$, a geometric cusp $y^2=x^{q+1}$ and an Artin--Schreier pole of order $q-1$ have identical normalized weighted ranks (Lemma~\ref{lem:matching-factors}).
+Example~\ref{ex:zero-collision} and Figure~\ref{fig:zero-collision} illustrate this coincidence for $q=4$.
 For $q=2$ and every $m\ge1$, we construct degree-four covers of $\mathbb P^1$ with identical global loss and arithmetic genus $2m$ whose geometric genera range from zero to $m$ (Theorem~\ref{thm:degree-four}).
 
 Can we dispense with the bound on $\delta_{\max}$ when $h$ is tame, at least for the recovery of the bivariate loss?
@@ -296,7 +298,7 @@ Here tameness means that each ramification index is prime to $p$ and each residu
 \begin{mainthm}[Recovery under tame ramification, \S\ref{subsec:tame}]\label{thm:recovery}
 Let $k$ be a field of characteristic $p>0$.
 Among finite covers $f=h\circ\pi$ of regular projective integral curves over $k$ with $h$ tame, the global loss $\LL_f$ determines the two functions $\LL_h$ and $\LL_\pi$ separately, without prior knowledge of either degree.
-It also determines the multiset of ramification indices $e_P(h)>1$, each counted with multiplicity $[\kappa(P):k]$.
+The even derivatives $\LL_f^{(2r)}(0)$ for $r\ge1$ alone determine $\LL_h$ and the multiset of ramification indices $e_P(h)>1$, each counted with multiplicity $[\kappa(P):k]$.
 \end{mainthm}
 
 Example~\ref{ex:etale-wild} shows that the loss need not detect whether $h$ is tame.
@@ -305,8 +307,8 @@ Section~\ref{sec:general-rh} extends Theorem~\ref{thm:rh} to arbitrary finite co
 In this generality, $\LL_f'(0)$ can be negative.
 The higher odd derivatives at zero still depend only on $X$ and the inseparable degree of $f$ (Proposition~\ref{prop:general-independence}).
 
+
 Figure~\ref{fig:proof-dependencies} summarizes the main steps of the proofs.
-In particular, the proof of Theorem~\ref{thm:recovery} uses the polynomial representation of the inseparable loss established in Proposition~\ref{prop:general-independence}.
 
 \begin{center}
 \begin{minipage}{\linewidth}
@@ -358,9 +360,10 @@ In particular, the proof of Theorem~\ref{thm:recovery} uses the polynomial repre
 \end{center}
 
 \par\medskip\noindent\textbf{Use of AI.}\enspace
-This work began with my question whether arithmetic tensor geometry could be applied to my research in algebraic geometry over imperfect fields.
+This work began with a question whether arithmetic tensor geometry could be applied to study algebraic geometry over imperfect fields.
+After several exchanges with the AI, I realized that a generalization of the Riemann--Hurwitz formula could serve as a starting point.
 I guided the investigation, selected the results presented here, and shaped the exposition.
-Proofs were generated by GPT-6.3 Astra.
+Proofs were generated by GPT-6.3 Astra and subsequently revised by the author.
 
 \section{Loss functions and their symmetries}\label{sec:prelim}
 
@@ -806,8 +809,8 @@ Write $\Xi_{B/A}^{(q)}(z)=\Xi_{B/A}(qz)$ for the centered weighted rank with res
 Exactly $d(qm-c)$ indices give the value $m-1$.
 \item We have $2(\Xi_{B/A}^{(q)})'(0)=qm-c$ and
 \[
- \boxed{\Xi_{B/A}^{(q)}(z)=\Xi_{B/A}^{(q)}(-z)\ \text{for all }z\in\mathbb C
- \quad\Longleftrightarrow\quad q\mid c.}
+ \Xi_{B/A}^{(q)}(z)=\Xi_{B/A}^{(q)}(-z)\ \text{for all }z\in\mathbb C
+ \quad\Longleftrightarrow\quad q\mid c.
 \]
 If $0<c\le q$, the zeros of $\Xi_{B/A}^{(q)}$ are precisely
 \[
@@ -1046,7 +1049,7 @@ Thus differentiating~\eqref{eq:loss-decomposition} gives
  \qquad(r\ge1),
 \end{equation}
 where $P$ runs over the closed points of $Z$.
-In particular, a nonzero third derivative implies inseparability.
+
 
 Assume now that $q=p^e>1$, where $p=\operatorname{char}k$.
 Then $Z$ is the normalization of $X^{(q)}$ and $\pi$ is induced by the relative $q$-power Frobenius.
@@ -1060,7 +1063,7 @@ To recover information about $\Delta_e$ from the higher odd derivatives, put
 \]
 The function $H_f$ is even and real analytic, with $H_f(0)=0$ and $H_f^{(2r)}(0)=2\LL_f^{(2r+1)}(0)$ for $r\ge1$.
 Thus~\eqref{eq:odd-derivatives} gives $H_f=H_{\pi_e}$.
-The next proposition shows that the limit $R_f$ exists.
+
 
 \begin{proposition}\label{prop:conductor-residue}
 For $P\in Z_e$ closed, put $w_P=[\kappa(P):k]$ and let $\mathfrak m_{B_P}^{c(P)}$ be the conductor of $A_P\subseteq B_P$.
@@ -1232,7 +1235,7 @@ Since $q$ and $p-1$ are coprime, $q\mid c(P)$ would imply $q(p-1)\mid 2\delta_i$
 \subsection{Sharpness of the recovery bounds}\label{subsec:sharp-genus}
 
 A wild ramification point and a geometric cusp can contribute the same local loss.
-For this subsection let $k_0=\overline{\mathbb F}_p$ and $k=k_0(a)$ with $a$ transcendental.
+Throughout this subsection let $k$ be any imperfect field of characteristic $p>0$ and fix $a\in k\setminus k^p$.
 Put $B_p(w)=p^{-1}\sum_{j=0}^{p-1}w^j$.
 
 \begin{lemma}\label{lem:matching-factors}
@@ -1263,9 +1266,9 @@ Rescaling by $q$ gives the formula.
 Let $P$ lie above a pole of order $q-1$ in Lemma~\ref{lem:matching-factors}\,\textup{(1)} and let $P'$ lie above the cusp in part~\textup{(2)}.
 Since $p\nmid(q-1)$, taking $n=q-1$ gives
 \[
- \boxed{e^{-\LL_P^{\mathrm{sep}}(\lambda)}
+ e^{-\LL_P^{\mathrm{sep}}(\lambda)}
  =e^{-\LL_{P'}^{\mathrm{ins}}(\lambda)}
- =\frac1p\sum_{j=0}^{p-1}e^{-jq\lambda}.}
+ =\frac1p\sum_{j=0}^{p-1}e^{-jq\lambda}.
 \]
 
 \begin{proposition}\label{prop:sharp-modulus}
@@ -1448,7 +1451,9 @@ Then
  P(T)=\prod_{i=1}^s\frac{F_i(T)}q,\qquad
  F_i(T)=\sum_{j=1}^q T^{a_{ij}}.
 \end{equation}
-Each $F_i$ is irreducible over $\mathbb Q$, has constant coefficient greater than its leading coefficient and satisfies
+Each $F_i$ is irreducible over $\mathbb Q$ and has strictly positive coefficients.
+Its constant coefficient exceeds its leading coefficient.
+Moreover,
 \[
  F_i(1)=q,\qquad F_i'(1)=\delta_i,\qquad \deg F_i=\lceil 2\delta_i/q\rceil\le2.
 \]
@@ -1464,6 +1469,8 @@ The identities at one follow from the rank and the colength formula~\eqref{eq:no
 The conductor exponent is $2\delta_i$ by Lemma~\ref{lem:stable-points}, so the largest exponent is $\lceil 2\delta_i/q\rceil$.
 If $2\delta_i<q$, then $F_i=q-\delta_i+\delta_i T$.
 Otherwise write $F_i=A+BT+CT^2$, where $C>0$ and $A-C=q-\delta_i>0$.
+By Theorem~\ref{thm:normalization-symmetry}\,\textup{(1)} with $m=2$, each of the $A$ zero exponents is paired with a positive exponent.
+Thus $A\le B+C$, so $B\ge A-C=q-\delta_i>0$.
 A factorization over $\mathbb Q$ would give $F_i=(a+bT)(c+dT)$ with positive integers $a,b,c,d$ by Gauss's lemma, since $F_i$ has no nonnegative real root.
 Both $a+b$ and $c+d$ exceed one and their product is $p^e$.
 Hence $p$ divides $F_i'(1)=b(c+d)+d(a+b)$, contrary to~\eqref{eq:quadratic-range}.
@@ -1472,9 +1479,7 @@ Reciprocation reverses the strict inequality between the constant and leading co
 
 Put $B(u)=P(u^q)$. We can recover $P$ and the multiset of delta invariants from either $B(u)$ or $B(u)B(u^{-1})$.
 If the given polynomial or Laurent polynomial is constant, then $P=1$ and the multiset is empty.
-Otherwise its least positive exponent is $q$ or $2q$, since each $F_i$ has nonnegative coefficients, positive constant term and degree at most two.
-In characteristic two all factors are linear, so this exponent is $q$.
-Thus $q$ is the largest power of $p$ dividing the exponent.
+Otherwise, the constant and linear coefficients of $P$ are both positive, so the least positive exponent in either expression is $q$.
 Setting $T=u^q$ and clearing any pole at zero gives $P(T)$ or $P(T)P^*(T)$.
 In either case the irreducible factors over $\mathbb Q$ with constant coefficient greater than leading coefficient, normalized to take value $q$ at one, are exactly the $F_i$ with multiplicity.
 They recover $P$ by~\eqref{eq:geometric-factors} and $\delta_i=F_i'(1)$.
@@ -1489,26 +1494,107 @@ The numerator in lowest terms, normalized to equal one at $u=1$, is therefore $B
 The preceding argument recovers the delta invariants and, if $X$ is not smooth, $q$.
 Since $\LL_{\pi_e}(\lambda)=-\log B(e^{-\lambda})$, subtracting this loss from $\LL_f$ gives $\LL_h$.
 
-For fixed $q$, let $\mathcal U$ be the finite set of nonconstant polynomials of degree at most two with nonnegative integer coefficients summing to $q$ and with constant coefficient greater than the leading coefficient.
+For fixed $q$, we recover the multiplicities of the $F_i$ by solving a linear system.
+Let $\mathcal U$ be the finite set of polynomials of degree one or two that are irreducible over $\mathbb Q$ and have strictly positive integer coefficients summing to $q$, with the constant coefficient greater than the leading coefficient.
+If $p=2$, restrict $\mathcal U$ to linear polynomials since $2\delta_{\max}<q$.
 Put $L=\sum_{F\in\mathcal U}\deg F$.
-By~\eqref{eq:reciprocal-loss}, $H_f$ has denominator dividing $\prod_{F\in\mathcal U}FF^*$, with numerator of degree at most $2L$, since multiplicities enter the logarithmic derivative linearly.
-If two covers have equal derivatives of orders $3,5,\ldots,2L+1$, the difference of their functions $H_f$ vanishes to order at least $2L+2$ at $T=1$.
-Clearing the common denominator shows that the difference is zero.
-This proves finite recovery.
+For $F\in\mathcal U$, put $\ell_F(\lambda)=-\log(F(e^{-q\lambda})/q)$ and let $n_F$ count the indices $i$ with $F_i=F$.
+By~\eqref{eq:odd-derivatives} and~\eqref{eq:geometric-factors},
+\begin{equation}\label{eq:delta-reconstruction}
+ \LL_f^{(2r+1)}(0)=\sum_{F\in\mathcal U}n_F\,\ell_F^{(2r+1)}(0)\qquad(1\le r\le L).
+\end{equation}
+The coefficient matrix has full column rank.
+Indeed, suppose $(x_F)_F$ lies in its kernel and put $H_F(\lambda)=\ell_F'(\lambda)+\ell_F'(-\lambda)-2\ell_F'(0)$.
+Then $\sum_F x_F H_F$ is even and vanishes to order at least $2L+2$ at $\lambda=0$.
+By the calculation in~\eqref{eq:reciprocal-loss}, multiplying this sum by $\prod_{F\in\mathcal U}FF^*$ gives a polynomial in $T=e^{-q\lambda}$ of degree at most $2L$.
+Its order of vanishing at $T=1$ exceeds its degree, so $\sum_F x_F H_F=0$.
+The polynomials $F$ and $F^*$ for $F\in\mathcal U$ are pairwise coprime since they are irreducible, all take the value $q$ at one and reciprocation reverses the strict coefficient inequality.
+The residue of $\sum_F x_F H_F$ at any root $T=\alpha$ of $F$ is therefore $q\alpha x_F$, so $x_F=0$.
+Solving~\eqref{eq:delta-reconstruction} gives the multiset by taking $n_F$ copies of $F'(1)$ for each $F\in\mathcal U$.
 \end{proof}
 
-For $q=p=5$, let $X$ be the regular projective model of $y^5=a+x^3$ over $\mathbb F_5(a)$ with $a$ transcendental.
-The affine model is regular at $x=0$ with uniformizer $x$ and smooth elsewhere, while the pole of order three gives a unique rational point at infinity.
-At the geometric cusp over $x=0$, the basis $1,t^3,t^6,t^9,t^{12}$ of $\bar k[[t^3,t^5]]$ over $\bar k[[t^5]]$ gives $F(T)=2+2T+T^2$, so $\delta=F'(1)=4$ is recoverable after arbitrary separable postcomposition even though $2\delta>q$.
+\begin{example}\label{ex:delta-reconstruction}
+Let $k=\overline{\mathbb F}_2(a)$ with $a$ transcendental and put $Q(x)=x(x-1)(x-b)^2$ for $b\in\overline{\mathbb F}_2\setminus\{0,1\}$.
+Let $X$ be the regular projective model of $y^2=a+xQ(x)^2$ and take $f=\pi_3$, so $q=8$.
+Since $a$ is nonsquare, the affine model is regular above the roots of $Q$.
+It is smooth elsewhere, and the pole of order nine gives a smooth point at infinity.
+Over $\bar k$, the parametrization $x=t^2$, $y=\sqrt a+tQ(t^2)$ gives the completed local ring $\bar k[[u^2,u^{2d+1}]]$ above a root $c$ of multiplicity $d$, where $u=t-\sqrt c$.
+Thus the three cusps have delta invariants $1,1,2$.
 
-For $q>2\delta_{\max}$ the zeros of the centered weighted rank give a direct way to read off the delta invariants.
-Applying Theorem~\ref{thm:normalization-symmetry}\,\textup{(2)} with $c=2\delta_i$ gives the zeros of $\Xi_{\pi_e}$ in $0\le\operatorname{Im}z<2\pi/q$, counted with multiplicity,
+By Lemma~\ref{lem:geometric-factorization}, a cusp with $2\delta<8$ contributes the polynomial $F_\delta(T)=8-\delta+\delta T$ and the loss $\ell_\delta(\lambda)=-\log(F_\delta(e^{-8\lambda})/8)$.
+Differentiating $\LL_f=2\ell_1+\ell_2$ at zero gives $132$, $-5520$ and $40992$ for the third, fifth and seventh derivatives, respectively.
+
+We now recover the geometric delta invariants from these three derivatives alone, assuming $q=8$ and $2\delta_{\max}<8$.
+For $\delta=1,2,3$, let $n_\delta$ count the geometric singularities with delta invariant $\delta$.
+The entry in row $r$ and column $\delta$ of the coefficient matrix in~\eqref{eq:delta-reconstruction} is $\ell_\delta^{(2r+1)}(0)$.
+The system becomes
+\[
+ \begin{pmatrix}
+ 42&48&30\\
+ -840&-3840&-3480\\
+ -216048&473088&824880
+ \end{pmatrix}
+ \begin{pmatrix}n_1\\n_2\\n_3\end{pmatrix}
+ =
+ \begin{pmatrix}132\\-5520\\40992\end{pmatrix}.
+\]
+The solution $(n_1,n_2,n_3)=(2,1,0)$ shows that two singularities have delta invariant $1$ and one has delta invariant $2$, recovering the multiset $\{1,1,2\}$.
+\end{example}
+
+\medskip
+For $2\delta_{\max}<q$, Theorem~\ref{thm:normalization-symmetry}\,\textup{(2)} gives the zeros of $\Xi_{\pi_e}$ in $0\le\operatorname{Im}z<2\pi/q$, counted with multiplicity,
 \[
  z_i=-\frac1q\log\frac{q-\delta_i}{\delta_i}+\frac{\pi\mathrm i}{q},
  \qquad
  \delta_i=\frac{q}{1+e^{-q\operatorname{Re}z_i}}.
 \]
-Since $2\delta_i<q$, all zeros lie strictly to the left of the imaginary axis, and for fixed $q$ their real parts in this strip recover the multiset.
+These zeros lie in the open left half-plane, and for fixed $q$ their real parts determine the $\delta_i$.
+
+At the boundary $2\delta=q$, the zeros reach the imaginary axis, and the normalization contribution can become indistinguishable from a ramification contribution.
+
+\begin{example}\label{ex:zero-collision}
+Suppose $p=2$ and $q=4$.
+The normalized weighted ranks of a geometric cusp $y^2=x^{2\delta+1}$ with $\delta=1$ or $2$ and an Artin--Schreier pole of order three are respectively
+\[
+ W_\delta(z)=\frac{4-\delta+\delta e^{-4z}}4,
+ \qquad
+ W_{\mathrm{sep}}(z)=\frac{1+e^{-4z}}2.
+\]
+The zeros of $W_1$ lie on the line $\operatorname{Re}z=-\tfrac14\log 3$, whereas those of $W_{\mathrm{sep}}$ lie on the imaginary axis.
+At the boundary $\delta=2$, we have $W_2=W_{\mathrm{sep}}$ by Lemma~\ref{lem:matching-factors}.
+Centering leaves the zeros unchanged (Figure~\ref{fig:zero-collision}).
+\end{example}
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\captionsetup{type=figure}
+\begin{tikzpicture}[font=\small,>=stealth,
+  cusp/.style={fill=red!75!black},
+  pole/.style={draw=blue!70!black,line width=1pt}]
+\foreach \shift/\d/\realpart in {0/1/-1.098612,7.4/2/0}{
+  \begin{scope}[xshift=\shift cm,x=2cm,y=.52cm]
+    \node at (-.48,5.1) {\textbf{Cusp with $\delta=\d$}};
+    \draw[->,black!65] (-1.85,0) -- (.9,0) node[right] {$4\operatorname{Re}z$};
+    \draw[->,black!65] (0,-3.8) -- (0,4.1) node[right] {$4\operatorname{Im}z/\pi$};
+    \ifnum\d=1
+      \draw[densely dashed,black!40] (\realpart,-3.7) -- (\realpart,3.7);
+      \node[below,fill=white,inner sep=1pt] at (\realpart,0) {$-\log 3$};
+    \fi
+    \node[below right,inner sep=2pt] at (0,0) {$0$};
+    \foreach \j in {-3,-1,1,3}{
+      \draw[pole] (0,\j) circle[radius=3.6pt];
+      \fill[cusp] (\realpart,\j) circle[radius=1.9pt];
+      \node[right=4pt] at (0,\j) {$\j$};
+    }
+  \end{scope}
+}
+\fill[cusp] (.8,-2.45) circle[radius=1.9pt] node[right=4pt] {Cusp};
+\draw[pole] (3.1,-2.45) circle[radius=3.6pt] node[right=4pt] {Artin--Schreier pole};
+\end{tikzpicture}
+\caption{Zeros of the centered weighted ranks in Example~\ref{ex:zero-collision}.}\label{fig:zero-collision}
+\end{minipage}
+\end{center}
 
 More generally, the even derivatives suffice when the zeros of the two factors can be separated.
 
@@ -1592,7 +1678,7 @@ We retain the nilpotents by filtering $\OO_T$ and account for the choice of $Z$ 
 \begin{theorem}[Riemann--Hurwitz for arbitrary finite covers]\label{thm:general-rh}
 For every such $f$, the global loss $\LL_f=\LL_h+\LL_\pi$ constructed below is intrinsic and satisfies
 \[
- \boxed{\chi_k(X)=n_s\chi_k(Y)-\LL_f'(0).}
+ \chi_k(X)=n_s\chi_k(Y)-\LL_f'(0).
 \]
 More precisely, $\LL_\pi'(0)=\chi_k(Z)-\chi_k(X)$.
 If $X^{(q)}$ is reduced, then $\LL_f$ agrees with~\eqref{eq:global-loss} for every $\lambda\in\mathbb R$.
@@ -1662,7 +1748,7 @@ The vector bundles $\EE=\bigoplus_{j=0}^{m-1}\overline{\GG}_j$ and $\rho_*\OO_Z$
 By Riemann--Roch, replacing $\EE$ by $\rho_*\OO_Z$ changes the Euler characteristic by the degree of $\DetLine=\det(\rho_*\OO_Z)\otimes(\det\EE)^\vee$.
 We therefore define
 \begin{equation}\label{eq:general-loss}
- \boxed{\LL_\pi(\lambda)=\sum_{j=0}^{m-1}\LL_{\nu,\GG_j}(\lambda)+\lambda\deg_k\DetLine.}
+ \LL_\pi(\lambda)=\sum_{j=0}^{m-1}\LL_{\nu,\GG_j}(\lambda)+\lambda\deg_k\DetLine.
 \end{equation}
 
 \begin{proof}[Proof of Theorem~\ref{thm:general-rh}]
@@ -1680,12 +1766,12 @@ Thus $\DetLine$ is trivial and~\eqref{eq:general-loss} agrees with the normaliza
 \end{proof}
 
 \subsection{Consequences for recovery}\label{subsec:general-recovery}
-For every $q\ge1$ we use the bivariate loss $\LL_f(\lambda,\mu)=\LL_h(\lambda)+\LL_\pi(\mu)$ of~\eqref{eq:bivariate-loss}.
+For every $q\ge1$ we use the bivariate loss $\LL_f(\lambda,\mu)=\LL_h(\lambda)+\LL_\pi(\mu)$.
 
 \begin{proposition}\label{prop:general-independence}
 There is a polynomial $P_{X,q}$ depending only on $X$ and $q$, with $P_{X,q}(0)>0$ and $P_{X,q}(1)=1$, such that
 \begin{equation}\label{eq:general-polynomial}
- \boxed{\LL_\pi(\lambda)=a_f\lambda-\log P_{X,q}(e^{-q\lambda})},
+ \LL_\pi(\lambda)=a_f\lambda-\log P_{X,q}(e^{-q\lambda}),
  \qquad a_f=\lim_{\lambda\to+\infty}\LL_f'(\lambda).
 \end{equation}
 For $q>1$ we have $a_f=\deg_k\DetLine$, while $a_f=0$ and $P_{X,1}=1$ for $q=1$.
@@ -1717,7 +1803,7 @@ The limit
 exists and is an integer determined by the higher odd derivatives of $\LL_f$ at zero.
 Moreover, $(p-1)\mid 2D_f$ and
 \begin{equation}\label{eq:general-congruence}
- \boxed{\frac{2D_f}{p-1}\equiv\frac{q-1}{p-1}(R_f-2a_f)\pmod q.}
+ \frac{2D_f}{p-1}\equiv\frac{q-1}{p-1}(R_f-2a_f)\pmod q.
 \end{equation}
 \end{proposition}
 \begin{proof}
@@ -1788,18 +1874,26 @@ By~\eqref{eq:general-polynomial}, the global loss determines the limiting slope 
 \[
  D(w)=e^{-\LL_f(\lambda)+a_f\lambda}=A(w)P_{X,q}(w^q).
 \]
-The second factor is a polynomial in $w^p$ since $p\mid q$ for $q>1$ and $P_{X,1}=1$.
-For $r>1$ prime to $p$, let $\zeta$ and $\epsilon$ be primitive complex roots of unity of orders $r$ and $p$, respectively.
-Since $\zeta^p=(\epsilon\zeta)^p$, the factor $P_{X,q}(w^q)$ has equal multiplicities at $\zeta$ and $\epsilon\zeta$.
-The latter has order $pr$, so it is not a root of $A$.
-Consequently
+The even derivatives at zero determine the Laurent polynomial
+\[
+ S(w)=e^{-\LL_f(\lambda)-\LL_f(-\lambda)}=D(w)D(w^{-1}),
+\]
+since the linear terms cancel and the Taylor series at $\lambda=0$ determines its germ at $w=1$.
+As $D(0)>0$, the largest exponent of $S$ is $\deg D$.
+The factor $P_{X,q}(w^q)$ is a polynomial in $w^p$ since $p\mid q$ for $q>1$ and $P_{X,1}=1$.
+For $r>1$ prime to $p$, take primitive complex roots of unity $\zeta$ and $\epsilon$ of orders $r$ and $p$, respectively.
+The substitution $w\mapsto w^p$ is unramified at $\zeta$ and $\epsilon\zeta$ and sends them to the same point.
+Thus the second factor of $D$ has equal multiplicities there, whereas $\epsilon\zeta$ has order $pr$ and is not a root of $A$.
+Each geometric sum in $A$ has a simple zero at $\zeta$ exactly when $r\mid m$.
+Since inversion on the unit circle is complex conjugation and $D$ has real coefficients, we obtain
 \begin{equation}\label{eq:tame-inversion}
- \operatorname{ord}_{\zeta}D-\operatorname{ord}_{\epsilon\zeta}D
+ \frac{\operatorname{ord}_\zeta S-\operatorname{ord}_{\epsilon\zeta} S}{2}
+ \mathrel{=}\operatorname{ord}_\zeta D-\operatorname{ord}_{\epsilon\zeta}D
  =\sum_{r\mid m} n_m.
 \end{equation}
 All $m$ with $n_m>0$ are at most $1+\deg D$.
 Descending through the integers prime to $p$ and subtracting the contributions from strict multiples gives every $n_m$.
-Thus we recover $A$ and hence $\LL_h$ without knowing either degree.
+Thus the even derivatives recover $A$ and hence $\LL_h$ without knowing either degree.
 Subtracting $\LL_h$ from $\LL_f$ gives $\LL_\pi$, including its linear term.
 \end{proof}
 
