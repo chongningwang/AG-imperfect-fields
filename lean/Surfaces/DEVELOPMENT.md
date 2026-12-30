@@ -318,16 +318,13 @@ $K^2=-4(2g(S)-2\,[k_S:k])$. With the curve formula, nonnegative square
 implies geometric reducedness. This calculation requires the ruling data
 and does not construct a Mori fiber space.
 
-### M14. Assembly and a field case without geometric inputs
+### M14. Assembly and the degree of a finite witness
 
 In [SmallRank](Surfaces/Red/Models/Bounds/SmallRank.lean), `disjoint_simple`
 uses the minimal polynomial comparison over an exact constant field.
 A height-one extension of degree at most $p$ is simple, so its tensor
 product with the function field is a domain. Consequently any finite
 height-one witness to nonreducedness has degree at least $p^2$.
-Applying this to Frobenius proves `integral_small_rank` for $p>1$ without
-any hypothesis on the canonical bundle. `DegreeLE` computes the rank
-using scalar restriction along the specified ring map.
 
 [Assembly](Surfaces/Red/Assembly.lean) combines the finite witness, the
 resolution calculation, termination and the endpoint arguments.
@@ -950,7 +947,7 @@ The old `Kummer.Picard` and `Kummer.Descent` modules are now
 | [Kummer/Pencils](Surfaces/Red/Kummer/Pencils) | Generic restriction and global pencils |
 | [Kummer/Lines](Surfaces/Red/Kummer/Lines) | Irreducibility of plane sections |
 | [Kummer/ClassGroups](Surfaces/Red/Kummer/ClassGroups) | Normalization and separable covers |
-| [Models/Bounds](Surfaces/Red/Models/Bounds) | Numerical finiteness and small Frobenius degree |
+| [Models/Bounds](Surfaces/Red/Models/Bounds) | Numerical finiteness and the degree bound for height-one witnesses |
 | [Models/Contractions](Surfaces/Red/Models/Contractions) | Blowdowns, termination and endpoints |
 | [Models/Resolution](Surfaces/Red/Models/Resolution) | Relative minimality, pullbacks and strict transforms |
 | [Models/ExceptionalCurves](Surfaces/Red/Models/ExceptionalCurves) | Negative definiteness and curves of the first kind |

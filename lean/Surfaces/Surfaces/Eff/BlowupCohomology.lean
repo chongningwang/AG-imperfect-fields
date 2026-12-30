@@ -174,11 +174,12 @@ theorem affine_preimage_h1 [IsNoetherian Y] [IsIntegral Y] (y : Y) (cl : IsClose
 
 end PointBlowup
 
-/-- Every tower of regular point blowups over an affine base has vanishing H¹. -/
-theorem BlowupTower.h1 [IsNoetherian Y] [IsAffine Y] {r : X ⟶ Y} (t : BlowupTower r) :
+/-- Vanishing of H¹ of the structure sheaf persists along a tower of point blowups. -/
+theorem BlowupTower.h1_of_base [IsNoetherian Y] {r : X ⟶ Y} (t : BlowupTower r)
+    (van : Subsingleton (Cohomology (unit Y) 1)) :
     Subsingleton (Cohomology (unit X) 1) := by
   induction t with
-  | id => exact subsingleton_cohomology_succ_of_isAffine _ 0
+  | id => exact van
   | @step Z _ _ q rest z cl _ dim ih =>
     have := rest.modification
     have := isNoetherian_of_finiteType q
@@ -191,6 +192,11 @@ theorem BlowupTower.h1 [IsNoetherian Y] [IsAffine Y] {r : X ⟶ Y} (t : BlowupTo
     exact contraction_h1 I.blowupToBase (B := fun U : Z.affineOpens ↦ U.val)
       (by simpa using Z.isBasis_affineOpens)
       (fun U ↦ PointBlowup.affine_preimage_h1 z cl dim U.property) ih
+
+/-- Every tower of regular point blowups over an affine base has vanishing H¹. -/
+theorem BlowupTower.h1 [IsNoetherian Y] [IsAffine Y] {r : X ⟶ Y} (t : BlowupTower r) :
+    Subsingleton (Cohomology (unit X) 1) :=
+  t.h1_of_base (subsingleton_cohomology_succ_of_isAffine _ 0)
 
 /-- The regular-base vanishing problem over an affine scheme reduces to domination
 by point blowups. The map from the tower to the given model is a modification. -/

@@ -68,14 +68,13 @@ theorem algebraicPullbackZero {L : Additive (LineBundleClass Z)} (alg : L ∈ al
   rw [pairing_comm, A.regular.pairing_eq_degree, rep, intersectionNumber_def, pullback_comp]
   exact zero
 
-variable {M : LineBundleClass Z} (rep : A.regular.line R.H = pullback μ M)
-  (pic : Module.rank ℤ (NeronSeveri q) = 1)
-
-include over rep pic in
-/-- Picard number one suffices, even when the Néron–Severi group has torsion. -/
-theorem pullbackRankOneOfPicardNumber (big : 0 < A.regular.pairing R.H R.H) :
-    PullbackRankOne μ R := by
-  intro L V hV
+include over in
+/-- Numerical proportionality only needs a big pullback, before choosing a ruling. -/
+theorem pullbackRelation {M : LineBundleClass Z} {H : SchemeWeilDivisor A.X}
+    (rep : A.regular.line H = pullback μ M) (pic : Module.rank ℤ (NeronSeveri q) = 1)
+    (big : 0 < A.regular.pairing H H) (L : LineBundleClass Z) (V : SchemeWeilDivisor A.X)
+    (hV : A.regular.line V = pullback μ L) :
+    ∃ a b : ℤ, a ≠ 0 ∧ ∀ W, a * A.regular.pairing V W = b * A.regular.pairing H W := by
   let π := (algebraic q).mkQ
   obtain ⟨a, b, nonzero, rel⟩ :=
     relation pic (π (Additive.ofMul L)) (π (Additive.ofMul M))
@@ -84,22 +83,31 @@ theorem pullbackRankOneOfPicardNumber (big : 0 < A.regular.pairing R.H R.H) :
     change π _ = 0
     rw [map_add, map_smul, map_smul]
     exact rel
-  have line : A.regular.line (a • V + b • R.H) =
+  have line : A.regular.line (a • V + b • H) =
       pullback μ (a • Additive.ofMul L + b • Additive.ofMul M).toMul := by
     change _ = pullback μ (L ^ a * M ^ b)
     rw [A.regular.line_add, line_zsmul, line_zsmul, hV, rep, pullback_mul,
       pullback_zpow, pullback_zpow]
   have zero := algebraicPullbackZero over alg line
-  have eq (W) : a * A.regular.pairing V W + b * A.regular.pairing R.H W = 0 := by
+  have eq (W) : a * A.regular.pairing V W + b * A.regular.pairing H W = 0 := by
     have h := LinearMap.congr_fun zero W
     simpa only [map_add, map_smul, LinearMap.add_apply, LinearMap.smul_apply,
       smul_eq_mul, LinearMap.zero_apply] using h
   have ne : a ≠ 0 := by
     intro e
-    have h := eq R.H
+    have h := eq H
     rw [e, zero_mul, zero_add] at h
     exact (mul_ne_zero (nonzero.resolve_left (not_not.mpr e)) big.ne') h
   exact ⟨a, -b, ne, fun W ↦ by rw [neg_mul]; exact eq_neg_of_add_eq_zero_left (eq W)⟩
+
+variable {M : LineBundleClass Z} (rep : A.regular.line R.H = pullback μ M)
+  (pic : Module.rank ℤ (NeronSeveri q) = 1)
+
+include over rep pic in
+/-- Picard number one suffices, even when the Néron–Severi group has torsion. -/
+theorem pullbackRankOneOfPicardNumber (big : 0 < A.regular.pairing R.H R.H) :
+    PullbackRankOne μ R := by
+  exact pullbackRelation over rep pic big
 
 variable [IsAlgClosed k] [IsIntegral Z] [IsNormalScheme Z] [IsNoetherian Z]
   [IsModification μ] [LocallyOfFiniteType q] (cart : Exceptional.CartierMultiples Z)

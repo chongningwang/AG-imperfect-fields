@@ -1,0 +1,16 @@
+name = "ramification"
+defaultTargets = ["Ramification"]
+# Reuse the parent project's pinned mathlib checkout and cache.
+packagesDir = "../.lake/packages"
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+
+[[require]]
+name = "curves"
+path = "../Curves"
+
+[[lean_lib]]
+name = "Ramification"

@@ -103,7 +103,106 @@ theorem anticanonical (hp : 1 < p) : 0 < -A.regular.pairing A.K H := by
   have h := mul_pos (r.big (by omega)) (show 0 < (p - 1 : ℤ) by omega)
   exact pos_of_mul_pos_right (h.trans_le (r.lower hp.le)) (by positivity)
 
+/-- Pull back a Cartier multiple of the geometric conductor. The signed exceptional
+remainder is effective by minimality and negativity on the exceptional locus. -/
+theorem correction (hp : 1 ≤ p) :
+    ∃ (d : ℤ) (V U : SchemeWeilDivisor A.X) (L : LineBundleClass Z),
+      0 < d ∧ A.regular.line V = pullback μ L ∧ Exceptional.Supported μ U ∧ 0 ≤ U ∧
+      ∀ W, -d * A.regular.pairing W A.K =
+        (p - 1 : ℤ) * A.regular.pairing W V + A.regular.pairing W U := by
+  obtain ⟨d, Q, pos, eq⟩ := cartierMultiple s.cart s.D
+  obtain ⟨J, supp, lift⟩ := liftCartier (Z ↘ Spec (.of k)) μ Q
+  rw [eq, map_smul] at lift
+  let V := d • strict μ s.D + J
+  let U := d • r.E - (p - 1 : ℤ) • J
+  have support : Exceptional.Supported μ U := by
+    intro i hi
+    by_contra out
+    have z : r.E i = 0 := Finsupp.notMem_support_iff.mp
+      (fun h ↦ out (r.cycle.exceptional i h))
+    have j : J i = 0 := Finsupp.notMem_support_iff.mp (fun h ↦ out (supp i h))
+    exact Finsupp.mem_support_iff.mp hi (by simp [U, z, j])
+  have formula (W) : -d * A.regular.pairing W A.K =
+      (p - 1 : ℤ) * A.regular.pairing W V + A.regular.pairing W U := by
+    have h := r.canonical W
+    rw [Nat.cast_sub hp, Nat.cast_one] at h
+    simp only [V, U, map_add, map_sub, map_smul, smul_eq_mul]
+    linarith only [congrArg (d * ·) h]
+  refine ⟨d, V, U, Q.toLineBundleClass, pos, lift, support, ?_, formula⟩
+  apply Finsupp.le_def.mpr
+  apply exceptional_effective A.regular ⟨s.Q.toLineBundleClass, s.ample⟩ support
+  intro i hi
+  have cl := support i hi
+  have z : row A.regular i V = 0 := (Exceptional.contracted (σ := μ) ⟨i, cl⟩).zero lift
+  have h := formula (primeDiv i)
+  change -d * row A.regular i A.K = (p - 1 : ℤ) * row A.regular i V + row A.regular i U at h
+  rw [z, mul_zero, zero_add] at h
+  exact h ▸ mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr pos.le) (r.cycle.min i cl)
+
+private theorem proportional (hp : 0 < p) {L : LineBundleClass Z}
+    {V : SchemeWeilDivisor A.X} (lift : A.regular.line V = pullback μ L)
+    (W : SchemeWeilDivisor A.X) :
+    A.regular.pairing H H * A.regular.pairing W V =
+      A.regular.pairing H V * A.regular.pairing W H := by
+  obtain ⟨a, b, ne, eq⟩ := pullbackRelation r.over r.rep s.pic
+    (r.big hp) L V lift
+  apply mul_left_cancel₀ ne
+  rw [pairing_comm A.regular W V, pairing_comm A.regular H V,
+    pairing_comm A.regular W H, mul_left_comm, eq W, ← mul_assoc a, eq H]
+  ring
+
+/-- Clear both denominators in the anticanonical decomposition on the resolution. -/
+theorem decomposition (hp : 1 ≤ p) :
+    ∃ (n m : ℤ) (U : SchemeWeilDivisor A.X), 0 < n ∧ 0 ≤ U ∧ Exceptional.Supported μ U ∧
+      n * (p - 1 : ℤ) ≤ 2 * p * m ∧
+      ∀ W, -n * A.regular.pairing W A.K =
+        m * A.regular.pairing W H + A.regular.pairing W U := by
+  obtain ⟨d, V, U, L, pos, lift, support, eff, eq⟩ := r.correction hp
+  let h := A.regular.pairing H H
+  let M := -A.regular.pairing A.K H
+  have big : 0 < h := r.big hp
+  have rel : d * M = (p - 1 : ℤ) * A.regular.pairing H V := by
+    have b := eq H
+    rw [pairing_comm A.regular H A.K, pairing_comm A.regular H U,
+      discrepancyOrthogonal r.rep support, add_zero] at b
+    unfold M
+    linarith only [b]
+  have lower : d * h * (p - 1 : ℤ) ≤ 2 * p * (d * M) := by
+    unfold h M
+    linarith only [mul_le_mul_of_nonneg_left (r.lower hp) pos.le]
+  have formula (W) : -(d * h) * A.regular.pairing W A.K =
+      d * M * A.regular.pairing W H + A.regular.pairing W (h • U) := by
+    rw [map_smul, smul_eq_mul, rel]
+    have proj : h * A.regular.pairing W V =
+        A.regular.pairing H V * A.regular.pairing W H := proportional r hp lift W
+    linarith only [congrArg (h * ·) (eq W), congrArg ((p - 1 : ℤ) * ·) proj]
+  refine ⟨d * h, d * M, h • U, mul_pos pos big, smul_nonneg big.le eff, ?_, lower, formula⟩
+  intro i hi
+  apply support
+  contrapose hi
+  exact Finsupp.notMem_support_iff.mpr (by
+    change (h • U) i = 0
+    rw [Finsupp.smul_apply, Finsupp.notMem_support_iff.mp hi, smul_zero])
+
 end Resolved
+
+/-- The numerical assertions of Lemma 7.3(4), with λ = m/n and Z = U/n. -/
+structure PolarizationFacts (μ : A.X ⟶ Z) (H : SchemeWeilDivisor A.X) (p : ℕ) : Prop where
+  nef : ∀ i, 0 ≤ row A.regular i H
+  orthogonal : ∀ E, Exceptional.Supported μ E → A.regular.pairing E H = 0
+  positive : ∀ i : CodimensionOnePoint A.X, ¬ IsClosed {μ (i : A.X)} → 0 < row A.regular i H
+  big : 0 < A.regular.pairing H H
+  divisible : 2 * (p : ℤ) ∣ A.regular.pairing H H
+  decomposition : ∃ (n m : ℤ) (U : SchemeWeilDivisor A.X),
+    0 < n ∧ 0 ≤ U ∧ Exceptional.Supported μ U ∧ n * (p - 1 : ℤ) ≤ 2 * p * m ∧
+    ∀ W, -n * A.regular.pairing W A.K = m * A.regular.pairing W H + A.regular.pairing W U
+
+/-- The polarization and discrepancy on the minimal resolution require no ruling. -/
+theorem lemma_7_3_4 {μ : A.X ⟶ Z} [IsModification μ] {s : ConductorData k Z p}
+    {H : SchemeWeilDivisor A.X} (r : Resolved s μ H) (hp : 1 ≤ p) :
+    PolarizationFacts (A := A) μ H p :=
+  ⟨nefOfPullback r.rep s.ample, fun _ ↦ discrepancyOrthogonal r.rep,
+    positiveOffExceptional r.rep s.ample, r.big hp, ⟨_, r.square⟩, r.decomposition hp⟩
 
 variable {μ : A.X ⟶ Z} [IsModification μ] {s : ConductorData k Z R.p}
   (r : Resolved s μ R.H)
@@ -117,77 +216,14 @@ theorem exceptionalCorrection (hp : 1 ≤ R.p) :
       0 < d ∧ A.regular.line V = pullback μ L ∧ Exceptional.Supported μ U ∧ 0 ≤ U ∧
       ∀ W, -d * A.regular.pairing W A.K =
         (R.p - 1 : ℤ) * A.regular.pairing W V + A.regular.pairing W U := by
-  obtain ⟨d, Q, pos, eq⟩ := cartierMultiple s.cart s.D
-  obtain ⟨J, supp, lift⟩ := liftCartier (Z ↘ Spec (.of k)) μ Q
-  rw [eq, map_smul] at lift
-  let V := d • strict μ s.D + J
-  let U := d • r.E - (R.p - 1 : ℤ) • J
-  have support : Exceptional.Supported μ U := by
-    intro i hi
-    by_contra out
-    have z : r.E i = 0 := Finsupp.notMem_support_iff.mp
-      (fun h ↦ out (r.cycle.exceptional i h))
-    have j : J i = 0 := Finsupp.notMem_support_iff.mp (fun h ↦ out (supp i h))
-    exact Finsupp.mem_support_iff.mp hi (by simp [U, z, j])
-  have formula (W) : -d * A.regular.pairing W A.K =
-      (R.p - 1 : ℤ) * A.regular.pairing W V + A.regular.pairing W U := by
-    have h := r.canonical W
-    rw [Nat.cast_sub hp, Nat.cast_one] at h
-    simp only [V, U, map_add, map_sub, map_smul, smul_eq_mul]
-    linarith only [congrArg (d * ·) h]
-  refine ⟨d, V, U, Q.toLineBundleClass, pos, lift, support, ?_, formula⟩
-  apply Finsupp.le_def.mpr
-  apply exceptional_effective A.regular ⟨s.Q.toLineBundleClass, s.ample⟩ support
-  intro i hi
-  have cl := support i hi
-  have z : row A.regular i V = 0 := (Exceptional.contracted (σ := μ) ⟨i, cl⟩).zero lift
-  have h := formula (primeDiv i)
-  change -d * row A.regular i A.K = (R.p - 1 : ℤ) * row A.regular i V + row A.regular i U at h
-  rw [z, mul_zero, zero_add] at h
-  exact h ▸ mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr pos.le) (r.cycle.min i cl)
-
-private theorem proportional (hp : 0 < R.p) {L : LineBundleClass Z}
-    {V : SchemeWeilDivisor A.X} (lift : A.regular.line V = pullback μ L)
-    (W : SchemeWeilDivisor A.X) :
-    A.regular.pairing R.H R.H * A.regular.pairing W V =
-      A.regular.pairing R.H V * A.regular.pairing W R.H := by
-  obtain ⟨a, b, ne, eq⟩ := pullbackRankOneOfPicardNumber (R := R) r.over r.rep s.pic
-    (r.big hp) L V lift
-  apply mul_left_cancel₀ ne
-  rw [pairing_comm A.regular W V, pairing_comm A.regular R.H V,
-    pairing_comm A.regular W R.H, mul_left_comm, eq W, ← mul_assoc a, eq R.H]
-  ring
+  exact r.correction hp
 
 /-- Clear the numerical pullback coefficient using h = H² and M = −K·H.
 The resulting discrepancy has denominator d h and numerator d M. -/
 theorem discrepancyOfSetup (hp : 1 ≤ R.p) :
     ∃ δ : Discrepancy R, Exceptional.Supported μ δ.U := by
-  obtain ⟨d, V, U, L, pos, lift, support, eff, eq⟩ := exceptionalCorrection r hp
-  let h := A.regular.pairing R.H R.H
-  let M := -A.regular.pairing A.K R.H
-  have big : 0 < h := r.big hp
-  have rel : d * M = (R.p - 1 : ℤ) * A.regular.pairing R.H V := by
-    have b := eq R.H
-    rw [pairing_comm A.regular R.H A.K, pairing_comm A.regular R.H U,
-      discrepancyOrthogonal r.rep support, add_zero] at b
-    unfold M
-    linarith only [b]
-  have lower : d * h * (R.p - 1 : ℤ) ≤ 2 * R.p * (d * M) := by
-    unfold h M
-    linarith only [mul_le_mul_of_nonneg_left (r.lower hp) pos.le]
-  have formula (W) : -(d * h) * A.regular.pairing W A.K =
-      d * M * A.regular.pairing W R.H + A.regular.pairing W (h • U) := by
-    rw [map_smul, smul_eq_mul, rel]
-    have proj : h * A.regular.pairing W V =
-        A.regular.pairing R.H V * A.regular.pairing W R.H := proportional r hp lift W
-    linarith only [congrArg (h * ·) (eq W), congrArg ((R.p - 1 : ℤ) * ·) proj]
-  refine ⟨⟨d * h, d * M, h • U, mul_pos pos big, smul_nonneg big.le eff, lower, formula⟩, ?_⟩
-  intro i hi
-  apply support
-  contrapose hi
-  exact Finsupp.notMem_support_iff.mpr (by
-    change (h • U) i = 0
-    rw [Finsupp.smul_apply, Finsupp.notMem_support_iff.mp hi, smul_zero])
+  obtain ⟨n, m, U, hn, eff, supp, lower, formula⟩ := (lemma_7_3_4 r hp).decomposition
+  exact ⟨⟨n, m, U, hn, eff, lower, formula⟩, supp⟩
 
 omit r [IsProper (Z ↘ Spec (.of k))] [Z.Over (Spec (.of k))] [AlgebraicGeometry.IsIntegral Z]
   [IsNormalScheme Z] [AlgebraicGeometry.IsNoetherian Z] in

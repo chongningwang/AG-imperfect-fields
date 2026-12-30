@@ -1,7 +1,8 @@
 # Lean formalization
 
 This directory is a Lean 4 project, built on mathlib, for the papers in
-[`papers/`](../papers). Each library has its own README:
+[`papers/`](../papers). The following libraries cover examples, general results
+and reusable mathematics.
 
 - [`Red61`](Red61/README.md): Theorem 6.1 of the red paper.
 - [`Surfaces.Eff`](Surfaces/EFF_STATUS.md) covers the effective nonvanishing
@@ -13,12 +14,40 @@ This directory is a Lean 4 project, built on mathlib, for the papers in
 - [`SurfaceLib`](SurfaceLib/README.md): general mathematics developed for `Eff`, for reuse.
 - [`Geonormal`](Geonormal/README.md): Example `ex:p19` of the geonormal paper, at `p = 19`, and
   Proposition `prop:p11`, at `p = 11`.
+- [Curves](Curves/README.md) provides reusable curve theory for other projects,
+  including [closed points](Curves/Curves/ClosedPoints.lean),
+  [generic freeness of cokernels](Curves/Curves/Generic.lean), the
+  [finite-support Euler characteristic formula](Curves/Curves/FiniteSupport.lean)
+  the [trace pairing for separable covers](Curves/Curves/TraceFormula.lean) and
+  the [Euler characteristic formula using the different](Curves/Curves/DifferentFormula.lean).
+- [Ramification](Ramification/README.md) uses Curves for the paper on
+  Riemann–Hurwitz and genus change. Its [plan](../papers/ramification/lean-blueprint/README.md)
+  starts with the prerequisites for Theorem A and then targets Theorems B and C.
+  It formalizes [Definition 2.1](Ramification/Ramification/Definition.lean) and Remark 2.2,
+  including [uniqueness of weighted rank](Ramification/Ramification/Uniqueness.lean) and
+  [global loss on curves](Ramification/Ramification/Global.lean). Proposition 2.3 relates
+  [derivatives of loss](Ramification/Ramification/Derivatives.lean) to
+  [torsion length and rank drop](Ramification/Ramification/RankDrop.lean) and proves
+  [additivity of loss under tensor products](Ramification/Ramification/Tensor.lean).
+  [Theorem 2.4](Ramification/Ramification/Duality.lean#L122) proves conductor duality
+  and the functional equation for loss.
+  [Lemma 2.5](Ramification/Ramification/Galois.lean#L102) computes the Smith exponents
+  and factors the Hilbert polynomial of the monogenic Dedekind embedding.
+  Run `lake build Ramification` from `lean/Ramification`.
+  See the [blueprint](../papers/ramification/lean-blueprint/README.md#verification)
+  for the axiom check.
 
 The [Surfaces project](Surfaces/README.md) for Red, Theorem 1.2 has its own
 toolchain, dependencies and [build instructions](Surfaces/README.md#building-and-checking).
-It gives a [conditional proof](Surfaces/PROOF.md) for arbitrary fields of characteristic
-$p\ge 7$ and an unconditional proof for $[k:k^p]\le p$. The tables and build commands
-below cover the four libraries of the parent project.
+It gives an [unconditional proof](Surfaces/Surfaces/Eff/BranchTermination.lean)
+for arbitrary fields of characteristic $p\ge 7$ using
+[termination of double-point branches](Surfaces/DOUBLE_POINT_TERMINATION.md).
+The tables and build commands
+below cover the four default libraries of the parent project.
+
+The separate Surfaces project proves [Red 6.1 unconditionally](Surfaces/OrderFive/Red61.lean).
+Its [audit](Surfaces/OrderFiveAudit.lean) checks `Eff.theorem_6_1_unconditional`,
+including projectivity and triviality of every canonical sheaf.
 
 ## Results
 
@@ -56,9 +85,10 @@ Lean source files, excluding mathlib and the build output in `.lake/`:
 
 ## Building and verifying
 
-Both this project and [Surfaces](Surfaces/README.md) use Lean **4.37.0-rc1**
+This project, [Curves](Curves/README.md), [Ramification](Ramification/README.md)
+and [Surfaces](Surfaces/README.md) use Lean **4.37.0-rc1**
 and mathlib commit `31ce06eaadf4a200c0e1407c5f10953cf606b8f8`.
-Surfaces imports the example libraries through a local Lake dependency.
+Surfaces can import the example and curve libraries through local Lake dependencies.
 Building the examples here requires only mathlib and its dependencies.
 The default build contains `Red61`, `SurfaceLib`, `Eff` and `Geonormal`.
 Run the following commands from this directory.

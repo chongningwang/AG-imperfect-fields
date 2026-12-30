@@ -24,6 +24,8 @@ the surface `S`. `Eff.s_example` uses no classical input. It proves that `S`, ov
 is projective, integral, regular and two-dimensional, has global constants `ell`, and is
 not geometrically reduced. `Eff.theorem_6_1` uses `ClassicalAdjunction` only. It proves that
 `S` has a canonical sheaf and that every canonical sheaf is trivial.
+The separate Surfaces project proves [the full theorem unconditionally](../Surfaces/OrderFive/Red61.lean)
+using top duality for the structure sheaf of `S`.
 
 All checked logical dependencies are `propext`, `Classical.choice`, and `Quot.sound`;
 the separate audit also reports the mathematical parameters, which those lists do not

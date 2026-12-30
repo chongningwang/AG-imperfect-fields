@@ -41,6 +41,7 @@
 /papers/red/*.out
 /papers/eff/*.out
 /papers/geonormal/*.out
+/papers/ramification/*.out
 
 # Manuscript PDFs are included in the repository.
 

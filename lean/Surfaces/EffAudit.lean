@@ -731,7 +731,39 @@ example (F : Type u) [Field F] : GenusOneTorsors F := genusOneTorsors F
 #print axioms Surfaces.Eff.Strict.main
 #print axioms Surfaces.Eff.Strict.nef
 
--- The power bound at five needs only the five fields of surface geometry.
+-- Case C in odd characteristic, with no general resolution argument.
+#print axioms Surfaces.Eff.line_power_odd
+#print axioms Surfaces.Eff.line_power_ge_five
+#print axioms Surfaces.Eff.line_trivial_ge_seven
+#print axioms Surfaces.Eff.caseC_odd
+#print axioms Surfaces.Eff.caseC_ge_five
+#print axioms Surfaces.Eff.Strict.trivial_case_of_two
+#print axioms Surfaces.Eff.Strict.nef_of_two
+
+example [CharP k 3] (h : RegularSurface k X) (ω : InvertibleSheaf X)
+    (can : IsCanonical k X ω) (test : TestDegrees k X ω (· = 0)) (nn : ¬ GeomNormal k X)
+    (alb : TrivialAlbanese k X) (L : LineBundleClass X) (line : NumTrivial k X L) :
+    L ^ 3 = 1 ∧ mk ω ^ 3 = 1 :=
+  ⟨line_power_odd (p := 3) (by decide) h can ((numTrivial_mk ω).mpr test) nn alb line,
+    (caseC_odd (p := 3) (by decide) h can test nn alb).2 (by decide)⟩
+
+example [CharP k 5] (h : RegularSurface k X) (ω : InvertibleSheaf X)
+    (can : IsCanonical k X ω) (test : TestDegrees k X ω (· = 0)) (nn : ¬ GeomNormal k X)
+    (L : LineBundleClass X) (line : NumTrivial k X L) : L ^ 5 = 1 ∧ mk ω ^ 5 = 1 :=
+  ⟨line_power_ge_five (p := 5) (by decide) h can ((numTrivial_mk ω).mpr test) nn line,
+    (caseC_ge_five (p := 5) (by decide) h can test nn).2 rfl⟩
+
+example [CharP k 7] (h : RegularSurface k X) (ω : InvertibleSheaf X)
+    (can : IsCanonical k X ω) (test : TestDegrees k X ω (· = 0)) (nn : ¬ GeomNormal k X)
+    (L : LineBundleClass X) (line : NumTrivial k X L) : L = 1 ∧ mk ω = 1 := by
+  have : Fact (Nat.Prime 7) := ⟨by decide⟩
+  exact ⟨line_trivial_ge_seven (p := 7) (by decide) h can ((numTrivial_mk ω).mpr test) nn line,
+    (caseC_ge_five (p := 7) (by decide) h can test nn).1 le_rfl⟩
+
+example [CharP k 3] (geom : SurfaceGeometryIn.{u} 3) : NefBound k X 3 :=
+  Strict.nef_of_two geom (fun eq ↦ by contradiction)
+
+-- Keep checking the earlier interface for callers supplying surface geometry.
 example [CharP k 5] (geom : SurfaceGeometryIn.{u} 5) (h : RegularSurface k X)
     (ω : InvertibleSheaf X) (can : IsCanonical k X ω) (num : NumTrivial k X (mk ω))
     (nn : ¬ GeomNormal k X) (L : LineBundleClass X) (line : NumTrivial k X L) : L ^ 5 = 1 :=
@@ -847,7 +879,7 @@ run_elab do
   let env ← getEnv
   let mut sources : NameSet := ({} : NameSet).insert `Surfaces.Eff
   let files ← System.FilePath.walkDir "Surfaces/Eff"
-  let normality ← System.FilePath.walkDir "Surfaces/Normality"
+  let normality ← System.FilePath.walkDir "Surfaces/Inseparable/Normality"
   for file in files ++ normality do
     if file.extension != some "lean" then continue
     let mod ← moduleNameOfFileName file none
@@ -857,9 +889,10 @@ run_elab do
   let label := fun n : Name ↦ reprStr (n.replacePrefix `Surfaces.Eff .anonymous).toString
   let mut graph := "digraph Eff {\n  rankdir=LR;\n  node [shape=box];\n"
   for mod in env.header.moduleNames, data in env.header.moduleData do
-    unless (`Surfaces.Eff).isPrefixOf mod || (`Surfaces.Normality).isPrefixOf mod do continue
+    unless (`Surfaces.Eff).isPrefixOf mod ||
+        (`Surfaces.Inseparable.Normality).isPrefixOf mod do continue
     unless sources.contains mod do
-      throwError "Imported {mod} has no source under Surfaces/Eff or Surfaces/Normality"
+      throwError "Imported {mod} has no source under Surfaces/Eff or Surfaces/Inseparable/Normality"
     graph := graph ++ s!"  {label mod};\n"
     for dep in data.imports do
       if sources.contains dep.module then
@@ -891,13 +924,14 @@ run_elab do
   for (name, _) in env.constants.toList do
     let some idx := env.getModuleIdxFor? name | continue
     let some mod := env.header.moduleNames[idx.toNat]? | continue
-    unless (`Surfaces.Eff).isPrefixOf mod || (`Surfaces.Normality).isPrefixOf mod do continue
+    unless (`Surfaces.Eff).isPrefixOf mod ||
+        (`Surfaces.Inseparable.Normality).isPrefixOf mod do continue
     for ax in ← collectAxioms name do
       unless #[`propext, `Classical.choice, `Quot.sound].contains ax do
         throwError "{name} depends on unexpected axiom {ax}"
     count := count + 1
   if count == 0 then throwError "No eff declarations found"
-  logInfo m!"Checked {count} declarations in Surfaces.Eff and Surfaces.Normality."
+  logInfo m!"Checked {count} declarations in Surfaces.Eff and Surfaces.Inseparable.Normality."
 
 #print axioms Surfaces.Eff.relativeSerreVanishing
 #print axioms Surfaces.Eff.resolutionExcision
@@ -1005,6 +1039,337 @@ example (F : Type u) [Field F] (r : SurfaceResolution F) :
 #print axioms Surfaces.Eff.center_powers_of_lift
 #print axioms Surfaces.Eff.rational_generated_one
 #print axioms Surfaces.Eff.rational_generated_sections
+#print axioms Surfaces.Eff.pair_lift
+#print axioms Surfaces.Eff.CartierMultiplication.lift
+#print axioms Surfaces.Eff.rational_product_lift
+#print axioms Surfaces.Eff.rational_center_powers
+#print axioms Surfaces.Eff.rational_cartier_powers
+#print axioms Surfaces.Eff.rational_blowup_sections
+#print axioms Surfaces.Eff.rational_point_blowup_sections
+#print axioms Surfaces.Eff.rational_exceptional_comparison
+#print axioms Surfaces.Eff.NormalChart.normal
+#print axioms Surfaces.Eff.normal_rees_proj
+#print axioms Surfaces.Eff.detects_powers_on_model
+#print axioms Surfaces.Eff.rational_blowup_normal
+#print axioms Surfaces.Eff.rational_point_blowup_normal
+#print axioms Surfaces.Eff.ample_from_local_sections
+#print axioms Surfaces.Eff.BlowupChart.chart_locus
+#print axioms Surfaces.Eff.blowup_ample
+#print axioms Surfaces.Eff.RationalModel.blowup
+#print axioms Surfaces.Eff.RationalModel.point
+#print axioms Surfaces.Eff.RationalModel.tower
+#print axioms Surfaces.Eff.cartier_restriction_one
+#print axioms Surfaces.Eff.RationalModel.exceptional_one
+#print axioms Surfaces.Eff.cartier_sections_exact
+#print axioms Surfaces.Eff.PowerLayer.zero
+#print axioms Surfaces.Eff.PowerLayer.one
+#print axioms Surfaces.Eff.PowerLayer.smul_eq_zero
+#print axioms Surfaces.Eff.cartier_power_layer
+#print axioms Surfaces.Eff.RationalModel.exceptional_sections
+#print axioms Surfaces.Eff.RationalModel.point_sections
+#print axioms Surfaces.Eff.point_quotient_residue
+#print axioms Surfaces.Eff.point_maximal
+#print axioms Surfaces.Eff.point_cotangent_dimension
+#print axioms Surfaces.Eff.RationalModel.embedding_bounds
+#print axioms Surfaces.Eff.quotient_base
+#print axioms Surfaces.Eff.dimension_one_of_positive_degree
+#print axioms Surfaces.Eff.RationalModel.exceptional_degree
+#print axioms Surfaces.Eff.CanonicalExistence.finite_line_map
+#print axioms Surfaces.Eff.CanonicalExistence.curve_dualizing
+#print axioms Surfaces.Eff.RationalModel.exceptional_duality
+#print axioms Surfaces.Eff.epi_on_exceptional
+#print axioms Surfaces.Eff.counit_epi_of_exceptional
+#print axioms Surfaces.Eff.closed_restriction_epi
+#print axioms Surfaces.Eff.exceptional_descent
+#print axioms Surfaces.Eff.RationalModel.point_dualizing_comparison
+#print axioms Surfaces.Eff.DualizingAt.retraction
+#print axioms Surfaces.Eff.AdjointGeneration.generate_cut
+#print axioms Surfaces.Eff.AdjointGeneration.vanish
+#print axioms Surfaces.Eff.generated_closed_affine
+#print axioms Surfaces.Eff.generate_by_adjoint_cuts
+#print axioms Surfaces.Eff.AdjointCut.vanish
+#print axioms Surfaces.Eff.evaluation_base_change
+#print axioms Surfaces.Eff.generated_descend
+#print axioms Surfaces.Eff.HasGeometricCuts.generate
+#print axioms Surfaces.Eff.RationalModel.singular_point_reduction
+#print axioms Surfaces.Eff.CartierResidue.extend
+#print axioms Surfaces.Eff.CartierResidue.injective
+#print axioms Surfaces.Eff.CartierResidue.surjective
+#print axioms Surfaces.Eff.CartierResidue.fully_faithful
+#print axioms Surfaces.Eff.CartierResidue.transport
+#print axioms Surfaces.Eff.CartierResidue.ideal_zero
+#print axioms Surfaces.Eff.CartierResidue.annihilate_tensor
+#print axioms Surfaces.Eff.CartierResidue.no_maps
+#print axioms Surfaces.Eff.CartierResidue.adjunction
+#print axioms Surfaces.Eff.CartierResidue.projection_unit
+#print axioms Surfaces.Eff.CartierResidue.action_exact
+#print axioms Surfaces.Eff.CartierResidue.supported
+#print axioms Surfaces.Eff.CartierResidue.counit_inclusion
+#print axioms Surfaces.Eff.CartierResidue.inclusion_exact
+#print axioms Surfaces.Eff.CartierResidue.curve_two
+#print axioms Surfaces.Eff.CartierResidue.inclusion_mono
+#print axioms Surfaces.Eff.CartierResidue.divisor_sequence
+#print axioms Surfaces.Eff.CartierResidue.adjunction_of_presentations
+#print axioms Surfaces.Eff.CartierResidue.neighborhood_iso
+#print axioms Surfaces.Eff.CartierResidue.compare_sequence
+#print axioms Surfaces.Eff.CartierResidue.order_power
+#print axioms Surfaces.Eff.CartierResidue.regular_dualizing
+#print axioms Surfaces.Eff.CartierResidue.order_adjoint
+#print axioms Surfaces.Eff.RationalModel.exceptional_sequence
+#print axioms Surfaces.Eff.Pencil.avoid
+#print axioms Surfaces.Eff.Pencil.two
+#print axioms Surfaces.Eff.Pencil.cover
+#print axioms Surfaces.Eff.BlowupChart.affine_section
+#print axioms Surfaces.Eff.RationalModel.exceptional_pencil_cover
+#print axioms Surfaces.Eff.Pencil.finite_map
+#print axioms Surfaces.Eff.Pencil.dominant
+#print axioms Surfaces.Eff.Pencil.quotient_acyclic
+#print axioms Surfaces.Eff.Pencil.split_twist
+#print axioms Surfaces.Eff.Pencil.split_of_trivial
+#print axioms Surfaces.Eff.RationalModel.exceptional_pencil
+#print axioms Surfaces.Eff.Pencil.finite_map_with_ratios
+#print axioms Surfaces.Eff.Pencil.iso_of_ratios
+#print axioms Surfaces.Eff.Pencil.action_mono
+#print axioms Surfaces.Eff.Pencil.evaluation_bijective
+#print axioms Surfaces.Eff.Pencil.point_twist
+#print axioms Surfaces.Eff.Pencil.point_evaluation
+#print axioms Surfaces.Eff.Pencil.quotient_at_infinity
+#print axioms Surfaces.Eff.Pencil.affine_eval
+#print axioms Surfaces.Eff.Pencil.chart_eq
+#print axioms Surfaces.Eff.Pencil.Presents.first
+#print axioms Surfaces.Eff.Pencil.two_frames
+#print axioms Surfaces.Eff.Pencil.pullback_iso
+#print axioms Surfaces.Eff.Pencil.zero_of_twists
+#print axioms Surfaces.Eff.Pencil.twist_one_vanish
+#print axioms Surfaces.Eff.Pencil.iso_of_twist
+#print axioms Surfaces.Eff.Pencil.trivial_of_acyclic
+#print axioms Surfaces.Eff.Pencil.quotient_split
+#print axioms Surfaces.Eff.Pencil.quotient_rank
+#print axioms Surfaces.Eff.Pencil.decomposition
+#print axioms Surfaces.Eff.RationalModel.exceptional_pencil_pullback
+#print axioms Surfaces.Eff.RationalModel.exceptional_pencil_split
+#print axioms Surfaces.Eff.RationalModel.exceptional_pencil_decomposition
+#print axioms Surfaces.Eff.dual_restriction
+#print axioms Surfaces.Eff.DualizingAt.of_exact_constants
+#print axioms Surfaces.Eff.Pencil.line_dualizing
+#print axioms Surfaces.Eff.Pencil.duality
+#print axioms Surfaces.Eff.Pencil.duality_over_ground
+#print axioms Surfaces.Eff.Pencil.line_class
+#print axioms Surfaces.Eff.Pencil.dual_summands
+#print axioms Surfaces.Eff.Pencil.layer_summands
+#print axioms Surfaces.Eff.Pencil.pullback_power
+#print axioms Surfaces.Eff.Pencil.layer_vanishing
+#print axioms Surfaces.Eff.Pencil.dual_rank
+#print axioms Surfaces.Eff.Pencil.layers_of_pencil
+#print axioms Surfaces.Eff.RationalModel.exceptional_layer_vanishing
+#print axioms Surfaces.Eff.RationalModel.point_comparison_of_presentations
+#print axioms Surfaces.Eff.Pencil.negative_generators
+#print axioms Surfaces.Eff.Pencil.adjoint_generated
+#print axioms Surfaces.Eff.RationalModel.exceptional_pencil_conclusions
+#print axioms Surfaces.Eff.RationalModel.singular_pencil_comparison
+#print axioms Surfaces.Eff.RationalModel.point_serre
+#print axioms Surfaces.Eff.RationalModel.point_order_vanishing
+#print axioms Surfaces.Eff.RationalModel.singular_comparison_of_presentations
+#print axioms Surfaces.Eff.CanonicalExistence.patch_regular_normal
+#print axioms Surfaces.Eff.CanonicalExistence.algebra_reflexive
+#print axioms Surfaces.Eff.CanonicalExistence.algebra_chart
+#print axioms Surfaces.Eff.CanonicalExistence.projection_flat
+#print axioms Surfaces.Eff.CanonicalExistence.negative_cover
+#print axioms Surfaces.Eff.CanonicalExistence.negative_ihom
+#print axioms Surfaces.Eff.CanonicalExistence.negative_bundle
+#print axioms Surfaces.Eff.CanonicalExistence.negative_projection
+#print axioms Surfaces.Eff.surface_presentation
+#print axioms Surfaces.Eff.RationalModel.cartier_presentations
+#print axioms Surfaces.Eff.RationalModel.singular_point_comparison
+#print axioms Surfaces.Eff.SingularPointTower.closed
+#print axioms Surfaces.Eff.RationalModel.singular_tower_comparison
+#print axioms Surfaces.Eff.residual_factor
+#print axioms Surfaces.Eff.principal_at_test_centers
+#print axioms Surfaces.Eff.valuation_center
+#print axioms Surfaces.Eff.RationalModel.principal_at_valuations
+#print axioms Surfaces.Eff.RationalModel.principal_at_exceptional_centers
+#print axioms Surfaces.Eff.graph_detects_bad_stalk
+#print axioms Surfaces.Eff.RationalModel.principal_at_singular
+#print axioms Surfaces.Eff.SingularPointTower.comp
+#print axioms Surfaces.Eff.SingularPointTower.singular_image
+#print axioms Surfaces.Eff.RationalModel.simultaneous_at_singular
+#print axioms Surfaces.Eff.free_on_principal_stalk
+#print axioms Surfaces.Eff.RationalModel.principalizing_comparison
+#print axioms Surfaces.Eff.tensor_generators
+#print axioms Surfaces.Eff.chartIdeal_sections
+#print axioms Surfaces.Eff.chart_generates_local
+#print axioms Surfaces.Eff.chart_local_free
+#print axioms Surfaces.Eff.chart_local_torsion_free
+#print axioms Surfaces.Eff.DualizingAt.unique
+#print axioms Surfaces.Eff.RationalModel.dualizing_local_torsion_free
+#print axioms Surfaces.Eff.RationalModel.singular_dualizing_free
+#print axioms Surfaces.Eff.regular_chart_free
+#print axioms Surfaces.Eff.RationalModel.regular_dualizing_free
+#print axioms Surfaces.Eff.RationalModel.invertible_of_free_singular
+#print axioms Surfaces.Eff.RationalModel.canonical_tower
+#print axioms Surfaces.Eff.CanonicalRationalResolution.rational
+#print axioms Surfaces.Eff.regularCase_of_canonical_rational_resolution
+#print axioms Surfaces.Eff.RationalModel.exceptional_constants_degree
+#print axioms Surfaces.Eff.Pencil.adjoint_bound
+#print axioms Surfaces.Eff.RationalModel.exceptional_pencil_control
+#print axioms Surfaces.Eff.iso_of_line_epi
+#print axioms Surfaces.Eff.RationalModel.crepant_point
+#print axioms Surfaces.Eff.trivial_over_point
+#print axioms Surfaces.Eff.RationalModel.crepant_tower
+#print axioms Surfaces.Eff.RationalModel.singular_closed
+#print axioms Surfaces.Eff.RationalModel.embedding_three
+#print axioms Surfaces.Eff.RationalModel.tower_embedding_three
+#print axioms Surfaces.Eff.RationalModel.double_pencil
+#print axioms Surfaces.Eff.DoublePointDescent.resolve
+#print axioms Surfaces.Eff.canonical_resolution_of_double_point_descent
+#print axioms Surfaces.Eff.regularCase_of_double_point_descent
+#print axioms Surfaces.Eff.singularSet_closed
+#print axioms Surfaces.Eff.RationalModel.singular_finite
+#print axioms Surfaces.Eff.singular_blowup_away
+#print axioms Surfaces.Eff.finiteDoublePoints_of_isJ2
+#print axioms Surfaces.Eff.singularRanks_lt
+#print axioms Surfaces.Eff.doublePointDescent_of_wellFounded
+#print axioms Surfaces.Eff.doublePointDescent_of_no_branch
+#print axioms Surfaces.Eff.regularCase_of_no_double_point_branch
+#print axioms Surfaces.Eff.three_generators
+#print axioms Surfaces.Eff.double_point_chart
+#print axioms Surfaces.Eff.DoublePointStep.chart
+#print axioms Surfaces.Eff.double_chart_ratios
+#print axioms Surfaces.Eff.FieldJ2.of_open
+#print axioms Surfaces.Eff.FieldJ2.descend
+#print axioms Surfaces.Eff.FieldJ2.finite_descent
+#print axioms Surfaces.Eff.FieldJ2.flat_descent
+#print axioms Surfaces.Eff.FieldJ2.generic_regular
+#print axioms Surfaces.Eff.FieldJ2.regular_open
+#print axioms Surfaces.Eff.FieldJ2.field_isJ2
+#print axioms Surfaces.Eff.singularSet_closed_of_field
+#print axioms Surfaces.Eff.RationalModel.finite_singularities
+#print axioms Surfaces.Eff.RationalModel.isolate_singular
+#print axioms Surfaces.Eff.finiteDoublePoints
+#print axioms Surfaces.Eff.doublePointDescent_of_branch_termination
+#print axioms Surfaces.Eff.regularCase_of_branch_termination
+#print axioms Surfaces.Eff.DoublePoint.equation_mem
+#print axioms Surfaces.Eff.DoublePoint.derivative_mem
+#print axioms Surfaces.Eff.DoublePoint.jacobian_le
+#print axioms Surfaces.Eff.DoublePoint.chart_derivation
+#print axioms Surfaces.Eff.DoublePoint.Scales.localize
+#print axioms Surfaces.Eff.DoublePoint.scales_chart
+#print axioms Surfaces.Eff.DoublePoint.Scales.jacobian_map_le
+#print axioms Surfaces.Eff.DoublePoint.Scales.drop
+#print axioms Surfaces.Eff.DoublePoint.Tail.notMem
+#print axioms Surfaces.Eff.DoublePoint.Tail.length_lt
+#print axioms Surfaces.Eff.DoublePoint.no_persistent_tail
+#print axioms Surfaces.Eff.DoublePoint.split_projective
+#print axioms Surfaces.Eff.DoublePoint.smooth_quotient
+#print axioms Surfaces.Eff.DoublePoint.absolute_smooth
+#print axioms Surfaces.Eff.DoublePoint.square_at_prime
+#print axioms Surfaces.Eff.DoublePoint.jacobian_radical
+#print axioms Surfaces.Eff.DoublePoint.jacobian_power
+#print axioms Surfaces.Eff.DoublePoint.bounded_tail
+#print axioms Surfaces.Eff.DoublePoint.chart_equation
+#print axioms Surfaces.Eff.DoublePoint.chart_denominator
+#print axioms Surfaces.Eff.DoublePoint.Tail.chart
+#print axioms Surfaces.Eff.DoublePoint.no_fixed_chart
+#print axioms Surfaces.Eff.DoublePoint.principal_kernel
+#print axioms Surfaces.Eff.DoublePoint.minimal_presentation
+#print axioms Surfaces.Eff.DoublePoint.hypersurface
+#print axioms Surfaces.Eff.RationalModel.singular_equation
+#print axioms Surfaces.Eff.RationalModel.exceptional_constants_degree_with_map
+#print axioms Surfaces.Eff.RationalModel.double_pencil_with_map
+#print axioms Surfaces.Eff.DoublePoint.regular_layer
+#print axioms Surfaces.Eff.DoublePoint.not_cubic
+#print axioms Surfaces.Eff.Pencil.square_sections
+#print axioms Surfaces.Eff.RationalModel.square_length
+#print axioms Surfaces.Eff.RationalModel.equation_not_cubic
+#print axioms Surfaces.Eff.DoublePointStep.bounded_quadratic_equation
+#print axioms Surfaces.Eff.DoublePointStep.bounded_equation
+#print axioms Surfaces.Eff.DoublePoint.cancel_order_two
+#print axioms Surfaces.Eff.DoublePoint.chart_surjection
+#print axioms Surfaces.Eff.DoublePoint.transform_not_divisible
+#print axioms Surfaces.Eff.DoublePoint.chart_kernel
+#print axioms Surfaces.Eff.DoublePoint.chart_quotient
+#print axioms Surfaces.Eff.DoublePoint.local_chart_quotient
+#print axioms Surfaces.Eff.DoublePoint.chart_parameter
+#print axioms Surfaces.Eff.DoublePointStep.parent_order
+#print axioms Surfaces.Eff.DoublePointStep.strict_transform
+#print axioms Surfaces.Eff.DoublePoint.local_quotient
+#print axioms Surfaces.Eff.DoublePointStep.child_order
+#print axioms Surfaces.Eff.DoublePoint.specialize_chart
+#print axioms Surfaces.Eff.DoublePoint.chart_ratios
+#print axioms Surfaces.Eff.DoublePoint.exceptional_plane
+#print axioms Surfaces.Eff.DoublePoint.complete_parameters
+#print axioms Surfaces.Eff.DoublePoint.regular_chart
+#print axioms Surfaces.Eff.DoublePoint.exceptional_quadratic
+#print axioms Surfaces.Eff.DoublePointStep.regular_transform
+#print axioms Surfaces.Eff.DoublePointStep.charts
+#print axioms Surfaces.Eff.DoublePoint.OnChart.singular_conic
+#print axioms Surfaces.Eff.DoublePoint.chart_gradient
+#print axioms Surfaces.Eff.DoublePoint.divide_quad
+#print axioms Surfaces.Eff.DoublePoint.map_det₂
+#print axioms Surfaces.Eff.DoublePoint.polar_zero
+#print axioms Surfaces.Eff.DoublePoint.span_translate
+#print axioms Surfaces.Eff.DoublePoint.transverse_of_quad
+#print axioms Surfaces.Eff.DoublePoint.linear_expansion
+#print axioms Surfaces.Eff.DoublePoint.transverse_of_remainder
+#print axioms Surfaces.Eff.DoublePoint.quadratic_expansion
+#print axioms Surfaces.Eff.DoublePoint.double_line_of_no_transverse
+#print axioms Surfaces.Eff.DoublePoint.chart_origin
+#print axioms Surfaces.Eff.DoublePoint.exclude_side
+#print axioms Surfaces.Eff.DoublePoint.radical_point
+#print axioms Surfaces.Eff.DoublePointStep.forced_chart
+#print axioms Surfaces.Eff.DoublePointStep.persist
+#print axioms Surfaces.Eff.DoublePoint.Transverse.tails
+#print axioms Surfaces.Eff.DoublePoint.no_transverse
+#print axioms Surfaces.Eff.DoublePoint.double_line_of_branch
+#print axioms Surfaces.Eff.DoublePoint.branch_double_line_at
+#print axioms Surfaces.Eff.DoublePoint.chart_essFiniteType
+#print axioms Surfaces.Eff.DoublePoint.branch_double_lines
+#print axioms Surfaces.Eff.DoublePoint.tangent_tests
+#print axioms Surfaces.Eff.DoublePoint.swap_gen
+#print axioms Surfaces.Eff.DoublePoint.cycle_gen
+#print axioms Surfaces.Eff.DoublePoint.replace_gen
+#print axioms Surfaces.Eff.DoublePoint.mul_sq_cancel
+#print axioms Surfaces.Eff.DoublePoint.cross_zero
+#print axioms Surfaces.Eff.DoublePoint.diag_zero
+#print axioms Surfaces.Eff.DoublePoint.split_line
+#print axioms Surfaces.Eff.DoublePoint.extend_pair
+#print axioms Surfaces.Eff.DoublePoint.unit_add_small
+#print axioms Surfaces.Eff.DoublePoint.mem_three
+#print axioms Surfaces.Eff.DoublePoint.mem_four
+#print axioms Surfaces.Eff.DoublePoint.persistent_form
+#print axioms Surfaces.Eff.DoublePoint.cubic_cases
+#print axioms Surfaces.Eff.DoublePoint.factored_cases
+#print axioms Surfaces.Eff.DoublePoint.Live.two
+#print axioms Surfaces.Eff.DoublePoint.Live.square
+#print axioms Surfaces.Eff.DoublePoint.Live.normal
+#print axioms Surfaces.Eff.DoublePoint.Live.bound
+#print axioms Surfaces.Eff.DoublePoint.Live.no
+#print axioms Surfaces.Eff.DoublePoint.Live.line
+#print axioms Surfaces.Eff.DoublePoint.Live.lift
+#print axioms Surfaces.Eff.DoublePoint.Live.charts
+#print axioms Surfaces.Eff.DoublePoint.Lift.nz
+#print axioms Surfaces.Eff.DoublePoint.Lift.divide
+#print axioms Surfaces.Eff.DoublePoint.Live.xy
+#print axioms Surfaces.Eff.DoublePoint.Lift.root
+#print axioms Surfaces.Eff.DoublePoint.Lift.nondiv
+#print axioms Surfaces.Eff.DoublePoint.Lift.first
+#print axioms Surfaces.Eff.DoublePoint.Live.nonzero
+#print axioms Surfaces.Eff.DoublePoint.Live.directions
+#print axioms Surfaces.Eff.DoublePoint.Lift.multiple
+#print axioms Surfaces.Eff.DoublePoint.Lift.finite
+#print axioms Surfaces.Eff.DoublePoint.Lift.infinity
+#print axioms Surfaces.Eff.DoublePoint.Lift.exclude_infinity
+#print axioms Surfaces.Eff.DoublePoint.Live.persist_eq
+#print axioms Surfaces.Eff.DoublePoint.Lift.persist
+#print axioms Surfaces.Eff.DoublePoint.Persistent.step
+#print axioms Surfaces.Eff.DoublePoint.Live.triple_unit
+#print axioms Surfaces.Eff.DoublePoint.Lift.triple
+#print axioms Surfaces.Eff.DoublePoint.Triple.step
+#print axioms Surfaces.Eff.DoublePoint.Live.reaches_persistent
+#print axioms Surfaces.Eff.DoublePoint.Persistent.tails
+#print axioms Surfaces.Eff.DoublePoint.Live.impossible
+#print axioms Surfaces.Eff.DoublePoint.branch_termination
+#print axioms Surfaces.Eff.regularCase
 #print axioms Surfaces.Eff.rank_one_ideal
 #print axioms Surfaces.Eff.principal_transform_free
 #print axioms Surfaces.Eff.rational_trace_lift
@@ -1072,3 +1437,46 @@ example {k : Type u} [Field k] (δ : FiniteFrameDuality k) (c : FrameCompatibili
 #print axioms Surfaces.Eff.Binary.MonogenicDuality.fixed
 #print axioms Surfaces.Eff.Binary.MonogenicDuality.equivariant
 #print axioms Surfaces.Eff.Binary.Model.eigen_of_fiber
+
+/-! Revised Eff proofs in Sections 3, 5 and 6. -/
+
+#check ResolvedChange.canonical_torsor_height
+#check ResolvedChange.via_canonical_effective
+#check NegativeRuling.relative_intersection
+#check NegativeRuling.cover_of_relative_positive
+#check SplitBoundary.ruled_equality
+#check ResolvedChange.caseB_component
+#print axioms Surfaces.Eff.AlphaClass.drop_effective
+#print axioms Surfaces.Eff.ResolvedChange.canonical_torsor_height
+#print axioms Surfaces.Eff.ResolvedChange.via_canonical_effective
+#print axioms Surfaces.Eff.ResolvedChange.via_twist
+#print axioms Surfaces.Eff.NegativeRuling.relative_intersection
+#print axioms Surfaces.Eff.NegativeRuling.cover_of_relative_positive
+#print axioms Surfaces.Eff.SplitBoundary.ruled_equality
+#print axioms Surfaces.Eff.ResolvedChange.caseB_component
+#print axioms Surfaces.Eff.ResolvedChange.section_powers
+
+-- In characteristic two the extra root still gives the square on the original surface.
+open CategoryTheory in
+example {k : Type u} [Field k] [CharP k 2] {X : Scheme.{u}} [X.Over (Spec (.of k))]
+    {h : RegularSurface k X} {ω : InvertibleSheaf X} (m : ResolvedChange h 2 ω)
+    {Z : Model m.b.F} (g : m.A.Y ⟶ Z.X) [IsModification g]
+    (cmp : EffectiveDiscrepancy m.model Z g) {j : ℕ} (hj : 0 < j)
+    {D : SchemeWeilDivisor Z.X} (eff : 0 ≤ D)
+    (c : AlphaCover m.b.F 2 (j • (-Z.K) + D)) {L : LineBundleClass X}
+    {M : LineBundleClass Z.X} (eq : pullback m.A.σ (pullback m.b.f L) = pullback g M)
+    (triv : pullback c.b.f M = 1) : L ^ 2 = 1 :=
+  m.via_canonical_effective g cmp hj eff c eq triv
+
+-- Read all four bounds on X before passing to a common exponent.
+example {X : Scheme.{u}} {p m d : ℕ} {K : LineBundleClass X}
+    (bound : RulingExponent p m d (K ^ p)) :
+    (p = 2 ∧ m = 1 ∧ d = 1 ∧ K ^ 2 = 1) ∨
+    (p = 2 ∧ m = 1 ∧ d = 2 ∧ K ^ 4 = 1) ∨
+    (p = 2 ∧ m = 2 ∧ d = 1 ∧ K ^ 12 = 1) ∨
+    (p = 3 ∧ m = 1 ∧ d = 1 ∧ K ^ 6 = 1) := by
+  rcases bound with ⟨rfl, b, e, t⟩ | ⟨rfl, b, e, t⟩ | ⟨rfl, b, e, t⟩ | ⟨rfl, b, e, t⟩
+  · exact .inl ⟨rfl, b, e, t⟩
+  · exact .inr (.inl ⟨rfl, b, e, (pow_mul K 2 2).trans t⟩)
+  · exact .inr (.inr (.inl ⟨rfl, b, e, (pow_mul K 2 6).trans t⟩))
+  · exact .inr (.inr (.inr ⟨rfl, b, e, (pow_mul K 3 2).trans t⟩))

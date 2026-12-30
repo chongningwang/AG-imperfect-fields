@@ -1,8 +1,21 @@
-\section{First properties}\label{sec:torsors}
+\section[The genus-one and anisotropic dichotomy]{The genus-one and anisotropic dichotomy}\label{sec:torsors}
 \begin{assumption}\label{ass:nonnormal}
 In this section, $k$ is an $F$-finite separably closed field of characteristic $p\geq 7$, and $X$ is a regular projective geometrically integral surface over $k$ with $H^0(X,\O_X) = k$ and $K_X\equiv 0$ which is not geometrically normal.
 We write $\nu\from S\to X_{\bar k}$ for the normalization and $\phi\from S\to X$ for its composite with the projection.
 \end{assumption}
+
+The aim of this section is to prove the following dichotomy (see Subsection~\ref{subsec:proof-dichotomy}).
+
+\begin{proposition}\label{prop:dichotomy}
+Under Assumption~\ref{ass:nonnormal}, one of the following holds.
+\begin{enumerate}
+\item There is a fibration $f\from X\to B$ onto a regular projective curve whose generic fibre is a smooth curve of genus one.
+\item $\rho(X) = 2$, the intersection form on $N^1(X)_\QQ$ is anisotropic, $\det\Pic(X) = -p^{2a+1}$ for some $a\geq 0$, and $p\equiv 1\pmod 4$.
+Moreover, $X$ contains a negative curve.
+\end{enumerate}
+\end{proposition}
+
+\subsection[The Picard lattice]{The Picard lattice}
 
 \begin{proposition}\label{prop:cohomology}
 \begin{enumerate}[label=\textup{(\arabic*)}]
@@ -17,11 +30,16 @@ We write $\nu\from S\to X_{\bar k}$ for the normalization and $\phi\from S\to X$
 \end{proposition}
 
 \begin{proof}
-(1) This is \cite[Corollary~6.2]{CWZ26}.
+(1) This is \cite[Corollary~7.2]{CWZ26}.
 
-(2) 
-By Equation~\eqref{eq:canonical-base-change}, we have $K_S \sim -(p-1)D + \phi^*K_X$, where $D>0$ is support on the non-normal locus of $X_{\bar k}$.
-Then the conclusion follows from (1).
+(2) By \cite[Remark~5.2]{Tan21}, choose $e\geq 1$ such that for $\ell = k^{1/p^e}$ the normalization $S_0 = (X_\ell)^\nu$ is geometrically normal.
+Since $k$ is $F$-finite, $\ell/k$ is finite.
+The base change $(S_0)_{\bar k}\to X_{\bar k}$ is finite and birational with normal source, so $(S_0)_{\bar k} = S$.
+Apply \eqref{eq:canonical-base-change} over $\ell$ and extend scalars to $\bar k$.
+The conductor commutes with this flat base change since the finite map remains the normalization.
+Thus $K_S\sim\phi^*K_X-(p-1)D$, where $(p-1)D$ is the divisorial conductor and $D$ is an effective $\ZZ$-divisor.
+It is nonzero since $X_{\bar k}$ is not normal, and its support lies over the non-normal locus.
+Now use \textup{(1)}.
 
 (3) The surface $S$ is rational by \cite[Proposition~5.21]{BF25}; in particular $H^1(S,\O_S) = 0$.
 Since $D > 0$, we have $H^0(S,\omega_S) = 0$, which implies $H^2(S,\O_S) = 0$ by Serre duality.
@@ -30,8 +48,7 @@ The Leray spectral sequence and $H^1(T,\O_T) = 0$ give an injection $H^0(S,R^1\m
 As $R^1\mu_*\O_T$ has finite support, it vanishes; that is, $S$ has rational singularities.
 
 (4) Suppose that $H^1(X,\O_X)\neq 0$.
-By \cite[Remark~5.2]{Tan21}, choose $e\geq 1$ such that, for $\ell = k^{1/p^e}$, the normalization $S_0 = (X_\ell)^\nu$ is geometrically normal.
-Then $(S_0)_{\bar k}\cong S$, so flat base change and \textup{(3)} give $H^1(S_0,\O_{S_0}) = 0$.
+For $S_0$ chosen in \textup{(2)}, flat base change and \textup{(3)} give $H^1(S_0,\O_{S_0}) = 0$.
 Lemma~\ref{lem:generic-alpha-p-torsor} then gives an $\alpha_p$-torsor $\pi\from V\to X_K$, where $K = k(a)$, such that $V$ is a regular projective surface over $K$ with $H^0(V,\O_V) = K$ which is not geometrically reduced.
 The identity $\omega_V\cong\pi^*\omega_{X_K}$ gives $K_V\equiv 0$.
 This contradicts \cite[Theorem~1.2]{WZ26}, which asserts that $V$ is geometrically integral because $p\geq 7$.
@@ -45,33 +62,24 @@ Its signature is $(1,\rho(X)-1)$ by the Hodge index theorem.
 (7) Let $\mu\from T\to S$ be the minimal resolution.
 By \textup{(3)}, $T$ is a smooth projective rational surface, so $\Lambda = \Pic(T)$ is a unimodular lattice.
 Let $E\subset\Lambda$ be the sublattice spanned by the exceptional curves of~$\mu$.
-It is the orthogonal sum of the exceptional lattices of the singular points of $S$, and each of these has determinant $\pm$ a power of $p$ by Corollary~\ref{lem:pi1-lattice}\,(1), because $X$ is regular.
-Let 
-\[
-  E^{\rm sat} := (E\otimes_{\ZZ}\QQ)\cap\Lambda
-  = \{x\in\Lambda : mx\in E\text{ for some integer }m\geq 1\}
-\]
-be the saturation of $E$ in $\Lambda$.
-Since $\lvert\det E\rvert = [E^{\rm sat}:E]^2\,\lvert\det E^{\rm sat}\rvert$, the determinant of $E^{\rm sat}$ is $\pm$ a power of~$p$.
-Let $Q = (E^{\rm sat})^\perp$.
-Since $\Lambda$ is unimodular and $E^{\rm sat}$ is primitive, $E^{\rm sat}$ and $Q$ have isomorphic discriminant groups, so $\lvert\det Q\rvert$ is a power of $p$.
+Identify $N$ with its pullback under $\mu^*\phi^*$, which preserves intersection numbers by base change and the projection formula.
+Since $N$ is orthogonal to the negative definite lattice $E$, we have $E\oplus N\subseteq\Lambda$.
 
-For divisors $A$ and $B$ on $X$, we have $\bigl(\mu^*\phi^*A\cdot \mu^*\phi^*B\bigr)_{\bar k} = (A\cdot B)_k$, where degrees are taken over $\bar k$ on $T$ and over $k$ on $X$.
-Thus the homomorphism $\mu^*\phi^*\from N\to\Lambda$ preserves the intersection pairing.
-Its image lies in $Q$, since pullbacks from $S$ have zero intersection with every $\mu$-exceptional curve.
-Let $v\in Q$ be represented by a divisor $D_T$ on $T$.
-Descending $S$ and $\mu_*D_T$ to a finite purely inseparable extension of $k$ and clearing the ramification indices, which are powers of $p$, gives $e\geq 0$ and a divisor $G$ on $X$ with $p^e\mu_*D_T = \phi^*G$.
-Put $\Delta = \mu^*\phi^*G-p^eD_T$.
-The divisor $\Delta$ is $\mu$-exceptional, so its class lies in $E$.
-Its class also lies in $Q = (E^{\rm sat})^\perp$, so $\Delta^2 = 0$.
-Negative definiteness of $E$ therefore gives $\Delta = 0$.
-Hence $Q/\mu^*\phi^*N$ is a finite $p$-group, and
-\[
-  \lvert\det N\rvert = [Q:\mu^*\phi^*N]^2\,\lvert\det Q\rvert
-\]
-is a power of $p$.
+Let $C$ be a nonexceptional prime curve on $T$ and let $\Gamma$ be its image on $X$, which is Cartier by regularity.
+By Subsection~\ref{subsec:canonical-base-change}, $\phi$ is a universal homeomorphism, so $\phi^*\Gamma = m\mu(C)$ for some $m>0$.
+The ramification index $m$ is a power of $p$ because the function field extension is purely inseparable.
+Indeed, if $\pi$ is a uniformizer at $\mu(C)$ and $\pi^{p^e}\in k(X)$, then $p^e = m\operatorname{ord}_\Gamma(\pi^{p^e})$.
+Thus $\mu^*\phi^*\Gamma-mC$ is exceptional.
+Since prime curves generate $\Lambda$, the quotient $\Lambda/(E\oplus N)$ is a finite $p$-group.
+Unimodularity gives
+\begin{equation}\label{eq:exceptional-index}
+  \lvert\det E\rvert\,\lvert\det N\rvert = [\Lambda:E\oplus N]^2,
+\end{equation}
+so both $\lvert\det E\rvert$ and $\lvert\det N\rvert$ are powers of $p$.
 The sign of $\det N$ is determined by the signature in \textup{(6)}.
 \end{proof}
+
+\subsection[The conductor after base change]{The conductor after base change}
 
 Let $Y$ be the normalization of $X_{k^{1/p}}$, which is finite over $X$ because $k$ is $F$-finite, and let $C_1 = C_{k^{1/p}}$ be the effective $\ZZ$-divisor on $Y$ in \eqref{eq:canonical-base-change}, with $k' = k^{1/p}$.
 Since $\omega_X\cong\O_X$ by Proposition~\ref{prop:cohomology}(1), we have
@@ -102,10 +110,12 @@ The curves contracted by $T\to X_{\bar k}$ are exactly the $\mu$-exceptional cur
 
 By Proposition~\ref{prop:cohomology}(2), $-K_S\sim(p-1)D$, where $(p-1)D$ is the divisorial conductor of $S\to X_{\bar k}$.
 Let $\mu_1\from S\to Y$ be the natural morphism.
-The conductor of $S\to X_{\bar k}$ is contained in the extension to $S$ of the conductor of $Y\to X_{k^{1/p}}$, so $D\geq\mu_1^*C_1$.
-Hence $-K_S = \tfrac{p-1}{p}H_S+(p-1)(D-\mu_1^*C_1)$, where $H_S$ is the pullback of $D_1$ to $S$ and the second summand is effective.
-By \cite[Theorem~10.5 and Claim~10.3.5]{Kol13}, $K_T = \mu^*K_S-Z$ with $Z\geq 0$ exceptional.
-Therefore $-K_T = \tfrac{p-1}{p}H+Z'$ with $Z'$ effective, and, $H$ being nef,
+On an affine open of $X_{\bar k}$ write $A\subseteq B\subseteq C$ for the rings of $X_{\bar k}$, $Y_{\bar k}$ and $S$ over that open.
+Then $(A:C)\subseteq(A:B)$, and $(A:B)$ is the base change of the first conductor by flatness and finiteness.
+Extending to $C$ and taking orders at prime divisors gives $D\geq\mu_1^*C_1$.
+Thus $-K_S\sim_{\QQ}\tfrac{p-1}{p}H_S+(p-1)(D-\mu_1^*C_1)$, where $H_S$ is the pullback of $D_1$ to $S$ and the second summand is effective.
+By \cite[Theorem~10.5 and Claim~10.3.5]{Kol13}, $K_T = \mu^*K_S-Z$ with $Z\geq 0$ exceptional
+Therefore $-K_T\equiv\tfrac{p-1}{p}H+Z'$ with $Z'$ effective, and nefness of $H$ gives
 \[
   K_T\cdot H\leq-\tfrac{p-1}{p}H^2.
 \]
@@ -121,7 +131,8 @@ By the cone theorem for smooth projective surfaces, $T\cong\PP^2$ or $T$ is a ge
 
 On $\PP^2$ there is no curve of negative self-intersection, and on $\mathbb F_n$ the only one is the negative section, which has self-intersection $-n$.
 Hence $S$ is $\PP^2$, a surface $\mathbb F_n$, or the surface $\PP(1,1,n)$ obtained by contracting the negative section of $\mathbb F_n$ with $n\geq 2$.
-In the last case, the vertex of $\PP(1,1,n)$ lies over a regular point of $X$, and its exceptional curve has self-intersection $-n$; so $n$ is a power of $p$ by Corollary~\ref{lem:pi1-lattice}(1).
+In the last case the negative section is the only exceptional curve of $\mu$, so the exceptional lattice $E$ has $\lvert\det E\rvert = n$.
+Thus $n$ is a power of $p$ by \eqref{eq:exceptional-index}.
 Since $-K_S\sim(p-1)D$ and $D$ is a $\ZZ$-divisor, the class of $K_S$ in $\Cl(S)$ is divisible by $p-1$.
 For $S = \PP^2$ this gives $(p-1)\mid 3$.
 For $S = \mathbb F_n$, with $\Cl(S)$ freely generated by the negative section $\sigma$ and a fibre $F$ and $K_S = -2\sigma-(n+2)F$, it gives $(p-1)\mid 2$.
@@ -129,16 +140,9 @@ For $S = \PP(1,1,n)$, with $\Cl(S)\cong\ZZ$ generated by the image $\bar F$ of a
 All three conclusions contradict $p\geq 7$.
 \end{proof}
 
-\begin{proposition}\label{prop:dichotomy}
-One of the following holds:
-\begin{enumerate}
-\item there is a fibration $f\from X\to B$ onto a regular projective curve whose generic fibre is a smooth curve of genus one;
-\item $\rho(X) = 2$, the intersection form on $N^1(X)_\QQ$ is anisotropic, $\det\Pic(X) = -p^{2a+1}$ for some $a\geq 0$, and $p\equiv 1\pmod 4$.
-Moreover, $X$ contains a negative curve.
-\end{enumerate}
-\end{proposition}
+\subsection[Proof of the dichotomy]{Proof of the dichotomy}\label{subsec:proof-dichotomy}
 
-\begin{proof}
+\begin{proof}[{Proof of Proposition~\ref{prop:dichotomy}}]
 By Proposition~\ref{prop:cohomology}, the lattice $N := \Pic(X)$ satisfies the hypotheses of Lemma~\ref{lem:lattice-dichotomy}, and $X$ satisfies those of Lemma~\ref{lem:fibration}.
 Suppose that $N\otimes\QQ$ is anisotropic.
 The numerical assertions in \textup{(2)} follow from Lemma~\ref{lem:lattice-dichotomy}.
@@ -156,8 +160,3 @@ Since $f$ is flat and $\omega_{X_\eta}$ is the restriction of $\omega_X$, we hav
 Hence $\chi(\O_{X_\eta}) = 0$ and $h^0(\omega_{X_\eta}) = h^1(\O_{X_\eta}) = 1$; a degree-zero line bundle with a nonzero section on an integral curve is trivial, so $\omega_{X_\eta}\cong\O_{X_\eta}$.
 By \cite[Theorem~2.3(i)]{Sch22} and $p>3$, the curve $X_\eta$ is geometrically regular, that is, smooth, so \textup{(1)} holds.
 \end{proof}
-
-In case~\textup{(1)} of Proposition~\ref{prop:dichotomy}, the genus-one fibration allows us to study geometric normality fibre by fibre using the reduction theory of its Jacobian (Section~\ref{sec:genus-one}).
-In case~\textup{(2)}, treated in Section~\ref{sec:anisotropic}, let $f\from X\to X'$ be the contraction of the negative curve.
-Then $\rho(X') = \rho(X)-1 = 1$.
-If $X'$ remains geometrically non-normal, the condition $\rho(X') = 1$ makes the conductor divisor on its geometric normalization ample, providing the positivity used in Section~\ref{sec:rank-one}.

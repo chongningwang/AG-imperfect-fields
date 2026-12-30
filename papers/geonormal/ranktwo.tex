@@ -1,16 +1,13 @@
 \section{The anisotropic case and geometric normality}\label{sec:anisotropic}
-Proposition~\ref{prop:dichotomy} gives two alternatives: $X$ admits a genus-one fibration, or $\rho(X) = 2$, the intersection form on $N^1(X)_\QQ$ is anisotropic, and $X$ contains a negative curve.
-In this section, we deal with the latter case.
-For $p\geq 13$, we first construct a contraction $X\to X'$ with $\rho(X') = 1$ and $X'$ not geometrically normal (Subsection~\ref{sec:rank-two}).
-We then derive a contradiction by studying the exceptional curves on the minimal resolution of the normalization of $X'_{\bar k}$ (Subsection~\ref{sec:rank-one}).
+In Subsections~\ref{sec:rank-two} and~\ref{sec:rank-one} we work under Assumption~\ref{ass:nonnormal} in the anisotropic case of Proposition~\ref{prop:dichotomy}\,(2).
+Thus $\rho(X) = 2$, the intersection form on $N^1(X)_\QQ$ is anisotropic, and $X$ contains a negative curve.
+We first choose such a curve so that its contraction $X\to X'$ preserves the failure of geometric normality.
+Since $\rho(X') = 1$, the conductor on the normalization of $X'_{\bar k}$ is ample.
+For $p\geq 13$, we show that the resulting intersection bounds on the minimal resolution are incompatible with the exceptional lattice.
 
 \subsection{Reduction to Picard number one}\label{sec:rank-two}
 
-Throughout this subsection, Assumption~\ref{ass:nonnormal} holds, and we use the notation $S$ and $\phi$ from Section~\ref{sec:torsors}.
-
 \begin{lemma}\label{lem:second-curve}
-Let $k$ be an $F$-finite separably closed field of characteristic $p\geq 7$, and let $X$ be a regular projective geometrically integral surface over $k$ with $H^0(X,\O_X) = k$ and $K_X\equiv 0$ which is not geometrically normal.
-Assume that $\rho(X) = 2$ and that the intersection form on $N^1(X)_\QQ$ is anisotropic.
 Let $C\subset X$ be a negative curve with contraction $X\to X'$ as in Lemma~\textup{\ref{lem:contraction}}, and assume that $X'$ is geometrically normal.
 Then there is a negative curve $\Gamma\neq C$ on $X$ whose contraction $X_\Gamma$ is not geometrically normal.
 \end{lemma}
@@ -49,8 +46,7 @@ Since $X_{\bar k}$ is not normal at any point of $C_{\bar k}$, the surface $(X_\
 \end{proof}
 
 \begin{corollary}\label{cor:rank-two}
-Let $k$ be an $F$-finite separably closed field of characteristic $p\geq 13$, and let $X$ be a regular projective geometrically integral surface over $k$ with $H^0(X,\O_X) = k$ and $K_X\equiv 0$ which is not geometrically normal.
-Assume that $\rho(X) = 2$ and that the intersection form on $N^1(X)_\QQ$ is anisotropic.
+Assume $p\geq 13$.
 Then $X$ contains a negative curve whose contraction is not geometrically normal.
 \end{corollary}
 
@@ -61,8 +57,8 @@ If its contraction is not geometrically normal, we are done; otherwise Lemma~\re
 
 \subsection{Exclusion of the contracted surface}\label{sec:rank-one}
 
-Throughout this subsection, $k$ is an $F$-finite separably closed field of characteristic $p\geq 7$, and $X$ is a regular projective geometrically integral surface over $k$ with $H^0(X,\O_X) = k$ and $K_X\equiv 0$ which is not geometrically normal; we assume moreover that $\rho(X) = 2$, that the intersection form on $N^1(X)_\QQ$ is anisotropic, and that $\Gamma\subset X$ is a negative curve whose contraction $h\from X\to X'$ of Lemma~\ref{lem:contraction} is not geometrically normal.
-By Corollary~\ref{cor:rank-two}, such a curve exists if $p\geq 13$.
+Let $\Gamma\subset X$ be a negative curve whose contraction $h\from X\to X'$ as in Lemma~\ref{lem:contraction} is not geometrically normal.
+For $p\geq 13$, Corollary~\ref{cor:rank-two} guarantees the existence of such a curve.
 Let $P = h(\Gamma)$.
 We write $\nu'\from S'\to X'_{\bar k}$ for the normalization and $\phi'\from S'\to X'$ for its composite with the projection.
 Let $s_0\in S'$ be the unique point over $P$, and let $\mu\from T'\to S'$ be the minimal resolution.
@@ -102,7 +98,8 @@ As $\rho(X') = 1$, $D_1'$ is numerically a positive multiple of an ample divisor
 
 (3) The surface $S'$ is birational to the normalization $S$ of $X_{\bar k}$, which is rational by Proposition~\ref{prop:cohomology}(3).
 By \cite[Proposition~2.4 and Lemma~2.5]{Tan18BC}, the surface $S'$ is $\QQ$-factorial and $\rho(S') = \rho(X') = 1$.
-As in the proof of Proposition~\ref{prop:cohomology}(2), applying \eqref{eq:canonical-base-change} after a finite extension shows that $D'$ is a nonzero effective $\ZZ$-divisor and that $-K_{S'}\sim(p-1)D'$.
+Choose a finite purely inseparable extension of $k$ over which the normalization of the base change of $X'$ is geometrically normal \cite[Remark~5.2]{Tan21}.
+Since the conductor of a finite normalization commutes with flat base change whenever the base change remains a normalization, \eqref{eq:canonical-base-change} and \textup{(1)} give that $D'$ is a nonzero effective $\ZZ$-divisor and that $-K_{S'}\sim(p-1)D'$.
 Since $D'$ is nonzero and effective, $-K_{S'}$ is numerically a positive multiple of an ample divisor, hence ample.
 The argument of Proposition~\ref{prop:cohomology}(3) shows that $S'$ has rational singularities.
 
@@ -142,34 +139,38 @@ As $Z\cdot F\geq 0$ and $\lambda\geq r$, we get $a\leq 2/r = 4p/(p-1)<5$, so $a\
 Call a $\mu$-exceptional curve horizontal if it is not contained in a fibre.
 At least one horizontal curve exists: otherwise a general fibre $F$ is disjoint from the exceptional locus, so its image in $S'$ has self-intersection $F^2 = 0$, whereas every curve on $S'$ has positive self-intersection since $\rho(S') = 1$.
 Let $A_1,\dots,A_m$ be the horizontal curves, and put $d_i = A_i\cdot F\geq 1$ and $w_i = -A_i^2\geq 2$.
-Let $\beta_i$ be the coefficient of $A_i$ in $Z$; since the vertical exceptional curves do not meet $F$, we have $Z\cdot F = \sum_i\beta_id_i$.
-
-\emph{Lower bound for $\beta_i$.}
-The curve $A_i$ is a smooth rational curve by Lemma~\ref{lem:rank-one-setup}(5), and $H\cdot A_i = 0$, so \eqref{eq:KT} and adjunction give $Z\cdot A_i = -K_{T'}\cdot A_i = 2-w_i$.
-On the other hand $Z\cdot A_i\geq-\beta_iw_i$, because $Z-\beta_iA_i$ is effective and does not contain $A_i$.
-Hence
+Write $\beta_i$ for the coefficient of $A_i$ in $Z$, so $Z\cdot F = \sum_i\beta_id_i$.
+Since $A_i$ is smooth and rational by Lemma~\ref{lem:rank-one-setup}\,(5) and $H\cdot A_i = 0$, adjunction and \eqref{eq:KT} give
 \[
-  \beta_i\geq 1-\frac{2}{w_i}.
+  2-w_i = Z\cdot A_i\geq -\beta_iw_i,
+  \qquad\text{hence}\qquad \beta_i\geq 1-\frac{2}{w_i}.
 \]
 
-\emph{Lower bound for $w_i$.}
-The class $w_iF+d_iA_i$ has square $2w_id_i^2-w_id_i^2 = w_id_i^2>0$ and satisfies $H\cdot(w_iF+d_iA_i) = w_ia$.
-By the Hodge index theorem, $w_i^2a^2\geq H^2\cdot w_id_i^2$, that is, $w_i\geq H^2d_i^2/a^2$.
-Since $w_i$ is an integer and $H^2\geq 2p$,
+Put $D = F+\sum_i(d_i/w_i)A_i$.
+The cross terms between distinct $A_i$ in $D^2$ are nonnegative, so the Hodge index theorem gives
 \[
-  w_i\geq\Bigl\lceil\frac{2p\,d_i^2}{a^2}\Bigr\rceil.
+  \sum_i\frac{d_i^2}{w_i}\leq D^2\leq\frac{(H\cdot D)^2}{H^2}
+  =\frac{a^2}{H^2}.
 \]
+Using $\beta_i\geq 1-2/w_i$, $d_i\geq 1$ and \eqref{eq:EF}, we obtain
+\[
+  1\leq\sum_i d_i
+  \leq Z\cdot F+2\sum_i\frac{d_i^2}{w_i}
+  \leq 2-\lambda a+\frac{2a^2}{H^2}
+  \leq 2-\frac{a(p-1-2a)}{2p}<2,
+\]
+where the last inequality uses $a\leq 4$ and $p\geq 13$.
+Hence there is exactly one horizontal curve $A$, and it is a section.
 
-\emph{Case analysis.}
-If $a = 4$, then $Z\cdot F = 2-4\lambda\leq 2-4r = 2/p<1/3$, so $\beta_i<1/3$ and hence $w_i = 2$ for all $i$.
-As $w_i\geq\lceil p\,d_i^2/8\rceil$, this forces $d_i = 1$ and $p = 13$, and the inequality $w_i\geq H^2d_i^2/a^2$ gives $H^2\leq 32$, so $H^2 = 26$.
-If there were two horizontal curves $A_1\neq A_2$, the class $D = 2F+A_1+A_2$ would satisfy $D^2 = 4+2A_1\cdot A_2\geq 4$ and $H\cdot D = 8$, and the Hodge index theorem would give $64 = (H\cdot D)^2\geq H^2D^2\geq 104$, which is impossible.
-If $a = 3$ and $p\geq 19$, then $w_i\geq\lceil 2p/9\rceil\geq 5$, so $\beta_i\geq 3/5$, while $Z\cdot F\leq 2-3r = (p+3)/(2p)<3/5$ since $p>15$; this is impossible.
-If $a = 3$ and $p\in\{13,17\}$, then $w_i\geq\lceil 2p/9\rceil\geq 3$, so $\beta_i\geq 1/3$ and $\tfrac13\sum_id_i\leq Z\cdot F\leq 2-3r = (p+3)/(2p)<2/3$; hence $\sum_id_i = 1$, that is, there is exactly one horizontal curve $A_1$, and $d_1 = 1$.
-If moreover $H^2\geq 4p$, then $w_1\geq\lceil 4p/9\rceil\geq 6$, so $\beta_1\geq 2/3>Z\cdot F$, which is impossible; hence $H^2 = 2p$.
-If $a = 2$, then $w_i\geq\lceil p/2\rceil\geq 7$, so $\beta_i\geq 5/7$ and $\tfrac57\sum_id_i\leq Z\cdot F\leq 2-2r = 1+1/p<10/7$; hence $\sum_id_i = 1$.
-If $a = 1$, then $w_i\geq 2p$, so $\beta_i\geq 1-1/p$ and $(1-1/p)\sum_id_i\leq 2-r = (3p+1)/(2p)<2(1-1/p)$; hence $\sum_id_i = 1$.
-In all remaining cases there is exactly one horizontal curve, with $d = 1$, and either $a\leq 2$, or $p\in\{13,17\}$, $a = 3$ and $H^2 = 2p$, or $p = 13$, $a = 4$, $H^2 = 26$ and $A^2 = -2$.
+Put $w = -A^2$.
+For $a\geq 3$ we have $\lambda a>1$ and $1-2/w\leq Z\cdot F = 2-\lambda a$, so
+\[
+  \frac{H^2}{a^2}\leq w\leq\frac{2}{\lambda a-1}
+  \leq\frac{4p}{a(p-1)-2p}.
+\]
+If $a = 4$, the upper bound is less than three, so $w = 2$ and $2p\leq H^2\leq 32$, forcing $p = 13$ and $H^2 = 26$.
+If $a = 3$ and $p\geq 19$, the lower bound exceeds four and the upper bound is less than five, which is impossible.
+For $a = 3$ and $p\in\{13,17\}$ the upper bound is less than six, so $H^2\leq 45<4p$ and $H^2 = 2p$ by Lemma~\ref{lem:rank-one-setup}\,(4).
 \end{proof}
 
 \begin{proposition}\label{prop:rank-one}
@@ -179,159 +180,120 @@ In particular, the situation of this subsection does not occur if $p\geq 13$.
 \end{proposition}
 
 \begin{proof}
-Suppose that $\varphi$ is such a morphism, with general fibre $F$.
-Let $A$ be the horizontal exceptional curve, a section of $\varphi$, and put $b = -A^2\geq 2$ and $a = H\cdot F$.
-
-\emph{Step 1: shape of the fibres.}
-Since $S'$ is $\QQ$-factorial with $\rho(S') = 1$, $\rho(T')$ is one plus the number of $\mu$-exceptional curves, that is, $2+v$, where $v$ is the number of vertical exceptional curves.
-On the other hand $\rho(T') = 2+\sum_{F_0}(n_{F_0}-1)$, the sum over the fibres $F_0$ with $n_{F_0}$ components.
-No fibre consists of exceptional curves only, since $H\cdot F = a>0$.
-Hence $n_{F_0}-1$ is at least the number of exceptional curves in $F_0$, and comparing the two formulas shows that every fibre has exactly one component which is not exceptional.
-Let $F_0 = mG+\sum_jm_jE_j$ be a reducible fibre, with $G$ the non-exceptional component.
-A reducible fibre of a ruled surface contains a $(-1)$-curve, and the $E_j$ have self-intersection at most $-2$; so $G$ is a $(-1)$-curve.
-Since $H\cdot G$ is a positive integer, $a = H\cdot F_0 = m\,H\cdot G$ is divisible by $m$.
-Adjunction gives
+Suppose such a ruling exists, with general fibre $F$ and unique horizontal $\mu$-exceptional curve $A$, a section.
+Put $a = H\cdot F$, $b = -A^2$ and $M = -K_{T'}\cdot H$.
+By Lemma~\ref{lem:rank-one-setup},
 \[
-  -2 = K_{T'}\cdot F_0 = -m+\sum_jm_j(-E_j^2-2),
+  M = (p-1)D'\cdot H_{S'}\in(p-1)\ZZ_{>0},
+  \qquad H^2\in 2p\ZZ_{>0}.
 \]
-so $m\geq 2$.
-Since $A\cdot F_0 = 1$, the section $A$ meets exactly one component of $F_0$, transversally, and this component has multiplicity one; as $m\geq 2$, it is one of the $E_j$.
+Write $\Delta = 2p^e$ for the absolute determinant of the exceptional lattice.
 
-Until Step~7 we assume $a\leq 2$.
-As $m\geq 2$ divides $a\leq 2$, we get $m = a = 2$, and then $E_j^2 = -2$ for all $j$.
-The equations $F_0\cdot G = 0$ and $F_0\cdot E_j = 0$ say that the multiplicities of the neighbours of $G$ add up to $2$ and that twice the multiplicity of each $E_j$ is the sum of the multiplicities of its neighbours.
-It follows that either $G$ meets two curves $u,v$ of multiplicity one, each meeting nothing else, or $G$ is the end of a chain $c_1,\dots,c_l$ of curves of multiplicity two, with $c_1$ meeting $G$ and $c_l$ meeting two curves $u,v$ of multiplicity one, which meet nothing else.
-Removing $G$ leaves the configuration $A_1\sqcup A_1$ or $D_n$ with $n = l+2\geq 3$, where $D_3 = A_3$.
-The components of multiplicity one are $u$ and $v$, so by the above $A$ meets exactly one of them, and no other component of $F_0$; we label them so that $A$ meets $u$.
-
-\emph{Step 2: at most one reducible fibre.}
-Let $t$ be the number of reducible fibres, and let $\Phi_1,\dots,\Phi_t$ be the corresponding configurations of type $A_1\sqcup A_1$ or $D_{n_i}$.
-Each has determinant $4$, and the diagonal entry of the inverse of its (positive definite) negated intersection matrix at the curve met by $A$ is $q_i = 1/2$ for $A_1\sqcup A_1$ and $q_i = n_i/4$ for $D_{n_i}$.
-Taking the Schur complement at $A$, the absolute value of the determinant of all exceptional curves is
+\emph{The ruling.}
+Let $r$ be the number of vertical $\mu$-exceptional curves and $n_{F_0}$ the number of components of a fibre $F_0$.
+Since $\rho(S') = 1$ and $S'$ is $\QQ$-factorial,
 \[
-  4^t\Bigl(b-\sum_iq_i\Bigr) = 4^{t-1}\Bigl(4b-\sum_i4q_i\Bigr),\qquad 4q_i\in\ZZ.
+  2+r = \rho(T') = 2+\sum_{F_0}(n_{F_0}-1),
 \]
-By Lemma~\ref{lem:rank-one-setup}(5) it equals $2p^e$ with $p$ odd, so $t\leq 1$.
-
-\emph{Step 3: the numerical invariants.}
-Suppose $t = 0$.
-Then $\varphi$ is a $\PP^1$-bundle, $T'\cong\mathbb F_b$, and $A$ is the negative section and the only exceptional curve; so $b = 2p^e$.
-Suppose $t = 1$, with reducible fibre $F_0$.
-Contracting $G$, then successively $c_1,\dots,c_l$ (each becomes a $(-1)$-curve after the previous contraction), and finally $v$, turns $F_0$ into a smooth fibre, and none of these curves meets $A$.
-Hence $T'$ is obtained from $\mathbb F_b$, in which $A$ is the negative section, by blowing up $n$ points on a fibre $f_0$ ($n = 2$ for $A_1\sqcup A_1$): first a point $x_1\in f_0\setminus A$, then the intersection point of the strict transform of $f_0$ with the first exceptional curve, and then each time a general point of the last exceptional curve.
-Let $E_i^{\rm tot}$ be the total transform of the $i$-th exceptional curve and $\pi\from T'\to\mathbb F_b$ the blowdown, and write $H = \pi^*(\alpha A+\beta f)-\sum_ic_iE_i^{\rm tot}$.
-Then $H\cdot A = 0$ and $H\cdot F = a$ give $H = a\,\pi^*(A+bf)-\sum_ic_iE_i^{\rm tot}$.
-The curves $u = \pi^*f_0-E_1^{\rm tot}-E_2^{\rm tot}$, $v = E_1^{\rm tot}-E_2^{\rm tot}$ and $E_i^{\rm tot}-E_{i+1}^{\rm tot}$ for $2\leq i<n$ are exceptional, so $H$ is orthogonal to them; hence $c_1 = c_2 = \dots = c_n = a/2 = 1$.
-Using $-K_{T'} = \pi^*(2A+(b+2)f)-\sum_iE_i^{\rm tot}$ we obtain
-\begin{equation}\label{eq:91}
-  H^2 = 4b-n,\qquad -K_{T'}\cdot H = 2b+4-n.
-\end{equation}
-In both cases, $-K_{T'}\cdot H = -K_{S'}\cdot H_{S'} = (p-1)\,D'\cdot H_{S'}$ with $D'\cdot H_{S'}\in\ZZ$, because $D'$ is a $\ZZ$-divisor and $H_{S'}$ is Cartier.
-So $-K_{T'}\cdot H$ is divisible by $p-1$, and it is positive because $-K_{S'}$ is ample.
-
-\emph{Step 4: $t = 0$.}
-Here $H\equiv a(A+bf)$ and $-K_{T'}\cdot H = a(b+2) = a(2p^e+2)\equiv 4a\pmod{p-1}$.
-So $(p-1)\mid 4a$ with $a\leq 2$, which is impossible for $p\geq 7$.
-
-\emph{Step 5: $A_1\sqcup A_1$.}
-The exceptional curves form the chain $A,u$, with determinant $2b-1$, and the isolated curve $v$, with determinant $2$; so $2(2b-1) = 2p^e$.
-By \eqref{eq:91}, $-K_{T'}\cdot H = 2b+2 = p^e+3\equiv 4\pmod{p-1}$, which is impossible for $p\geq 7$.
-
-\emph{Step 6: $D_n$.}
-Label the configuration as follows: $u$ and $v$ are the two tips of multiplicity one, $c = c_l$ is the curve meeting them, and $w_j = c_{l-j}$ for $1\leq j\leq n-3$ form the long arm, so that $w_{n-3} = c_1$.
-All exceptional curves form one connected configuration, of determinant $4b-n = 2p^e$; so they lie over one singular point, which is $s_0$ by Lemma~\ref{lem:rank-one-setup}(5), and $n$ is even, hence $n\geq 4$.
-Let $T_0 = T'\times_{S'}\Spec\O^{\rm sh}_{S',s_0}$, and let $\mathcal B = v+w_1+w_3+\dots+w_{n-3}$.
-These components are disjoint, every component of $\mathcal B$ has even self-intersection, and every other exceptional curve meets $\mathcal B$ in an even number of points: $c$ meets $v$ and $w_1$, each $w_{2j}$ meets $w_{2j-1}$ and $w_{2j+1}$, and $A$ and $u$ meet no component of $\mathcal B$.
-Hence $\O_{T_0}(\mathcal B)$ has even degree on every exceptional curve, so Lemma~\ref{lem:kummer}(1) gives $\O_{T_0}(\mathcal B)\cong N^{\otimes 2}$ for a line bundle $N$.
-The double cover $\varpi\from V_0 = \operatorname{\mathbf{Spec}}(\O_{T_0}\oplus N^{-1})\to T_0$ defined by the section of $N^{\otimes 2}$ vanishing on $\mathcal B$ is branched exactly along the smooth divisor $\mathcal B$, so $V_0$ is regular.
-Over $U_{s_0}^\circ$ it is the $\mu_2$-torsor attached to the nonzero class $\mathcal B$ in Lemma~\ref{lem:kummer}(1), hence the connected double cover.
-Let $B_0 = H^0(V_0,\O_{V_0})$; it is a strictly henselian normal local ring, and $V_0\to\Spec B_0$ is a resolution whose punctured spectrum is the connected double cover of $U_{s_0}^\circ$.
-
-The exceptional curves of $V_0$ are as follows.
-Each component of $\mathcal B$ lifts to a smooth rational curve $R$ with $2R = \varpi^*(\text{component})$, so $R^2 = -1$.
-The curves $A$ and $u$ meet no branch curve, so each splits into two disjoint copies, $A',A''$ and $u',u''$, with $A'^2 = A''^2 = -b$ and $u'^2 = u''^2 = -2$.
-The curve $c$ and every $w_{2j}$ meet $\mathcal B$ in two points, so their preimages $\tilde c$ and $\tilde w_{2j}$ are smooth rational curves of self-intersection $-4$.
-Contracting the $(-1)$-curves $R$ raises the self-intersections of $\tilde c$ and of each $\tilde w_{2j}$ to $-2$, since each of these meets exactly two of the curves $R$.
-The resulting minimal configuration is a tree of smooth rational curves meeting transversally: a central $(-2)$-curve $\tilde c$ with two arms $u',A'$ and $u'',A''$ of self-intersections $(-2,-b)$, and a third arm of $(n-4)/2$ curves $\tilde w_2,\tilde w_4,\dots$ of self-intersection $-2$.
-Put $Q = 2b-1$ and $q = (n-2)/2$.
-Each short arm has determinant $Q$ and inverse entry $b/Q$ at its end next to $\tilde c$, and the third arm has determinant $q$ and inverse entry $(q-1)/q$ there.
-Hence the absolute value of the determinant is
+where the sum runs over reducible fibres and the second equality follows by contracting the ruling to a bundle.
+Each fibre has a nonexceptional component since $a>0$, so equality gives exactly one.
+In a reducible fibre $F_0 = mG+\sum_j m_jE_j$, the nonexceptional component $G$ is the unique $(-1)$-curve, since a reducible fibre contains a $(-1)$-curve and $\mu$ is minimal.
+Thus $m\mid a$ and $m\geq 2$, since $a = mH\cdot G$ and
 \[
-  Q^2q\Bigl(2-\frac{2b}{Q}-\frac{q-1}{q}\Bigr) = Q(Q-q) = (2b-1)\,\frac{4b-n}{2} = (2b-1)\,p^e.
+  -2 = K_{T'}\cdot F_0 = -m+\sum_j m_j(-E_j^2-2).
 \]
-The punctured spectrum of $B_0$ is simply connected by Lemma~\ref{lem:rank-one-setup}(5), so Lemma~\ref{lem:kummer}(2) shows that $(2b-1)p^e$ is a power of $p$.
-Write $2b-1 = p^f$.
-Then $n = 2(Q-p^e)+2 = 2p^f-2p^e+2\geq 4$, so $f>e$.
-By \eqref{eq:91},
-\[
-  -K_{T'}\cdot H = 2b+4-n = 2p^e-p^f+3\leq(2-p)p^e+3\leq 5-p<0,
-\]
-contradicting the positivity in Step~3.
 
-\emph{Step 7: $a\geq 3$.}
-By Lemma~\ref{lem:ruling}, either $p\in\{13,17\}$, $a = 3$ and $H^2 = 2p$, or $p = 13$, $a = 4$, $H^2 = 26$ and $b = 2$.
-As at the end of Step~3, $-K_{T'}\cdot H$ is a positive multiple of $p-1$.
-By \eqref{eq:KT} and \eqref{eq:EF}, $-K_{T'}\cdot H = \lambda H^2$ with $\lambda\leq 2/a\leq 2/3$, so $-K_{T'}\cdot H\leq 4p/3<2(p-1)$; hence $-K_{T'}\cdot H = p-1$.
-
-We claim that every reducible fibre of $\varphi$ contains a $(-1)$-curve which does not meet $A$.
-More generally, let $F_1$ be a reducible fibre of a morphism with general fibre $\PP^1$ from a smooth projective surface to $\PP^1$, and let $A_1$ be a section; we show by induction on the number of components of $F_1$ that $F_1$ contains a $(-1)$-curve not meeting $A_1$.
-The section $A_1$ meets exactly one component $u_1$ of $F_1$, and $u_1$ has multiplicity one.
-Every $(-1)$-curve in $F_1$ other than $u_1$ is disjoint from $A_1$, and $F_1$ contains a $(-1)$-curve; so we may suppose that $u_1$ is the only one.
-Then $F_1\cdot u_1 = 0$ shows that $u_1$ meets exactly one other component $C$, transversally, and that $C$ has multiplicity one.
-Let $\sigma$ be the contraction of $u_1$.
-If $\sigma(F_1)$ is irreducible, then it is a smooth fibre $\sigma(C)$, so $C^2 = \sigma(C)^2-1 = -1$, a contradiction.
-Otherwise, by induction, $\sigma(F_1)$ contains a $(-1)$-curve not meeting $\sigma(A_1)$; it does not pass through the point $\sigma(u_1)\in\sigma(A_1)$, so its strict transform is a $(-1)$-curve in $F_1$ other than $u_1$, again a contradiction.
-
-Contracting such curves successively, we obtain a birational morphism from $T'$ to a $\PP^1$-bundle over $\PP^1$ which is an isomorphism near $A$.
-As $A^2 = -b$, this bundle is $\mathbb F_b$ with negative section $A$, and the morphism $\pi\from T'\to\mathbb F_b$ is a composite of $N$ blowups at points not on the images of $A$.
-Let $E_i^{\rm tot}$ be the total transform of the $i$-th exceptional curve, and put $c_i = H\cdot E_i^{\rm tot}\in\ZZ$.
-As in Step~3, $H = a\,\pi^*(A+bf)-\sum_ic_iE_i^{\rm tot}$ and $-K_{T'} = \pi^*(2A+(b+2)f)-\sum_iE_i^{\rm tot}$, so
+In each reducible fibre $F_0$ we have $(K_{T'}+A)\cdot F_0 = -1$, so some component $D$ satisfies $(K_{T'}+A)\cdot D<0$.
+Since $D^2<0$ and $A\cdot D\geq 0$, adjunction gives $D^2 = K_{T'}\cdot D = -1$, $p_a(D) = 0$ and $A\cdot D = 0$.
+Contracting $D$ preserves the section and its self-intersection.
+Repeating gives $\pi\from T'\to\mathbb F_b$ with $A$ the negative section.
+Let $L_i$ be the total transforms of the exceptional curves of the $N$ successive blowups and set $c_i = H\cdot L_i$.
+Since $H\cdot A = 0$, we have $H\equiv a(A+bF)-\sum_i c_iL_i$, whence
 \begin{equation}\label{eq:blowup}
-  H^2 = a^2b-\sum_ic_i^2\quad\text{and}\quad -K_{T'}\cdot H = a(b+2)-\sum_ic_i.
+  H^2 = a^2b-\sum_i c_i^2,\qquad M = a(b+2)-\sum_i c_i.
 \end{equation}
-Fix $i$, let $F_0 = mG+\sum_jm_jE_j$ be the fibre of $\varphi$ containing $E_i^{\rm tot}$, as in Step~1, and let $e_i$ be the coefficient of $G$ in $E_i^{\rm tot}$.
-Since $H$ vanishes on the $E_j$ and $H\cdot G = a/m$, we have $c_i = e_ia/m$.
-Let the $i'$-th centre be the last one lying over the $i$-th centre, possibly $i' = i$.
-No later centre lies on the $i'$-th exceptional curve, so its strict transform is a $(-1)$-curve on $T'$ contained in $E_i^{\rm tot}$; it is not $\mu$-exceptional, as $\mu$ is minimal, so it is $G$, and $e_i\geq 1$.
-Moreover $F_0 = \pi^*f_0$ for a fibre $f_0$ of $\mathbb F_b$, and the $i$-th centre lies on the total transform of $f_0$ on the surface being blown up; hence $F_0-E_i^{\rm tot}$ is effective.
-If $e_i = m$, this divisor would be supported on the $E_j$, on which $K_{T'}$ is nonnegative by adjunction, whereas $K_{T'}\cdot(F_0-E_i^{\rm tot}) = -2+1 = -1$.
-Hence
+
+For each blowup over $F_0$, both $L_i$ and $F_0-L_i$ are effective and have intersection $-1$ with $K_{T'}$.
+Since $K_{T'}\cdot E_j\geq 0$ for every $j$, both divisors contain $G$, so $0<c_i<a$ and $a/m$ divides $c_i$.
+Number the centres over this fibre in order.
+Each is the image of $G$ just before the corresponding blowup.
+Thus each centre after the first lies on the preceding exceptional curve.
+Since $G$ is the last exceptional curve over this fibre and has multiplicity at least two, there are at least two blowups.
+The second centre must also lie on the strict transform of the original fibre, since otherwise that transform would remain a $(-1)$-curve distinct from $G$.
+Nefness of $H$ applied to $L_i-L_{i+1}$ and $F_0-L_1-L_2$ gives
 \[
-  1\leq e_i\leq m-1.
+ c_1\geq c_2\geq\cdots,\qquad c_1+c_2\leq a.
 \]
-Finally, the exceptional curve of a blowup at a point of a fibre has as multiplicity the sum of the multiplicities of the components of the fibre through that point, and there are at most two of them, as the reduced fibres are trees of smooth rational curves meeting transversally.
-Hence the first three exceptional curves over a fibre $f_0$ of $\mathbb F_b$ have multiplicity at most $1$, $2$ and $3$, respectively; so if at most $\ell\in\{1,2,3\}$ centres lie over $f_0$, then the components of $\pi^*f_0$ have multiplicity at most $\ell$.
 
-Suppose that $a = 4$, so that $p = 13$ and $b = 2$.
-Then \eqref{eq:blowup} gives $\sum_ic_i = 4$ and $\sum_ic_i^2 = 6$.
-As the $c_i$ are positive integers, $\sum_ic_i(c_i-1) = 2$ shows that one $c_i$ equals $2$ and the others equal $1$, so $N = 3$.
-Choose $i$ with $c_i = 1$; then $m = 4$ for the fibre containing $E_i^{\rm tot}$, since $e_i$ and $a/m$ are positive integers with product $1$.
-But at most three centres lie over the image of this fibre in $\mathbb F_b$, so its components have multiplicity at most $3$, a contradiction.
+We also have
+\begin{equation}\label{eq:91}
+  \Delta = \frac{H^2}{a^2}\prod_{F_0}m^2,
+\end{equation}
+with the product over reducible fibres.
+Indeed, $A$, $F$ and all components of reducible fibres generate $\Pic(T')$ by the blowup description.
+The fibre relations are the only relations, since each eliminates a component of multiplicity one met by $A$ and the remaining generators have the correct rank.
+Omitting $G$ instead in each fibre gives a sublattice of index $\prod m$ in the unimodular lattice $\Pic(T')$.
+Its generators are the exceptional curves of $\mu$ together with $F$, whose orthogonal projection onto $\QQ H$ is $aH/H^2$.
+Thus $(\prod m)^2 = \Delta a^2/H^2$, proving \eqref{eq:91}.
 
-Suppose that $a = 3$.
-Since $m\geq 2$ divides $a$ by Step~1, $m = 3$ for every reducible fibre; hence $c_i = e_i\in\{1,2\}$ and $c_i^2 = 3c_i-2$ for all $i$.
-Now \eqref{eq:blowup} gives
+\emph{The case $a\geq 3$.}
+By hypothesis $H^2 = 2p$, and \eqref{eq:KT} gives $M = \lambda H^2\leq 4p/3<2(p-1)$, since $2 = \lambda a+Z\cdot F\geq\lambda a$.
+Thus $M = p-1$.
+Over any one fibre the first three blowups create components of multiplicities at most $1,2,3$, respectively, since each new multiplicity is the sum of those through the centre and the reduced fibre has simple normal crossings.
+
+If $a = 4$, then $p = 13$ and $b = 2$.
+By \eqref{eq:blowup}, $\sum c_i = 4$ and $\sum c_i^2 = 6$, so the coefficients are $2,1,1$ in some order.
+A coefficient $1$ forces $m = 4$, impossible with only three blowups.
+
+If $a = 3$, every reducible fibre has $m = 3$ and $c_i\in\{1,2\}$.
+Thus $c_i^2 = 3c_i-2$, and \eqref{eq:blowup} gives
 \[
-  p-3 = 3(-K_{T'}\cdot H)-H^2 = 18-3\sum_ic_i+\sum_ic_i^2 = 18-2N,
+  p-3 = 3M-H^2 = 18-2N.
 \]
-so $N = (21-p)/2$.
-Every reducible fibre contains the component $G$ of multiplicity $3$, so at least three centres lie over its image in $\mathbb F_b$.
-If $p = 17$, then $N = 2$, so there is no reducible fibre and $N = 0$, a contradiction.
-If $p = 13$, then $N = 4$, and all centres lie over the image $f_0$ of a single reducible fibre $F_0 = 3G+\sum_jm_jE_j$ with four components $E_j$.
-By the adjunction formula of Step~1, $\sum_jm_j(-E_j^2-2) = 1$; so one of the $E_j$, which we call $x$, has multiplicity one and $x^2 = -3$, and the others are $(-2)$-curves.
-The equations $F_0\cdot C = 0$ say that the multiplicities of the neighbours of a component $C$ add up to $-C^2$ times the multiplicity of $C$.
-In particular, a component of multiplicity one which meets a component of multiplicity three is $x$, and it meets nothing else.
-Put $y_0 = G$.
-If $y_0,\dots,y_l$ is a chain of components of multiplicity three, each meeting the next, then the neighbours of $y_l$ other than $y_{l-1}$ (if $l\geq 1$) have multiplicities adding up to $3$, as $G^2 = -1$ and $y_l^2 = -2$ for $l\geq 1$, and they are not three curves of multiplicity one; so they are either a single curve $y_{l+1}$ of multiplicity three, or $x$ and a curve $z$ of multiplicity two.
-In the second case, as $z$ is a $(-2)$-curve, it has exactly one further neighbour $t$, of multiplicity one; then $t\neq x$ is a $(-2)$-curve, so it meets nothing else.
-Since $F_0$ has finitely many components, the second case occurs for some $l$, and then $y_0,\dots,y_l,x,z,t$ are all the components of $F_0$, as $F_0$ is connected.
-As there are five of them, $l = 1$ and $F_0 = 3G+3y_1+x+2z+t$, where $y_1$ meets $G$, $x$ and $z$, and $z$ meets $t$.
-The curve $A$ meets $x$ or $t$, the components of multiplicity one.
-Contracting $G$, $y_1$, $z$, and then the one of $x$ and $t$ which does not meet $A$, turns $F_0$ into a smooth fibre; each of these curves is a $(-1)$-curve when it is contracted, and none of them meets $A$, so we may assume that $\pi$ is the composite of these contractions.
-If $A$ meets $t$, then $t = \pi^*f_0-E_1^{\rm tot}-E_2^{\rm tot}$, $x = E_1^{\rm tot}-E_2^{\rm tot}-E_3^{\rm tot}$, $z = E_2^{\rm tot}-E_3^{\rm tot}$, $y_1 = E_3^{\rm tot}-E_4^{\rm tot}$ and $G = E_4^{\rm tot}$, so $H\cdot G = 1$ and $H\cdot x = H\cdot z = H\cdot y_1 = 0$ give $(c_i) = (2,1,1,1)$.
-If $A$ meets $x$, then $x = \pi^*f_0-E_1^{\rm tot}-E_2^{\rm tot}-E_3^{\rm tot}$, $t = E_1^{\rm tot}-E_2^{\rm tot}$, $z = E_2^{\rm tot}-E_3^{\rm tot}$, $y_1 = E_3^{\rm tot}-E_4^{\rm tot}$ and $G = E_4^{\rm tot}$, which gives $(c_i) = (1,1,1,1)$.
-Hence $\sum_ic_i^2\in\{4,7\}$, whereas $\sum_ic_i^2 = 9b-26\equiv 1\pmod 9$ by \eqref{eq:blowup}; this is impossible.
+For $p = 17$ this gives only two blowups, too few for multiplicity three.
+For $p = 13$ all four blowups lie over one fibre, since each reducible fibre requires at least three.
+As $c_1+c_2\leq 3$ and the coefficients decrease weakly, only $c_1$ can equal $2$.
+Hence $\sum_i c_i^2\in\{4,7\}$, contradicting $\sum_i c_i^2 = 9b-26\equiv 1\pmod 9$.
 
-Finally, if $p\geq 13$, then $T'\not\cong\PP^2$, because $\PP^2$ contains no curve of negative self-intersection while $\mu$ has exceptional curves by Lemma~\ref{lem:rank-one-setup}(5).
-A smooth projective rational surface other than $\PP^2$ admits a birational morphism to a Hirzebruch surface, hence a morphism to $\PP^1$ with general fibre $\PP^1$, and Lemma~\ref{lem:ruling} applies to it.
+\emph{The case $a\leq 2$.}
+If the ruling is a bundle, then $b = \Delta = 2p^e$, so $M = a(b+2)\equiv 4a\pmod{p-1}$, impossible for a prime $p\geq 7$.
+Otherwise $a = m = 2$ for every reducible fibre and all $c_i = 1$.
+With $t$ reducible fibres, \eqref{eq:91} gives $2p^e = 4^{t-1}H^2$, so $t = 1$ and
+\[
+  4b-N = H^2 = 2p^e,\qquad M = 2b+4-N = 2p^e-(2b-1)+3.
+\]
+It suffices to show that $2b-1$ is a power of $p$, for then $M\equiv 4\pmod{p-1}$.
+This holds if $N = 2$ by the first equality.
+
+It remains to consider $N>2$, in which case $4b-N = 2p^e$ gives $N\geq 4$ even.
+Since all $c_i = 1$, nefness permits no further centre on the original fibre after the second blowup, or on any exceptional curve after its strict transform has been blown up once.
+Hence the strict transforms $u,v$ of the original fibre and the first exceptional curve meet the second exceptional curve $C$, from which a chain $w_1,\ldots,w_{N-3},G$ extends.
+All these curves except $G$ have square $-2$, and $A$ meets only $u$ in this fibre.
+The exceptional locus of $\mu$ is connected, hence lies over $s_0$.
+
+On $T_0 = T'\times_{S'}\Spec\O^{\rm sh}_{S',s_0}$ put
+\[
+ B = v+w_1+w_3+\cdots+w_{N-3}.
+\]
+Its components are disjoint and $B$ meets every exceptional curve with even intersection number.
+By Lemma~\ref{lem:kummer}\,(1), $\O_{T_0}(B)$ has a square root, defining a regular double cover branched along $B$.
+Its restriction to $U_{s_0}^\circ$ is connected since the coefficient vector of $B$ is nonzero modulo two.
+By Lemma~\ref{lem:rank-one-setup}\,(5) this punctured cover is simply connected.
+Let $V$ denote the double cover of $T_0$ and put $R = H^0(V,\O_V)$.
+By Stein factorization, $R$ is a finite normal domain over $\O^{\rm sh}_{S',s_0}$ and is local since the latter ring is henselian.
+The morphism $V\to\Spec R$ is a resolution, and the punctured spectrum of $R$ is the connected double cover of $U_{s_0}^\circ$.
+Thus its exceptional matrix has absolute determinant a power of $p$ by Lemma~\ref{lem:kummer}\,(2).
+
+The curves $A$ and $u$ avoid the branch divisor and are isomorphic to $\PP^1$, so each splits into two copies, labelled so that $A_\pm$ meets $u_\pm$.
+The inverse image of $C$ is connected since it is branched at two points.
+Consequently
+\[
+  A_+-A_-+b(u_+-u_-)
+\]
+has intersection $\mp(2b-1)$ with $u_\pm$ and zero with every other exceptional curve.
+Its coefficient at $A_+$ is one, so every prime divisor of $2b-1$ makes the exceptional matrix singular modulo that prime.
+Thus $2b-1$ is a power of $p$, as required.
+
+Finally $T'$ is rational and contains a negative curve, so it is not $\PP^2$ and admits a ruling by the classification of smooth rational surfaces.
+For $p\geq 13$, Lemma~\ref{lem:ruling} applies to this ruling, giving the contradiction.
 \end{proof}

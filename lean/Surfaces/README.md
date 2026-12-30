@@ -6,21 +6,90 @@ Lean 4.37.0-rc1 and the same mathlib revision with the [example project](../).
 Its Lake manifest also pins TauCeti.
 
 The [effective nonvanishing library](Surfaces/Eff.lean) proves the three
-canonical bounds of [eff](../../papers/eff/main.tex#L133), the uniform
+canonical bounds of [eff](../../papers/eff/main.tex#L139), the uniform
 corollary, the nef and Picard bounds, and the Albanese structure theorem
-subject to explicit geometric inputs. The twisted cover works in all
+subject to explicit geometric inputs. [Case C in odd characteristic](Surfaces/Eff/CaseCOdd.lean#L90)
+is proved without extra hypotheses. [For primes at least five](Surfaces/Eff/CaseCFive.lean#L200)
+the proof also omits the Albanese condition. The twisted cover works in all
 dimensions without extra mathematical hypotheses. See the [checked results
 and mathematical inputs](EFF_STATUS.md), [strict assumption audit](EFF_ASSUMPTIONS.md)
 and [formalization plan](EFF_PLAN.md).
 
+The conditional proofs of [Geonormal, Theorem A(1)](Surfaces/Geonormal/MainResults.lean#L243)
+and [Theorem B(1–2)](Surfaces/Geonormal/MainResults.lean#L259) use the local genus bound below.
+The [smoothness proof for $p\ge23$](Surfaces/Geonormal/MainResults.lean#L213)
+only needs the exceptional chain types and curve count after crepancy.
+
+[Geonormal, Theorem 8.3](Surfaces/Geonormal/Theorem83.lean#L64) is checked with one extra hypothesis.
+The spectrum of the local ring at the singular point must admit a regular modification.
+Lean proves that the completed singularity has a type A equation or that
+the geometric genus is at least $\lfloor p/6\rfloor$.
+
+The [geometric normality proof](Surfaces/Geonormal/Theorem76.lean#L211) for p ≥ 13
+and [classification of geometric singularities](Surfaces/Geonormal/Smoothness.lean#L66)
+are conditional on the [Phase 9 inputs](../../papers/geonormal/lean-blueprint/Global.md).
+Lean proves smoothness for p ≥ 23 under those inputs.
+
+[Geonormal, Proposition 7.5](../../papers/geonormal/ranktwo.tex#L176) has a
+[conditional proof from a contraction sequence](Surfaces/Geonormal/PicardNumber.lean#L123).
+For p ≥ 13, [Lemma 7.4](Surfaces/Geonormal/RulingAlternatives.lean#L134) gives the unique horizontal
+section and the possible fibre degrees under the hypotheses of Lemma 7.3.
+[The numerical proof](Surfaces/Geonormal/RankOneSetup.lean#L217) derives both divisibilities and the slope bound from resolved conductor data.
+For a genus-zero ruling on the canonical resolution, Lean [constructs the section tower](Surfaces/Geonormal/HirzebruchTower.lean#L99) under resolution theory.
+Lean [constructs the exceptional lattice](Surfaces/Geonormal/LatticeExclusion.lean#L60) and proves the
+[determinant identity](Surfaces/Geonormal/LocalKernels.lean#L222) from modular kernel conditions.
+[Exclusion](Surfaces/Geonormal/CoverExclusion.lean#L98) derives the long-chain configuration and lifted
+columns under [local square-root and comparison hypotheses](Surfaces/Geonormal/CoverExclusion.lean#L34).
+For p ≥ 7, [the first assertion of Proposition 7.5](Surfaces/Geonormal/SuppliedRuling.lean#L99)
+uses the conclusions of Lemma 7.4. For p ≥ 13, [the second assertion](Surfaces/Geonormal/RankOneExclusion.lean#L108)
+derives the ruling under the [Phase 8 hypotheses](../../papers/geonormal/lean-blueprint/Assumptions.md#checked-in-phase-8).
+With numerical generation by the section and fibre downstairs, Lean proves
+[transversality at each blowup](Surfaces/Geonormal/NormalCrossings.lean#L96).
+The [rank equality from Picard number one](Surfaces/Geonormal/PicardNumber.lean#L112) gives one surviving
+component per closed fibre. Lean constructs the total transforms, [groups the centres by fibre](Surfaces/Geonormal/FibreIncidence.lean#L608)
+and derives the
+[intersection formulas](Surfaces/Geonormal/RulingGeometry.lean#L318) used in the
+[numerical exclusion](Surfaces/Geonormal/Ruling.lean#L392). The
+[blueprint](../../papers/geonormal/lean-blueprint/README.md#1-exceptional-lattices-and-the-ruling)
+lists the geometric inputs needed to apply it to a ruling.
+
+The [normality criterion](Surfaces/Inseparable/Normality/Scheme.lean#L70) is proved
+without external geometric inputs. It applies to any scheme over a field of
+positive characteristic. The [proof note](NORMALITY.md) explains how a
+single Frobenius pullback detects geometric normality, even over fields of
+infinite imperfection degree.
+
+[Example 8.4](Surfaces/Eff/DiagonalCanonical.lean) gives four diagonal
+quotients with canonical orders $4,3,2,3$ without external hypotheses.
+The proof [descends dualizing lines](FINITE_DUALITY.md#pd8-canonical-lines-on-the-diagonal-quotients)
+along the diagonal torsors.
+Together with the order-five example and the uniform upper bound, these
+give the [least canonical exponent of 60](OrderFive/Optimal.lean).
+
 The [order-five example](OrderFive.lean) uses the original construction
 with a comparison of duality theories, ample lines, and Albanese targets.
-Its one input is the classical normalized adjunction theorem. Together
-with [products of cuspidal cubics](Surfaces/Eff/CuspExample.lean) it gives
+[`order_five_unconditional`](OrderFive.lean) uses
+[duality on the cover](OrderFive/Upper.lean), [finite descent](OrderFive/Descent.lean)
+and the [comparison with the explicit determinant](OrderFive/Comparison.lean).
+It supplies the characteristic-five lower bound. Together
+with [products of cuspidal cubics](Surfaces/Eff/CuspExample.lean) and the uniform upper bound it gives
 the [least Picard exponent of 30](OrderFive/Optimal.lean). Build these
 results separately with the commands below.
 
-**Conditional result.** Let $X$ be a regular projective surface over a field $k$ of
+**Red, Theorem 6.1.** [`Eff.theorem_6_1_unconditional`](OrderFive/Red61.lean)
+gives a regular projective surface over $\mathbb F_5(s_1,s_2)$ with the prescribed
+global constants and $K_S\sim0$ that is geometrically non-reduced. Import
+`OrderFive.Red61` for this unconditional counterexample in characteristic five.
+
+**Red, Theorem 1.2.** [Surfaces.Eff.regularCase](Surfaces/Eff/BranchTermination.lean)
+proves geometric integrality for a regular projective surface with exact
+constants and $-K_X$ nef over any field of characteristic $p\ge7$.
+The [proof record](RED_PLAN.md) covers R1–R8, including
+[termination of double-point branches](DOUBLE_POINT_TERMINATION.md).
+Lean constructs a [canonical line with trace](CANONICAL_EXISTENCE.md)
+over every field.
+
+**Earlier proof by numerical cases.** Let $X$ be a regular projective surface over a field $k$ of
 characteristic $p\ge 7$, with $H^0(X,\mathcal O_X)=k$ and $-K_X$ nef. Then $X$ is
 geometrically integral under the [four assumptions](ASSUMPTIONS.md#consolidated-inputs)
 of [`regularCase_of_projective_line_bundle`](Surfaces/Red/Main.lean#L169).
@@ -91,16 +160,17 @@ on $X_K$. Its classification still includes the curve formula in the ruling case
 See the [proof guide](PROOF.md#passage-to-a-separable-closure) and the
 [checked example](RedAudit.lean#L45).
 
-**Unconditional case.** When $[k:k^p]\le p$, [`integral_small_rank`](Surfaces/Red/Models/Bounds/SmallRank.lean)
-proves geometric integrality for $p>1$ from the regular surface hypotheses alone.
-
 ## Using the theorem
 
 ```lean
 import Surfaces
-open AlgebraicGeometry Surfaces.Red
+open AlgebraicGeometry Surfaces.Red Surfaces.Eff
 
 universe u
+
+example {k : Type u} [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))]
+    {p : ℕ} [CharP k p] : RegularCase k X p :=
+  Surfaces.Eff.regularCase
 
 example {k : Type u} [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))]
     {p : ℕ} [CharP k p] [ExpChar k p]
@@ -135,6 +205,10 @@ lake env lean -DautoImplicit=false -DwarningAsError=true RedValidation.lean
 lake env lean -DautoImplicit=false -DwarningAsError=true EffAudit.lean
 ```
 
+The [finite duality audit](FINITE_DUALITY.md) maps the note to the available
+Lean declarations. Its [standalone checks](FINITE_DUALITY.md#reproduce) include
+the affine adjunction and the finite-map trace argument.
+
 The order-five example imports the parent project's libraries through the
 local Lake dependency `red61`. Lake builds those libraries in the parent
 project and reuses the resulting files. Run the following commands for the
@@ -145,9 +219,10 @@ lake build OrderFive OrderFive.Optimal
 lake env lean -DautoImplicit=false -DwarningAsError=true OrderFiveAudit.lean
 ```
 
-[EffAudit](EffAudit.lean) checks the public eff theorems and generates
+[EffAudit](EffAudit.lean) checks the public eff theorems, audits all declarations in
+`Surfaces.Eff` and `Surfaces.Inseparable.Normality`, and generates
 `.lake/build/eff-imports.dot`. [OrderFiveAudit](OrderFiveAudit.lean) checks
-the construction over the rational function field, the comparison
+Red 6.1, the order-five example over the rational function field, the comparison
 proofs and the optimality argument. Both enforce the same axiom policy as Red.
 
 The [Red audit](RedAudit.lean) applies the public theorems to their hypotheses and checks

@@ -12,5 +12,7 @@ public import Surfaces.Red.Kummer.Descent.EffectiveUnits
 public import Surfaces.Red.Kummer.Etale.AffineProper
 public import Surfaces.Red.Kummer.Pencils.PlanePencil
 public import Surfaces.Eff
+public import Surfaces.Geonormal.AdditiveReduction
 public import Surfaces.Geonormal.Smoothness
-public import Surfaces.Geonormal.ResolutionGenus
+public import Surfaces.Geonormal.MainResults
+public import Surfaces.Geonormal.BranchPrincipal

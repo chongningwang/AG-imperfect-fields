@@ -1,5 +1,55 @@
 # Proof guide for Red, Theorem 1.2
 
+## Anti-nef argument
+
+[`Surfaces.Eff.regularCase`](Surfaces/Eff/BranchTermination.lean)
+uses the [global bound and maximization argument](GLOBAL_BOUNDEDNESS.md#global-maximization-in-lean)
+to produce a projective normal model with rational modifications on
+every affine open. The [branch proof](DOUBLE_POINT_TERMINATION.md)
+excludes infinite chains of singular points. Finiteness of the singular
+sets then gives the required regular modification.
+
+The alternative [`regularCase_of_degreeP`](Surfaces/Eff/AntiNefReduction.lean#L188)
+proves the regular case from [resolution of degree-$p$ height-one covers of regular surfaces](ASSUMPTIONS.md#anti-nef-reduction).
+Pass to a separable closure using regularity, canonical base change and
+preservation of nonpositive curve degrees. A failure of geometric reducedness
+gives a finite height-one witness. Normalize, take the exact field of constants
+and resolve minimally. The [tower argument](Surfaces/Eff/HeightResolution.lean)
+chooses one degree-$p$ subextension at a time, resolves the normalization,
+then continues over the new exact constants. The remaining field degree
+strictly decreases. The last model maps to the original cover by normality. On the resulting regular surface write
+$\Delta=(p-1)C+E$, where $C$ is the strict transform and $E$ is effective
+and exceptional. The corrected class $K+\Delta$ is the pullback of the
+original canonical class. Thus $D=-(K+\Delta)$ is nef.
+
+1. [Move the boundary](Surfaces/Eff/AntiNefReduction.lean#L40) to obtain a
+   principal divisor $P$ with $P^-\ne0$ and $(p-1)P^-\le\Delta$.
+   The exceptional intersection inequalities suffice for this step.
+2. [Run the surface program](Surfaces/Eff/AntiNefProgram.lean).
+   The [cohomological bound](EFF_ASSUMPTIONS.md#bounded-blowdowns) limits the
+   number of steps to $h^1(X,\Omega^1_{X/k})$ for the starting model $X$ over
+   its field of constants $k$. The nef moving part survives each blowdown. If all primes at the endpoint
+   have positive square, adjunction bounds each boundary coefficient by three,
+   whereas the moving part contributes at least $p-1$.
+3. On a ruling, $\deg_g\Delta\le2$ since $\deg_g K=-2$. Thus $P^-$ and $C$
+   are vertical. The principal relation gives a whole fiber $F\le P^-$.
+   If $\Delta$ were vertical, adjunction would give positive self-intersection
+   for every horizontal prime. Put $u=D\cdot F>0$ and $T=2uD-D^2F$.
+   The [index inequality](Surfaces/Eff/AntiNefRuling.lean) gives $T$ nef and
+   strictly positive on every horizontal prime. But $T^2=0$, $K\cdot T<0$
+   and $T\cdot F>0$. Riemann–Roch gives an effective multiple of $T$ with a
+   horizontal component orthogonal to $T$, a contradiction.
+4. A horizontal component $J$ of $\Delta$ must therefore occur in $E$.
+   Adjunction and $(p-1)F\le\Delta$ force its multiplicity to be at least two.
+   Thus $\deg_g\Delta=2$, so $D\cdot F=0$. Also $D\cdot J=0$ by exceptionality.
+   For large $n$, $J+nF$ has positive square and positive intersection with
+   the test polarization. Its orthogonality to $D$ forces $D\equiv0$.
+   This recovers the precise input to the [odd-fiber contradiction](Surfaces/Eff/RulingObstruction.lean)
+   on the resolution. Descend geometric reducedness and use exact constants
+   for geometric irreducibility.
+
+## Earlier proof by numerical cases
+
 Start with [`regularCase_of_projective_line_bundle`](Surfaces/Red/Main.lean#L169).
 The [generic conic version](#constructing-the-splitting-cover) also allows a nonsplit ruling.
 The [four assumptions](ASSUMPTIONS.md#consolidated-inputs) divide by branch.
@@ -442,7 +492,3 @@ of geometric reducedness.
 | [§3, Mori fiber spaces](../../papers/red/main.tex#L574) | [Ruling calculation](Surfaces/Red/Models/Contractions/Endpoint.lean) |
 | [§4, numerical contradiction](../../papers/red/main.tex#L648) | [Detailed lemma correspondence](DEVELOPMENT.md#m0m2-statement-and-numerical-arguments) |
 | [§5, case split](../../papers/red/main.tex#L1020) | [Reduction](Surfaces/Red/Reduction.lean) and [final theorem](Surfaces/Red/Main.lean) |
-
-For $[k:k^p]\le p$, the Frobenius extension is too small to contain a witness.
-[`integral_small_rank`](Surfaces/Red/Models/Bounds/SmallRank.lean) proves geometric integrality
-directly for $p>1$, independently of the four inputs and of nefness.

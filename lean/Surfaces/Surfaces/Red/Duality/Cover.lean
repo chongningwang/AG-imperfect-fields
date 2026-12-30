@@ -41,8 +41,10 @@ structure Ratios (U : ι → X.Opens) where
     X.presheaf.map (homOfLE a).op (r i l) =
       X.presheaf.map (homOfLE a).op (r i j) * X.presheaf.map (homOfLE b).op (r j l)
 
-theorem ratios (L : InvertibleSheaf X) (s : ι → Γ(L.obj, ⊤)) :
-    Nonempty (Ratios (fun i ↦ L.obj.nonvanishingLocus (s i))) := by
+theorem ratios_spec (L : InvertibleSheaf X) (s : ι → Γ(L.obj, ⊤)) :
+    ∃ R : Ratios (fun i ↦ L.obj.nonvanishingLocus (s i)), ∀ i j,
+      let U := L.obj.nonvanishingLocus (s i)
+      R.r i j • L.obj.presheaf.map U.leTop.op (s i) = L.obj.presheaf.map U.leTop.op (s j) := by
   let U := fun i ↦ L.obj.nonvanishingLocus (s i)
   let t (V : X.Opens) (i : ι) := L.obj.presheaf.map (homOfLE (show V ≤ ⊤ from le_top)).op (s i)
   have gen (i : ι) (V : X.Opens) (a : V ≤ U i) : V ≤ L.obj.nonvanishingLocus (t V i) := by
@@ -55,13 +57,17 @@ theorem ratios (L : InvertibleSheaf X) (s : ι → Γ(L.obj, ⊤)) :
       X.presheaf.map (homOfLE a).op (r i j) • t V i = t V j := by
     have eq := congrArg (L.obj.presheaf.map (homOfLE a).op) (hr i j)
     simpa only [t, map_smul, ← Functor.map_comp_apply, ← op_comp, homOfLE_comp] using eq
-  refine ⟨r, fun i ↦ ?_, fun i j ↦ ?_, fun i j l W a b ↦ ?_⟩
+  refine ⟨⟨r, fun i ↦ ?_, fun i j ↦ ?_, fun i j l W a b ↦ ?_⟩, hr⟩
   · apply injective_smul_of_le_nonvanishingLocus (gen i _ le_rfl)
     exact (hr i i).trans (one_smul _ _).symm
   · exact basicOpen_eq_inf_nonvanishingLocus (homOfLE le_top) (s j) (gen i _ le_rfl) (hr i j)
   · apply injective_smul_of_le_nonvanishingLocus (gen i W a)
     dsimp only
     rw [res, mul_comm, mul_smul, res, res]
+
+theorem ratios (L : InvertibleSheaf X) (s : ι → Γ(L.obj, ⊤)) :
+    Nonempty (Ratios (fun i ↦ L.obj.nonvanishingLocus (s i))) :=
+  ⟨(ratios_spec L s).choose⟩
 
 variable {U : ι → X.Opens} (R : Ratios U)
 
@@ -82,9 +88,13 @@ set_option backward.isDefEq.respectTransparency false in
 include R in
 /-- The morphism associated to a generating family pulls each standard
 affine chart back to the nonvanishing locus of the corresponding section. -/
-theorem Ratios.charts [Fintype ι] (cover : iSup U = ⊤) :
+theorem Ratios.charts_spec [Fintype ι] (cover : iSup U = ⊤) :
     ∃ f : X ⟶ space k ι, f.IsOver (Spec (.of k)) ∧
-      ∀ j, f ⁻¹ᵁ Proj.basicOpen (grading k ι) (coord k j) = U j := by
+      (∀ j, f ⁻¹ᵁ Proj.basicOpen (grading k ι) (coord k j) = U j) ∧
+      ∀ i, ∃ (F : SymmetricAlgebra k (ι → k) →+* Γ(U i, ⊤))
+        (hF : (HomogeneousIdeal.irrelevant (grading k ι)).toIdeal.map F = ⊤),
+        (∀ j, F (coord k j) = (U i).topIso.inv (R.r i j)) ∧
+        (U i).ι ≫ f = Proj.fromOfGlobalSections (grading k ι) F hF := by
   let π := X ↘ Spec (.of k)
   choose F coeff vals using fun i ↦ eval ((U i).ι ≫ π) (fun j ↦ (U i).topIso.inv (R.r i j))
   have unit (i : ι) := irrelevant i
@@ -133,7 +143,14 @@ theorem Ratios.charts [Fintype ι] (cover : iSup U = ⊤) :
     rw [(U i).ι.preimage_image_eq] at eq
     exact (show y ∈ _ ↔ y ∈ _ from SetLike.ext_iff.mp eq y).trans
       (and_iff_right y.property)
-  exact pre
+  exact ⟨pre, fun i ↦ ⟨F i, unit i, vals i, res i⟩⟩
+
+include R in
+theorem Ratios.charts [Fintype ι] (cover : iSup U = ⊤) :
+    ∃ f : X ⟶ space k ι, f.IsOver (Spec (.of k)) ∧
+      ∀ j, f ⁻¹ᵁ Proj.basicOpen (grading k ι) (coord k j) = U j := by
+  obtain ⟨f, over, pre, _⟩ := R.charts_spec (k := k) cover
+  exact ⟨f, over, pre⟩
 
 set_option backward.isDefEq.respectTransparency false in
 include R in

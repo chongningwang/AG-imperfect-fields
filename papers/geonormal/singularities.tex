@@ -1,134 +1,287 @@
-\section{Classification of geometric singularities for \texorpdfstring{$p = 13,17,19$}{p=13,17,19}}\label{sec:small-primes-sing}\label{subsec:small-primes-sing}
+\subsection{A local lower bound for the geometric genus}\label{subsec:small-primes-sing}
 
-We now determine the geometric singularities in the three remaining prime characteristics $p\geq 13$.
+The following bound applies to complete intersection surface singularities independently of the global assumptions of Theorem~\ref{thm:smooth}.
 
-\begin{proposition}\label{prop:small-primes-sing}\label{prop:p13-sing}\label{prop:p17-sing}\label{prop:p19-sing}\label{rem:smooth-remaining}
-Let $k$ be a field of characteristic $p\in\{13,17,19\}$, and let $X$ be a regular projective surface over $k$ with $H^0(X,\O_X) = k$ and $K_X\equiv 0$.
-Then $X_{\bar k}$ is normal and is either smooth or has exactly one singular point, which is a rational double point of type $\mathrm A_{p-1}$.
-In the latter case its minimal resolution is a K3 surface and $\omega_X\cong\O_X$.
-In particular $X_{\bar k}$ is strongly $F$-regular.
+\begin{theorem}\label{thm:local-genus-bound}
+Let $P$ be a singular closed point of a normal surface over an algebraically closed field $F$ of characteristic $p\geq 7$.
+Suppose that the local ring $R$ at $P$ is a complete intersection and admits an $F$-derivation $D$ with $Dt = 1$ for some $t\in\mathfrak m_R$.
+Then either $P$ is a rational double point of type $\mathrm A$ or
+\[
+  p_g(P)\geq \lfloor p/6\rfloor.
+\]
+\end{theorem}
+
+\begin{proof}
+Put $s = \lfloor p/6\rfloor$.
+
+\emph{A bound from the Koszul sequence.}
+For an $\mathfrak m_R$-primary ideal $J$, take a resolution $W$ of $\Spec R$ dominating the blowup of $J$ \cite[Tag~\stackstag{0BGP}]{Stacks}.
+Put $L = J\O_W$, an invertible ideal.
+Two general $F$-linear combinations $a,b$ of the generators of $J$ generate $L$.
+Indeed, on the exceptional fibre the first section vanishes at only finitely many points and the second can avoid them.
+The pair then generates everywhere by properness.
+For any such pair we have an exact sequence
+\[
+  0\to\O_W\xrightarrow{(-b,a)}L\oplus L\xrightarrow{(a,b)}L^2\to 0.
+\]
+Since $H^0(W,\O_W) = R$, the image of $H^0(W,L\oplus L)$ in $H^0(W,L^2)$ maps to zero in $R/(a,b)$.
+Thus the cohomology sequence gives
+\begin{equation}\label{eq:genus-koszul}
+  \dim_F\operatorname{im}\bigl(H^0(W,L^2)\to R/(a,b)\bigr)
+  \leq h^1(W,\O_W) = p_g(P).
+\end{equation}
+
+\emph{The local equations.}
+By Leibniz's rule the map
+\[
+  R\longrightarrow R/(t^p),\qquad
+  z\longmapsto\sum_{j=0}^{p-1}\frac{(-t)^j}{j!}D^jz\bmod t^p
+\]
+is multiplicative.
+It kills $t$ and reduces to the identity modulo $t$, so it induces a section of $R/(t^p)\to R/(t)$.
+Write $c+2$ for the embedding dimension of $R$.
+Since $Dt = 1$, we have $t\notin\mathfrak m_R^2$.
+Choose $x_1,\ldots,x_{c+1}$ in $R$ lifting the images under the section of minimal generators of the maximal ideal of $R/(t)$.
+Then
+\[
+  \widehat R\cong F[[t,x_1,\ldots,x_{c+1}]]/
+  \bigl(f_i(x)+t^ph_i(t,x)\bigr)_{1\leq i\leq c},
+  \qquad f_i\in(x_1,\ldots,x_{c+1})^2.
+\]
+Indeed, the complete intersection $\widehat R/(t)$ has $c$ defining equations $f_i$.
+The section extends to completions, so $f_i(x)$ vanishes modulo $t^p$ on the chosen lifts.
+The resulting equations generate the defining ideal $I$ of $\widehat R$ by Nakayama's lemma, since $I\cap(t) = tI$ by regularity of $t$ on $\widehat R$.
+
+\emph{Counting independent classes.}
+Take $J = (t^{2s},x_1,\ldots,x_{c+1})$ and put $B = R/J\cong F[t]/(t^{2s})$.
+In the ambient power series ring these generators form a regular sequence, so the associated graded ring for their ideal is polynomial over $B$.
+Since $p\geq 6s$, each $t^ph_i$ lies in the cube of this ideal and each $f_i$ lies in its square.
+Completion does not change the finite length quotients $R/J^n$.
+Thus $J/J^2$ is free of rank $c+2$ over $B$, and $J^2/J^3$ is its symmetric square modulo at most $c$ quadratic relations.
+For general $a,b$ as above, their classes are part of a basis of $J/J^2$, so $(a,b)\cap J^2 = (a,b)J$.
+Quotienting by these two classes leaves $c$ degree-one generators, and each quadratic relation removes at most $\dim_F B = 2s$ dimensions in degree two.
+Since $J^2\subset H^0(W,L^2)$, \eqref{eq:genus-koszul} gives
+\[
+  p_g(P)\geq\dim_F\bigl(J^2/((a,b)J+J^3)\bigr)
+  \geq 2s\left(\binom{c+1}{2}-c\right).
+\]
+This is at least $2s$ for $c\geq 2$.
+If $c = 1$ and $f_1$ has no quadratic term, there is no quadratic relation and we again obtain $p_g(P)\geq 2s$.
+
+It remains to treat a hypersurface with nonzero quadratic part in $x,y$.
+In rank two take the quadratic part to be $xy$.
+At each degree $j\geq 3$ a term $xB'+yA'$ with $A',B'$ homogeneous of degree $j-1$ is absorbed by replacing $x,y$ by $x+A',y+B'$ modulo terms of higher degree.
+This gives $xy+h(t)$ in the completion.
+Normality of $\widehat R$ forces $h\neq 0$, so the point has type $\mathrm A_{\operatorname{ord}_t(h)-1}$.
+
+In rank one take the quadratic part to be $y^2$.
+Then $y^2\in J^3$, so for a local generator $u$ of $L$ we have $(y/u)^2\in (u)$.
+Thus $y$ vanishes as a section of $L$ on the reduced exceptional fibre, and $x,t^{2s}$ generate $L$.
+Moreover $(t^sy)^2\in J^4$, so $t^sy/u^2$ is regular by normality of $W$.
+Hence $t^sy\in H^0(W,L^2)$.
+In
+\[
+  R/(x,t^{2s})\cong F[[t,y]]/(t^{2s},y^2)
+\]
+the classes $t^sy,\ldots,t^{2s-1}y$ are independent.
+Applying \eqref{eq:genus-koszul} to this pair gives $p_g(P)\geq s$, as required.
+\end{proof}
+
+\begin{example}[Sharpness of the genus bound]\label{ex:local-genus-sharp}
+Let $F$ be an algebraically closed field of characteristic $p\geq 7$.
+The origin $P$ of the surface $y^2 = x^3+z^p$ satisfies the hypotheses of Theorem~\ref{thm:local-genus-bound} and has
+\[
+  p_g(P) = \lfloor p/6\rfloor.
+\]
+\end{example}
+
+\begin{proof}
+Put $n = \lceil p/6\rceil$ and $L = \O_{\PP^1_F}(n)$.
+Let $g\from W\to\PP^1_F$ be the projective Weierstrass surface with the given affine equation, where $z^p$ is viewed as a section of $L^{\otimes 6}$.
+At infinity the equation is $v^2 = u^3+s^{6n-p}$, where $s = 1/z$, $u = s^{2n}x$ and $v = s^{3n}y$.
+The zero section lies in the smooth locus, and on the two affine charts only the origins can be singular.
+The surface is integral by flatness and integrality of the generic fibre, and normal by the hypersurface property and Serre's criterion.
+At $P$ the derivation $\partial/\partial z$ preserves the equation and sends $z$ to $1$.
+The quadratic part $y^2$ has rank one, excluding type $\mathrm A$ by Table~\ref{tab:rdp-invariants}.
+Theorem~\ref{thm:local-genus-bound} gives $p_g(P)\geq\lfloor p/6\rfloor = n-1$.
+
+The surface $W$ is rational.
+Indeed, put $t = y/x$ and $r = t^2/x$ in its function field.
+Then $x = t^2/r$, $y = t^3/r$ and $z^p = t^6h$, where $h = (r-1)/r^3$.
+Choose integers $a,b$ with $pa+6b = 1$ and put $w = t^az^b$.
+Since $t = w^p h^{-b}$ and $z = w^6 h^a$, we obtain $F(W) = F(r,w)$.
+
+For a resolution $\pi\from T\to W$, rationality gives $H^1(T,\O_T) = H^2(T,\O_T) = 0$.
+Since $\pi_*\O_T = \O_W$ and $R^1\pi_*\O_T$ has finite support, Leray and duality give
+\[
+  \sum_{Q\in\operatorname{Sing}W}p_g(Q)
+  = h^2(W,\O_W) = h^0(W,\omega_W)
+  = h^0(\PP^1_F,\O(n-2)) = n-1.
+\]
+Here adjunction gives $\omega_W\cong g^*(\omega_{\PP^1_F}\otimes L)$ and $g_*\O_W = \O_{\PP^1_F}$ since the generic fibre is geometrically integral and the base is normal.
+The lower bound at $P$ accounts for the entire sum.
+\end{proof}
+
+\subsection{Crepancy and the classification of singularities}
+
+We return to the minimal resolution $\mu\from T\to V$ of $V = X_{\bar k}$ in characteristic $p\geq 13$.
+
+\begin{corollary}\label{prop:no-elliptic}
+The minimal resolution $\mu\from T\to V$ is crepant, that is, $Z = 0$.
+\end{corollary}
+
+\begin{proof}
+Suppose $Z\neq 0$.
+By Lemma~\ref{lem:smooth-structure}\,(2) there is a point $P$ with $p_g(P) = 1$.
+Put $F = \bar k$ and $R = \O_{V,P}$.
+Since $V$ descends to a regular surface, \cite[Theorem~5.3]{Sch08} gives a free summand of rank one in $\Omega^1_{R/F}$.
+Projection onto it gives an $F$-derivation $D$ with $Dt = 1$ for some $t\in\mathfrak m_R$, after rescaling by a unit.
+Since $V$ is a local complete intersection and $P$ is non-rational, Theorem~\ref{thm:local-genus-bound} gives $p_g(P)\geq\lfloor p/6\rfloor\geq 2$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:smooth}]
+By Corollary~\ref{prop:no-elliptic} and Lemma~\ref{lem:smooth-structure}\,(1), $K_T\equiv 0$ and every singularity of $V$ is a rational double point.
+By the classification of surfaces \cite{BM77}, $T$ is a K3, Enriques, abelian or bielliptic surface.
+The $\mu$-exceptional curves span a negative definite sublattice of $\NS(T)$ orthogonal to the pullback of an ample class, so there are at most $\rho(T)-1\leq b_2(T)-1\leq 21$ of them.
+By Corollary~\ref{lem:geometric-rdp}, every singular point of $V$ has type $\mathrm A_{p^e-1}$ for some $e\geq 1$.
+The bound $p^e-1\leq 21$ forces $e = 1$, since $p\geq 13$.
+There is at most one such point because $2(p-1)>21$.
+Moreover, $p-1\leq 21$ forces $p\in\{13,17,19\}$, so $X$ is smooth for $p\geq 23$.
+Rational double points of type $\mathrm A$ are strongly $F$-regular in every characteristic \cite[Theorem~1.1]{Har98}.
+
+Suppose now that $V$ is singular.
+Then $b_2(T)\geq\rho(T)\geq p\geq 13$, so $T$ is a K3 surface.
+Since $K_T\sim 0$ and $\mu$ is crepant, the projection formula gives $\omega_V\cong\O_V$.
+Flat base change over the original field $k$ gives $h^0(X,\omega_X) = 1$.
+Since $\omega_X$ is numerically trivial, its nonzero section has no zeros, so $\omega_X\cong\O_X$.
+\end{proof}
+
+\begin{proposition}[Invariants of the K3 resolution]\label{prop:k3-invariants}
+Let $X$ be as in Theorem~\ref{thm:smooth} and assume that $X$ is not smooth over $k$.
+Let $T$ be the minimal resolution of $X_{\bar k}$.
+Write $h$ for the height of the formal Brauer group of $T$ and, if $T$ is supersingular, $\sigma$ for its Artin invariant.
+Then the following bounds hold.
+\[
+  \begin{array}{c|ccc}
+    p & \rho(T) & h\text{ if finite} & \sigma\text{ if supersingular}\\
+    \hline
+    13 & \geq 13 & \leq 4 & \leq 5\\
+    17 & \geq 17 & \leq 2 & \leq 3\\
+    19 & \geq 19 & 1      & \leq 2
+  \end{array}
+\]
 \end{proposition}
 
 \begin{proof}
-We may assume that $k$ is $F$-finite and separably closed.
-The surface $V = X_{\bar k}$ is normal by Theorem~\ref{thm:main}.
-We use the notation of Section~\ref{sec:smooth}: let $\mu\from T\to V$ be the minimal resolution and write $K_T = \mu^*K_V-Z$ with $Z\geq 0$.
+As in the proof of Theorem~\ref{thm:smooth}, the exceptional chain and the pullback of an ample class give $\rho(T)\geq p$.
+For finite $h$, the Igusa--Artin--Mazur inequality gives $p\leq\rho(T)\leq 22-2h$ \cite[Exercise~6.18(1)]{Lie16}.
 
-Suppose first that $Z = 0$.
-By Lemma~\ref{lem:smooth-structure}(1) and \cite{BM77}, $T$ is a K3, Enriques, abelian or bielliptic surface, and every singular point of $V$ is a rational double point.
-The $\mu$-exceptional curves span a negative definite sublattice of $\NS(T)$ orthogonal to the pullback of an ample class, so there are at most $\rho(T)-1\leq b_2(T)-1\leq 21$ of them.
-By Lemma~\ref{lem:geometric-rdp}, every singular point of $V$ has type $\mathrm A_{p^e-1}$ for some $e\geq 1$.
-The bound $p^e-1\leq 21$ forces $e = 1$, since $p\geq 13$.
-There is at most one such point because $2(p-1)>21$.
-If $V$ is singular, then $b_2(T)\geq\rho(T)\geq p\geq 13$, so $T$ is a K3 surface.
-Then $K_T\sim 0$ and $\omega_V\cong\O_V$.
-Flat base change gives $h^0(X,\omega_X) = 1$; since $\omega_X$ is numerically trivial, its nonzero section has no zeros, so $\omega_X\cong\O_X$.
-Rational double points of type $\mathrm A$ are strongly $F$-regular in every characteristic \cite[Theorem~1.1]{Har98}.
-Thus all assertions hold when $Z = 0$.
+If $T$ is supersingular, then $\NS(T)$ has rank $22$ and discriminant group $(\ZZ/p\ZZ)^{2\sigma}$ \cite[Definitions~4.11--4.12 and the intervening discussion]{Lie16}.
+Thus the intersection pairing modulo $p$ has rank $22-2\sigma$.
+The first $p-2$ curves of the $\mathrm A_{p-1}$ chain have intersection matrix of determinant $\pm(p-1)$, so $p-2\leq 22-2\sigma$.
+\end{proof}
 
-Suppose now that $Z\neq 0$.
-By Proposition~\ref{prop:smooth-Zpos}, $p\equiv 1\pmod 4$, so $p\in\{13,17\}$.
-By Lemma~\ref{lem:smooth-structure}(2) and Proposition~\ref{prop:smooth-Zpos}, $T$ is rational, $H^1(V,\O_V) = 0$, $\omega_V\cong\O_V$ and $\rho(X) = 2$.
-By Lemma~\ref{lem:smooth-numerical}, $V$ has a unique singular point $P$, which is non-rational, and its exceptional fibre consists of $r = 8+d\leq 12$ curves $E_1,\dots,E_r$, where $d = -Z^2\in\{1,2,3,4\}$.
+\subsection{The field over which regularity fails}
 
-Put $A = (-E_i\cdot E_j)$, $z_i = \operatorname{mult}_{E_i}Z$, $a_i = K_T\cdot E_i$ and $w_i = -E_i^2$.
-By Lemma~\ref{lem:smooth-config}, $\det A$ is an odd power of $p$, the incidence graph is a tree, and its intersection numbers satisfy the conditions used in the enumeration.
-By Proposition~\ref{prop:smooth-det},
+For the singularity in Theorem~\ref{thm:smooth}\,\textup{(3)}, the scheme structure of the nonsmooth locus determines which field extensions preserve regularity.
+We include characteristic five for the application in Section~\ref{sec:applications}.
+
+\begin{proposition}\label{prop:nonsmooth-field}
+Let $X$ be a regular surface over a field $k$ of characteristic $p\geq 5$.
+Suppose that $X_{\bar k}$ has exactly one singular point, of type $\mathrm A_{p-1}$.
+Then $\operatorname{Fitt}_2(\Omega^1_{X/k})$ defines a closed point $P = \Spec K$ with $K/k$ purely inseparable of degree $p$.
+For every field extension $L/k$, the surface $X_L$ is regular if and only if there is no $k$-embedding $K\embed L$.
+\end{proposition}
+
+\begin{proof}
+The Fitting ideal is the unit ideal on the smooth locus and its formation commutes with base change.
+At the singular point of $X_{\bar k}$ the completed local equation is $xy = z^p$, also for $p = 5$ \cite[\S3]{Art77}.
+The completed module of differentials has generators $dx,dy,dz$ with the single relation $y\,dx+x\,dy = 0$.
+Thus the Fitting ideal becomes $(x,y)$, with quotient $\bar k[[z]]/(z^p)$.
+The nonsmooth locus on $X$ therefore has degree $p$ and a single geometric point, so its residue field $K$ is purely inseparable over $k$.
+Since a regular $k$-rational point is smooth, $K\neq k$.
+The degree $p$ is the product of $[K:k]$ and the local length, so $[K:k] = p$ and the Fitting ideal defines the reduced point $P$.
+
+Write $K = k(\alpha)$ with $\alpha^p = a\in k$.
+If $a\notin L^p$, then $K\otimes_k L$ is a field, so the two regular parameters at $P$ generate the maximal ideal of the two-dimensional local ring at the point above $P$ on $X_L$.
+If $a\in L^p$, this point is $L$-rational and nonsmooth, hence singular.
+The complement of $P$ is smooth over $k$, and $K$ embeds into $L$ over $k$ precisely when $a\in L^p$.
+\end{proof}
+
+We use the following normalization calculation both for the blowup of $P$ and for the example in Section~\ref{sec:p11}.
+
+\begin{lemma}\label{lem:normalization-order-two}
+Let $R$ be a discrete valuation ring of characteristic $p>2$ with uniformizer $u$, let $H\in R^\times$ and put $A = R[v]/(v^p-u^2H)$.
+Then $A$ is a domain and its normalization is the discrete valuation ring $B = R[\rho]$ with uniformizer $\rho = v^{(p+1)/2}/u$.
+The conductor is $\rho^{p-1}B$, and the Smith exponents of $A\embed B$ over $R$ are $a_i = \lfloor 2i/p\rfloor$ for $0\leq i<p$.
+With $\operatorname{ord}_\rho(u) = p$, the normalization loss of \cite[\S2]{WanATG} for $\lambda\geq 0$ is
 \[
-  \det A\leq 2^8\cdot 3^d\leq 20736<13^5\leq p^5,
+  \mathcal L(\lambda) = -\log\left(\frac{1}{p}\sum_{i=0}^{p-1}e^{-p\lambda a_i}\right)
+  = -\log\frac{p+1+(p-1)e^{-p\lambda}}{2p},
+  \qquad \mathcal L'(0) = \frac{p-1}{2}.
 \]
-so $\det A\in\{p,p^3\}$.
+\end{lemma}
 
-By Lemma~\ref{lem:smooth-tangent}, $1\leq d\leq 3$.
+\begin{proof}
+Since $u^2H$ has valuation two, it is not a $p$th power in $\Frac R$, so $A$ is a domain.
+In its fraction field we have $\rho^2 = vH$ and $\rho^p = uH^{(p+1)/2}$.
+The first identity gives $A\subseteq B$ and the second is Eisenstein, so $B$ is a discrete valuation ring and hence the normalization.
+Write $2i = pa_i+r_i$ with $0\leq r_i<p$ for $0\leq i<p$.
+Then $v^i = H^{-i}\rho^{2i}$ is a unit of $R$ times $u^{a_i}\rho^{r_i}$.
+Since the $r_i$ permute $0,\ldots,p-1$, the two power bases give the stated Smith exponents.
+There are $(p+1)/2$ zeros and $(p-1)/2$ ones, giving the loss formula.
+The distinct residues also show that the orders of nonzero elements of $A$ are exactly $2i+pj$ with $0\leq i<p$ and $j\geq 0$.
+The missing orders are $1,3,\ldots,p-2$, and $A$ contains every power of $\rho$ of exponent at least $p-1$ since it contains $\rho^2$ and $\rho^p$.
+Thus $(A:B) = \rho^{p-1}B$.
+\end{proof}
 
-The scripts \texttt{smooth/p13.py} and \texttt{smooth/p17.py} in Appendix~\ref{app:scripts-small-primes} run the enumeration of Proposition~\ref{prop:smooth-enum} and keep the matrices with $\det A\in\{p,p^3\}$.
-Among the configurations with $r = 8+d$ and $1\leq d\leq 3$, there are none for $p = 13$, so this case is impossible.
-For $p = 17$ there is exactly one configuration up to isomorphism, with $d = 2$ and $r = 10$.
-Its exceptional curves are $F_1,\dots,F_6$, $G_1$, $G'_1$, $G_6$ and $G'_6$, with $G_1^2 = G_6^2 = -3$ and all other self-intersections $-2$.
-The intersecting pairs are $\{F_i,F_{i+1}\}$ for $1\leq i\leq 5$ and $\{F_1,G_1\}$, $\{F_1,G'_1\}$, $\{F_6,G_6\}$ and $\{F_6,G'_6\}$, and $Z = G_1+G'_1+G_6+G'_6+2F_1+\dots+2F_6$.
-Its curves are smooth and rational because $w_i = a_i+2$, that is $p_a(E_i) = 0$, for all $i$, and they meet transversally because distinct curves have intersection number $0$ or $1$.
-We have $K_T\sim -Z$, since $K_T = \mu^*K_V-Z$ and $\omega_V\cong\O_V$.
+\begin{remark}\label{rem:nonsmooth-blowup}
+Blowing up the point $P$ of Proposition~\ref{prop:nonsmooth-field} turns the isolated geometric singularity into a curve of non-normality.
+Indeed, blowup commutes with flat base change \cite[Tag~\stackstag{0805}]{Stacks}, so after extending scalars to $\bar k$ and completing at the singular point we blow up $(x,y)$ in $xy = z^p$.
+On the chart $y = sx$ the equation becomes $z^p = sx^2$.
+At the generic point of the reduced exceptional curve the completed local ring is $R[z]/(z^p-sx^2)$ with $R = \bar k(s)[[x]]$.
+Lemma~\ref{lem:normalization-order-two} applies with $u = x$ and $H = s$, giving conductor exponent $p-1$.
+\end{remark}
 
-Put $F = \overline k$.
-Since $T$ is rational, $H^1(V,\O_V) = 0$ and $\omega_V\cong\O_V$, the Leray spectral sequence gives $p_g(P) = 1$.
-Thus $P$ is an elliptic singularity in the sense of \cite[Definition~5.1]{Tan25}.
-By \cite[Lemma~5.2]{Tan25}, $Z$ is its fundamental cycle, and direct computation gives
+\subsection{Cohomology and numerically trivial line bundles}
+
+\begin{corollary}\label{cor:irregularity}
+Let $X$ be a regular projective surface over a field $k$ of characteristic $p\geq 7$ with $H^0(X,\O_X) = k$ and $K_X\equiv 0$.
+\begin{enumerate}
+\item We have $h^1(X,\O_X)\leq 2$.
+\item If $H^1(X,\O_X)\neq 0$, then $X$ is smooth over $k$.
+\item If $p\geq 11$ and $K_X\not\sim 0$, then $X$ is smooth over $k$.
+\item If $X$ is not smooth over $k$, then every numerically trivial line bundle on $X$ is isomorphic to $\O_X$ or $\omega_X$.
+  In this case $\omega_X\cong\O_X$ for $p\geq 11$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Put $q = h^1(X,\O_X)$.
+To prove \textup{(1)}--\textup{(3)}, it suffices to consider the case $q>0$ or $K_X\not\sim 0$.
+Since $K_X\equiv 0$, the latter condition is equivalent to $h^0(X,\omega_X) = 0$.
+Both cohomology dimensions and smoothness are invariant under field extension, so we may assume that $k$ is $F$-finite and separably closed as in the proof of Theorem~\ref{thm:geometric-normality}.
+By \cite[Theorem~1.2]{WZ26}, $X$ is geometrically integral.
+If $V = X_{\bar k}$ were not normal, Proposition~\ref{prop:cohomology}\,\textup{(1)} and~\textup{(4)} would give $K_X\sim 0$ and $q = 0$.
+
+Let $T\to V$ be the minimal resolution.
+Lemma~\ref{lem:smooth-structure}\,\textup{(2)} excludes the non-crepant case, so $K_T\equiv 0$ and $V$ has only rational double points by part~\textup{(1)}.
+By flat base change, rationality of the singularities and Serre duality, $h^1(T,\O_T) = q$ and $h^0(T,\omega_T) = h^0(X,\omega_X)$.
+If $V$ is singular, Corollary~\ref{lem:geometric-rdp} gives at least $p-1$ exceptional curves.
+Their classes span a negative definite subspace orthogonal to the pullback of an ample class on $V$, so $p-1\leq b_2(T)-1$.
+
+If $q>0$, the table of invariants and Theorem~5 of \cite[pp.~25--26]{BM77} give $q\leq 2$ and $b_2(T)\leq 6$.
+Thus $V$ is smooth since $p\geq 7$.
+If $q = 0$ and $K_X\not\sim 0$, then $h^0(T,\omega_T) = 0$, so the same classification gives an Enriques surface with $b_2(T) = 10$.
+Thus $V$ is smooth for $p\geq 11$.
+
+For \textup{(4)}, suppose that $X$ is not smooth over the original field $k$.
+By \textup{(2)} we have $q = 0$, so $\chi(\O_X) = 1+h^0(X,\omega_X)\geq 1$.
+As in the proof of \cite[Corollary~1.6]{CWZ26}, Riemann--Roch and Serre duality give, for every numerically trivial line bundle $L$ on $X$,
 \[
-  Z^2 = -2,\qquad Z\cdot G_1 = Z\cdot G_6 = -1,
-  \qquad Z\cdot C = 0
+  h^0(X,L)+h^0(X,\omega_X\otimes L^{-1})
+  \geq \chi(L) = \chi(\O_X)\geq 1.
 \]
-for each of the other eight exceptional curves $C$.
-
-We first recover the part of the local equation needed for the argument.
-Write $R = \widehat\O_{V,P}$ and $I_j = (\mu_*\O_T(-jZ))_P^{\wedge}$.
-For the local constructions below, replace $\mu$ by its base change to $\Spec R$ and retain the notation $T$ and $Z$.
-By \cite[Notation~5.15, Lemmas~5.12 and~5.21, and Theorem~5.23]{Tan25}, $I_1$ is the maximal ideal of $R$, and the associated graded algebra for the $I_j$ is generated by elements $\bar x,\bar y$ of degree $1$ and $\bar z$ of degree $2$.
-Its degree-$j$ part has dimension $2j$ for $j\geq 1$; in particular the monomials in $\bar x,\bar y,\bar z$ of weighted degree less than $4$ are linearly independent, where the weights are $(1,1,2)$.
-Choose lifts $x,y\in I_1$ and $z\in I_2$.
-The sections $x,y$ generate $\O_T(-Z)$ near the exceptional fibre, by \cite[Theorem~5.7]{Tan25} and Nakayama's lemma.
-Consequently $(x,y)$ is a reduction of the maximal ideal, and $\length R/(x,y) = 2$, since $R$ is Cohen--Macaulay of multiplicity $2$ \cite[Theorem~5.23]{Tan25}.
-It follows that $R$ is free of rank two over $A = F[[x,y]]$.
-The independence of $\bar z$ from $\bar x^2,\bar x\bar y,\bar y^2$ gives $z\notin(x,y)R$, so $1,z$ form an $A$-basis by Nakayama's lemma.
-Write its relation as $z^2 = a(x,y)z+b(x,y)$.
-The independence of the monomials of weighted degree less than $4$ gives $a\in(x,y)^2$ and $b\in(x,y)^4$.
-Replacing $z$ by $z-a/2$, we therefore obtain
-\[
-  R\cong F[[x,y,z]]/(z^2-h(x,y)),\qquad h\in(x,y)^4,
-\]
-and the class of $z$ in $I_2/I_3$ is still independent of $\bar x^2,\bar x\bar y,\bar y^2$.
-
-Let $B$ be the blowup of $\Spec A$ at the origin, and let $W$ be its normalization in $\Frac R$.
-The generation of $\O_T(-Z)$ by $x,y$ gives a factorization $T\to W\to B$ in the completed local setting.
-The morphism $g\from T\to W$ contracts precisely the curves of degree zero for $\O_T(-Z)$, namely the chain
-\[
-  G'_1,F_1,\ldots,F_6,G'_6.
-\]
-Hence $W$ has a single rational double point $Q$ of type $\mathrm A_8$ \cite{Art77}.
-The two remaining exceptional curves on $W$ are the images $\overline G_1,\overline G_6$ of $G_1,G_6$, and they meet only at $Q$.
-The pullback $\overline Z$ of the exceptional divisor of $B$ is Cartier, satisfies $g^*\overline Z = Z$, and equals $\overline G_1+\overline G_6$.
-In particular the ideals $I_j$ are determined by order at least $j$ along these two curves.
-
-Let $h_j$ denote the homogeneous degree-$j$ part of $h$.
-We have $h_4\neq 0$.
-Indeed, otherwise $z^2=h\in(x,y)^5$ would give order at least $3$ for $z$ along both $\overline G_1$ and $\overline G_6$, since $x,y$ have order at least $1$ there; hence $z\in I_3$, a contradiction.
-On the chart $y=xv$ of $B$, putting $w=z/x^2$ gives the equation
-\[
-  w^2 = h_4(1,v)+xh_5(1,v)+x^2h_6(1,v)+\cdots.
-\]
-This double cover is normal: $h$ is reduced by the normality of $R$, and $h_4\neq 0$ means that removing the factor $x^4$ from its pullback leaves a reduced branch divisor.
-Thus this is a chart of $W$.
-Each of $\overline G_1$ and $\overline G_6$ maps with degree one to the exceptional projective line of $B$, since $-Z\cdot G_1 = -Z\cdot G_6 = 1$.
-The exceptional double cover therefore splits, so $h_4$ is the square of a homogeneous quadratic.
-Its zeros are exactly the points where the two components meet.
-Since the components meet only at $Q$, a linear change of $x,y$ and a scaling of $z$ give $h_4 = y^4$, with $Q$ at $x=v=w=0$.
-
-Put $P(v) = h_5(1,v)$ and $S(v) = h_6(1,v)$.
-The equation of $W$ at $Q$ is
-\[
-  w^2 = v^4+xP(v)+x^2S(v)+O(x^3).
-\]
-Since $Q$ is singular, $P(0) = 0$.
-The quadratic part at an $\mathrm A_8$ point has rank two, so $P'(0) = 0$ and $b := S(0)\neq 0$.
-Write $P(v) = av^2+O(v^3)$.
-Completing the square in $x$ by the formal Morse lemma gives a remaining series in $v$ whose degree-four coefficient is
-\[
-  1-\frac{a^2}{4b}.
-\]
-More explicitly, the critical section is $x = -a v^2/(2b)+O(v^3)$, and substitution gives this coefficient.
-If it were nonzero, $Q$ would be of type $\mathrm A_3$, rather than $\mathrm A_8$.
-Therefore $a^2 = 4b$ and $a\neq 0$.
-We have proved that
-\[
-  h = y^4+ax^3y^2+cx^2y^3+dxy^4+ey^5+O((x,y)^6),
-  \qquad a\neq 0.
-\]
-
-Put $f = z^2-h$.
-Since $V$ descends to the regular surface $X$, \cite[Corollary~5.4]{Sch08} implies that one of $f_x,f_y,f_z$ belongs to the ideal generated by $f$ and the other two partial derivatives.
-This is impossible for $f_z = 2z$, since $f,f_x,f_y$ have order at least two.
-Modulo $z$, the remaining possibilities are $h_x\in(h,h_y)$ and $h_y\in(h,h_x)$ in $F[[x,y]]$.
-The latter is impossible because $h_y$ has order three, whereas $h$ and $h_x$ have order four.
-For the former, the degree-four part of every element of $(h,h_y)$ of order at least four lies in the span of $xy^3$ and $y^4$.
-But the degree-four part of $h_x$ contains $3ax^2y^2$ with $3a\neq 0$.
-Thus neither possibility occurs, so $Z\neq 0$ is impossible.
+A numerically trivial line bundle with a nonzero section is trivial, so $L\cong\O_X$ or $L\cong\omega_X$.
+For $p\geq 11$, part~\textup{(3)} gives $\omega_X\cong\O_X$.
 \end{proof}

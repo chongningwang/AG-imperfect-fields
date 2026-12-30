@@ -26,7 +26,8 @@ variable {k : Type u} [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))]
 /-- The remaining field and surface inputs for 7.6. The case theorems are
 required only over F-finite separably closed fields. -/
 structure NormalityInputs (p : ℕ) [Fact p.Prime] : Prop where
-  geometry : SurfaceGeometryIn.{u} p
+  resolve : ∀ (F : Type u) [Field F] [CharP F p] [IsSepClosed F], (frobenius F p).Finite →
+    SurfaceResolution (AlgebraicClosure F)
   spread : ∀ (k : Type u) [Field k] [CharP k p] (X : Scheme.{u}) [X.Over (Spec (.of k))],
     RegularSurface k X → ∀ ω : InvertibleSheaf X, IsCanonical k X ω →
       NumTrivial k X (mk ω) → SmallModel k X p
@@ -40,7 +41,7 @@ structure NormalityInputs (p : ℕ) [Fact p.Prime] : Prop where
 theorem NormalityInputs.small [Fact p.Prime] (I : NormalityInputs.{u} p) (large : 13 ≤ p) :
     NormalOverSmallFields.{u} p := by
   intro F field char sep finite Y over h L can num
-  exact normalOfCases large I.geometry (I.plane F finite) h can num
+  exact normalOfCases large (I.resolve F finite) (I.plane F finite) h can num
     (I.cases F finite Y h L can num)
 
 /-- Theorem 7.6 conditional on the remaining inputs in the blueprint. -/

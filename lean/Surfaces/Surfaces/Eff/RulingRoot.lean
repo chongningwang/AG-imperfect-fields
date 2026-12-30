@@ -5,7 +5,7 @@ Authors: The Surfaces contributors
 -/
 module
 
-public import Surfaces.Eff.PositiveCase
+public import Surfaces.Eff.CanonicalTorsorHeight
 
 /-! # Height descent for an effective twist of the anticanonical class
 
@@ -35,19 +35,9 @@ theorem via_twist {Z : Model m.b.F} (g : m.A.Y ⟶ Z.X) [IsModification g]
     (eff : ∀ i, 0 ≤ D i) (c : AlphaCover m.b.F p (-Z.K + D)) {M : LineBundleClass Z.X}
     (eq : pullback m.A.σ (pullback m.b.f L) = pullback g M)
     (triv : pullback c.b.f M = 1) : L ^ p = 1 := by
-  have := m.b.characteristic
-  have := m.A.regular.integral
-  have := h.integral
-  have := h.regularScheme
-  refine c.descend m.A.regular (m.A.σ ≫ m.b.f) m.height g ?_ (by rw [← pullback_comp, eq]) triv
-  obtain ⟨Q, good, lift⟩ := cmp.negative 1
-  rw [one_smul, one_smul] at lift
-  obtain ⟨T, pos, line⟩ := pull_effective Z.regular m.A.regular g eff
-  obtain ⟨B, rep, pres⟩ := c.cls.transform Z.regular m.A.regular g
-  have e : m.A.regular.line B = m.A.regular.line ((1 : ℕ) • (-m.K + (Q + T))) := by
-    rw [one_smul, ← add_assoc, m.A.regular.line_add (-m.K + Q), line, rep, Z.regular.line_add,
-      pullback_mul, lift]
-  exact m.root_equation Nat.one_pos (fun i ↦ add_nonneg (good i) (pos i)) e _ pres
+  have step := m.via_canonical_effective g cmp Nat.one_pos (D := D) eff (L := L) (M := M)
+  rw [one_smul] at step
+  exact step c eq triv
 
 end ResolvedChange
 

@@ -1,6 +1,14 @@
 # Validation of Red, Theorem 1.2
 
-**Verdict.** The Lean target captures the regular case with a supplied canonical
+**Unconditional proof.** [RedAudit](RedAudit.lean) applies
+[`Surfaces.Eff.regularCase`](Surfaces/Eff/BranchTermination.lean)
+directly to the hypotheses of Red 1.2. [RedValidation](RedValidation.lean)
+checks the resulting geometric integrality statement and its axioms.
+It also checks the alternative degree-$p$ reduction.
+[EffAudit](EffAudit.lean) checks canonical existence on every regular surface
+and audits the modules implementing the anti-nef argument.
+
+**Earlier proof by numerical cases.** The Lean target captures the regular case with a supplied canonical
 bundle. [M18b.2g](#m18b2g-branch-assumptions) found that the curve formula
 has the strength of the surface conclusion once a suitable ruling is fixed.
 [M18c](#m18c-curve-duality) proves this formula from duality on the original
@@ -15,7 +23,7 @@ to grow on this cover. [M18i](#m18i-relative-canonical-base-change)
 proves the relative canonical identity from the splitting square.
 [M18j](#m18j-the-generic-conic) derives the cover and section from the
 generic conic.
-The [four remaining assumptions](ASSUMPTIONS.md#consolidated-inputs)
+The [four fields of the earlier interface](ASSUMPTIONS.md#consolidated-inputs)
 still include the model and the three inputs over the separable closure.
 
 The original conditional theorem is valid. Its resolution assumption has the full
@@ -55,7 +63,8 @@ Compare [Theorem 1.2](../../papers/red/main.tex#L99) and the
 [`regularCase_iff`](RedValidation.lean#L51) rewrites the universal quantifier over
 canonical bundles as an implication from the existence of **one** canonical bundle
 satisfying the degree test. If no bundle realizes the trace condition, the implication
-holds vacuously. The Lean development does not construct this bundle from regularity.
+holds vacuously. The [canonical existence theorem](Surfaces/Eff/CanonicalExists.lean)
+now constructs this bundle from `RegularSurface` over every field.
 
 There is a standard mathematical reason to expect a witness. A regular scheme is
 [Gorenstein](https://stacks.math.columbia.edu/tag/0AWV). On an integral proper
@@ -195,7 +204,7 @@ odd degree of the chosen general fiber and globally represented pullbacks.
 The [paper](../../papers/red/main.tex#L660) first changes the ground field.
 [M18b.2f](#m18b2f-separable-closure) establishes the field transfer given
 canonical existence upstairs. Constructing the geometric data in this generality
-remains open in the formalization. The unconditional small-rank result is unchanged.
+remains open in the formalization.
 
 ## M18b.2a–M18b.2c. Local intersections and degrees
 

@@ -1,6 +1,6 @@
-\section{Genus-one fibrations on $K$-trivial surfaces}\label{sec:genus-one}
-Under the Assumption~\ref{ass:nonnormal}, we have shown that (Proposition~\ref{prop:dichotomy}) either there is a fibration $f\from X\to B$ with smooth generic fiber or $\rho(X) = 2$ and $N^1(X)_{\mathbb Q}$ is anisotropic.
-We deal with the former case in this section.
+\section[Geometric normality in the genus-one case]{Geometric normality in the genus-one case}\label{sec:genus-one}
+We treat case~\textup{(1)} of Proposition~\ref{prop:dichotomy}.
+By Proposition~\ref{prop:cohomology}\,(1) and~(4), the surfaces in that case satisfy the following assumptions.
 
 \begin{assumption}\label{ass:genus-one}
 In this section, $k$ is a separably closed field of characteristic $p\geq 5$, and $X$ is a regular projective geometrically integral surface over $k$ with
@@ -10,10 +10,18 @@ In this section, $k$ is a separably closed field of characteristic $p\geq 5$, an
 Moreover $X$ admits a fibration $f\from X\to B$ onto a regular projective curve whose generic fibre $X_K$, where $K = k(B)$, is a smooth curve of genus one.
 \end{assumption}
 
-Corollary~\ref{lem:congruence} gives a lower bound for a nonzero value of the invariant $b$ in Definition~\ref{def:hodge} after the Jacobian acquires good reduction.
-We now obtain an upper bound from the triviality of $\omega_X$ and compare the two bounds.
-The good and multiplicative reduction cases are treated directly, and the additive case is treated after a tame base change.
+Write $J_K$ for the Jacobian of $X_K$ and $X_P$ for the fibre of $f$ over a closed point $P\in B$.
 
+\begin{proposition}\label{prop:genus-one}
+Under Assumption~\ref{ass:genus-one}, if $p\geq 13$, then $X$ is geometrically normal.
+More precisely, $X$ is smooth over $k$ except at the singular points of fibres $X_P$ over closed points $P$ which are not $k$-rational and at which $J_K$ has multiplicative reduction.
+Such points exist only if $p\leq 23$, and at them $X_{\bar k}$ has singularities of type $\mathrm A_{p-1}$.
+\end{proposition}
+
+We prove Proposition~\ref{prop:genus-one} fibre by fibre, according to the reduction of $J_K$.
+We treat good and multiplicative reduction directly.
+For additive reduction a tame base change gives good or multiplicative reduction.
+In the potentially good case we compare the lower bound for a positive discrepancy $b$ from Proposition~\ref{prop:local-hodge-bound} with an upper bound coming from $\omega_X\cong\O_X$.
 
 \subsection{Weierstrass equations}\label{subsec:weierstrass}
 
@@ -47,7 +55,7 @@ If $E$ has multiplicative reduction and the residue field of $R$ is separably cl
 
 We work under Assumption~\ref{ass:genus-one} and fix the following notation.
 For a closed point $P\in B$ let $R_P = \O_{B,P}$ be the local ring with maximal ideal $\mathfrak m_P$, let $t_P\in\mathfrak m_P$ be a uniformizer of $R_P$, let $\widehat R_P$ be the $\mathfrak m_P$-adic completion of $R_P$ and $\widehat K_P$ its fraction field, and put $X_{(P)} = X\times_B\Spec R_P$.
-Let $J_K$ be the Jacobian of $X_K$; the curve $X_K$ is a torsor under $J_K$.
+{\color{brown}The curve $X_K$ is a torsor under $J_K$.}
 Let $g\from\mathcal J\to B$ be the minimal regular model of $J_K$ over $B$.
 Put
 \[
@@ -153,24 +161,13 @@ Then $k_0 = H^0(X_P,\O_{X_P}) = k(P)$ by Lemma~\ref{lem:base}\,(4), so $X_P$ is 
 Since $f$ is flat and $B\cong\PP^1_k$ by Lemma~\ref{lem:base}\,(1), $f$ is smooth along $X_P$, and hence $X$ is smooth over $k$ along $X_P$.
 \end{proof}
 
-Let $\O_L$ be a complete discrete valuation ring with fraction field $L$ and residue field $\kappa$, and let $L'/L$ be a finite separable extension.
-The integral closure $\O_{L'}$ of $\O_L$ in $L'$ is a discrete valuation ring finite over $\O_L$, because $\O_L$ is complete and $L'/L$ is separable; let $\mathfrak m_{L'}$ be its maximal ideal and $\kappa'$ its residue field.
-Since $\operatorname{Tr}_{L'/L}(\O_{L'})\subseteq\O_L$ and the trace form of $L'/L$ is nondegenerate, the set $\{\beta\in L' : \operatorname{Tr}_{L'/L}(\beta\O_{L'})\subseteq\O_L\}$ is a fractional ideal of $\O_{L'}$ containing $\O_{L'}$.
-Its inverse $\mathfrak D_{L'/L}$ is therefore an ideal of $\O_{L'}$, the \emph{different} of $L'/L$, and the \emph{different exponent} of $L'/L$ is the integer $\delta_{L'/L}\geq 0$ with $\mathfrak D_{L'/L} = \mathfrak m_{L'}^{\delta_{L'/L}}$.
-
-\begin{lemma}\label{lem:different}
-  Assume that $L'/L$ is cyclic of degree $p$ with ramification index one, and that $\kappa'/\kappa$ is purely inseparable with $[\kappa':\kappa] = p$.
-  Then $\delta_{L'/L}\geq p-1$.
-\end{lemma}
-
-\begin{proof}
-Since the ramification index is one, we have $\O_{L'}\otimes_{\O_L}\kappa = \kappa'$.
-Let $\sigma$ be a generator of the Galois group of $L'/L$, and let $z\in\O_{L'}$ be a lift of a generator of $\kappa'$ over $\kappa$.
-As $[\kappa':\kappa] = p$, the images of $1,z,\dots,z^{p-1}$ form a basis of $\kappa'$ over $\kappa$, so $\O_{L'} = \O_L[z]$ by Nakayama's lemma.
-Let $g(X) = \prod_{j=0}^{p-1}(X-\sigma^jz)\in\O_L[X]$ be the minimal polynomial of $z$ over $L$, and let $g'(X)$ be its derivative.
-By \cite[III, \S6, Corollary~2 to Proposition~11]{Ser79}, the equality $\O_{L'} = \O_L[z]$ implies that $\mathfrak D_{L'/L}$ is generated by $g'(z) = \prod_{j=1}^{p-1}(z-\sigma^jz)$.
-The automorphism $\sigma$ acts trivially on $\kappa'$ because $\kappa'/\kappa$ is purely inseparable, so each factor lies in $\mathfrak m_{L'}$; hence $g'(z)\in\mathfrak m_{L'}^{p-1}$ and $\delta_{L'/L}\geq p-1$.
-\end{proof}
+Let $\O_L$ be a complete discrete valuation ring with fraction field $L$ and residue field $\kappa$.
+For a finite separable extension $M/L$, let $\O_M$ be the integral closure of $\O_L$ in $M$, a discrete valuation ring finite over $\O_L$.
+The different exponent $\delta_{M/L}$ is characterized by
+\[
+  \mathfrak m_M^{-\delta_{M/L}}
+  = \{x\in M\mid\operatorname{Tr}_{M/L}(x\O_M)\subseteq\O_L\}.
+\]
 
 \begin{lemma}\label{lem:trivial-torsor}
 Let $C$ be a smooth projective geometrically connected curve of genus one over $L$ whose Jacobian has multiplicative reduction of type $\mathrm I_n$, and let $\mathcal Y$ be the minimal regular model of $C$ over $\O_L$.
@@ -191,10 +188,16 @@ Then exactly one of the following holds.
 The two cases exclude each other, so we assume $a(\mathcal Y)<p-1$ and prove \textup{(2)}.
 Let $M$ be the cyclic extension of $L$ attached to $C$ in \cite[Proposition~8.3(a)]{LLR04}, so that $C(M)\neq\emptyset$, with ramification index $e$ and residue degree $f$.
 The multiplicities of the components of $\mathcal Y_s$ have greatest common divisor $e$ \cite[before Proposition~8.11]{LLR04}, so $e = 1$, and \cite[Proposition~8.11(b)]{LLR04} gives $\delta_{M/L} = a(\mathcal Y)<p-1$.
-As $\kappa$ is separably closed, $f$ is a power of $p$.
-Suppose $f>1$, and let $L'$ be the subextension of $M/L$ of degree $p$.
-The extension $L'/L$ is cyclic with ramification index dividing $e = 1$, so $[\kappa':\kappa] = p$, and $\kappa'/\kappa$ is purely inseparable because $\kappa$ is separably closed.
-Since $\mathfrak D_{M/L} = \mathfrak D_{M/L'}\,\mathfrak D_{L'/L}\O_M$ \cite[III, \S4, Proposition~8]{Ser79}, Lemma~\ref{lem:different} gives $\delta_{M/L}\geq\delta_{L'/L}\geq p-1$, a contradiction.
+
+Since $e = 1$, a uniformizer $\pi$ of $\O_L$ remains a uniformizer of $\O_M$ and $[M:L] = f$.
+The residue extension is purely inseparable since $\kappa$ is separably closed.
+Thus $f$ is a power of $p$, and a generator $\sigma$ of $\operatorname{Gal}(M/L)$ acts trivially on the residue field.
+As $\sigma$ fixes $\pi$, we have $(\sigma-1)(\pi^j\O_M)\subseteq\pi^{j+1}\O_M$ for every $j\in\ZZ$.
+Since $T^f-1 = (T-1)^f$ in characteristic $p$, dividing by $T-1$ and evaluating at $\sigma$ gives
+\[
+  \operatorname{Tr}_{M/L} = 1+\sigma+\cdots+\sigma^{f-1} = (\sigma-1)^{f-1}.
+\]
+Consequently $\operatorname{Tr}_{M/L}(\pi^{1-f}\O_M)\subseteq\O_M\cap L = \O_L$, so $f-1\leq\delta_{M/L}<p-1$.
 Hence $f = 1$ and $M = L$, so $C$ has a rational point and $a(\mathcal Y) = \delta_{M/L} = 0$.
 The description of $\mathcal Y_s$ follows from \cite[Proposition~8.3(b)]{LLR04}.
 \end{proof}
@@ -211,87 +214,78 @@ In particular $X_{\bar k}$ is normal at every point over $X_P$, and $X$ is smoot
 \end{lemma}
 
 \begin{proof}
-We first apply Lemma~\ref{lem:trivial-torsor} over $\widehat R_P$, then describe $X_P$ and the completed local rings of $X$ at the singular points of $X_P$, and finally pass to $\overline k$.
-Choose an affine coordinate $u$ on $B = \PP^1_k$ with $P\neq\infty$, so that $P$ lies in $\Spec k[u] = B\setminus\{\infty\}$; let $\mathfrak p\subset k[u]$ be the maximal ideal of $P$, so that $R_P = k[u]_{\mathfrak p}$, and let $\bar u\in k(P)$ be the image of $u$.
-Since $k$ is separably closed, the residue field $k(P) = k(\bar u)$ is purely inseparable of degree $q$ over $k$, so $\bar u$ has minimal polynomial $T^q-c$ over $k$ for some $c\in k$.
-Hence $\mathfrak p = (u^q-c)$, and we take $t_P = u^q-c$, which generates $\mathfrak m_P = \mathfrak pR_P$.
-The pullback of $t_P$ to $X_{(P)}$ is still denoted by $t_P$.
+Put $R = \widehat R_P$ and choose an affine coordinate $u$ on $B\cong\PP^1_k$ with $P\neq\infty$.
+Since $k(P)/k$ is purely inseparable of degree $q$, a uniformizer is $t = u^q-c$ for some $c\in k$.
+By Lemmas~\ref{lem:base}\,(2), (4)--(5) and~\ref{lem:ab-properties}\,(3), the minimal regular model $Y = X_{(P)}\otimes_{R_P}R$ satisfies $a(Y) = 0$, and the multiplicities of the components of its closed fibre $X_P$ have greatest common divisor one.
+The Jacobian has split multiplicative reduction of type $\mathrm I_n$ over $R$, where $n = v_P(\Delta_P)$, since completion preserves the minimal discriminant valuation and $k(P)$ is separably closed.
+By Lemma~\ref{lem:trivial-torsor}, the generic fibre has a rational point, so $Y$ is the minimal regular model of the Jacobian.
 
-\smallskip
-\emph{Step 1: a rational point over $\widehat K_P$.}
-Let $R = \widehat R_P$.
-By Lemma~\ref{lem:base}\,(2), $Y = X_{(P)}\otimes_{R_P}R$ is the minimal regular model of $X_{\widehat K_P}$ over $R$, with closed fibre $Y_s = X_P$.
-By Lemma~\ref{lem:base}\,(4) and Lemma~\ref{lem:ab-properties}\,(3), $a(Y) = 0$, and by Lemma~\ref{lem:base}\,(5) the multiplicities of the components of $Y_s$ have greatest common divisor one.
-The Jacobian $J_K\otimes_K\widehat K_P$ of $X_{\widehat K_P}$ still has multiplicative reduction over $R$, since the minimality criterion $v(c_4)<4$ or $v(c_6)<6$ of Section~\ref{subsec:weierstrass} is unchanged by completion.
-Since $k$ is separably closed, so is $k(P)$, and thus this reduction is split multiplicative of type $\mathrm I_n$ with $n = v_P(\Delta_P)$ by Section~\ref{subsec:weierstrass}.
-Hence Lemma~\ref{lem:trivial-torsor}\,(2) applies to $Y$, and $X_{\widehat K_P}$ has a rational point.
+For $n\geq 2$ the same lemma shows that the only singularities of $X_P$ are split $k(P)$-rational nodes.
+For $n = 1$, the reduced Weierstrass cubic is nodal by Section~\ref{subsec:weierstrass}.
+In a short minimal equation $y^2 = x^3+ax+b$, the double root of the reduced cubic polynomial is $k(P)$-rational, since the polynomial and its derivative have a linear greatest common divisor.
+Lift this root to $R$ and translate it to zero.
+The equation becomes $y^2 = x^3+a_2x^2+a_4x+a_6$ with $a_2$ a unit and $a_4,a_6\in tR$.
+Since $\Delta\equiv-64a_2^3a_6\pmod{t^2}$ and $v(\Delta) = 1$, we have $v(a_6) = 1$, so the total space is regular at the node.
+The model is smooth over $R$ elsewhere and minimal since the closed fibre is irreducible, so it is isomorphic to $Y$.
+The node is split since $k(P)$ is separably closed and $p>2$.
 
-\smallskip
-\emph{Step 2: the fibre $X_P$ and its singular points.}
-Suppose first $n\geq 2$.
-By Lemma~\ref{lem:trivial-torsor}\,(2), $Y_s = X_P$ is a cycle of $n$ reduced components isomorphic to $\PP^1_{k(P)}$, and every intersection point of two components is $k(P)$-rational, with the two components meeting transversally there.
-Every other point of $X_P$ lies on exactly one component, where $X_P$ is smooth over $k(P)$, so the singular points of $X_P$ are the intersection points of components, and they are $k(P)$-rational.
-At such a point $z$, let $Y_1$ and $Y_2$ be local equations of the two components through $z$.
-Since these components meet transversally at $z$, the maximal ideal of $\O_{X,z}$ is $(Y_1,Y_2)$, and since $X_P$ is reduced, $t_P = \lambda Y_1Y_2$ with $\lambda\in\O_{X,z}^*$.
-
-Suppose $n = 1$.
-Since $X_{\widehat K_P}$ has a rational point, the curve $X_{\widehat K_P}$ is isomorphic to its Jacobian, so by uniqueness of minimal regular models, $Y$ is isomorphic to the minimal regular model of the Jacobian.
-Choose a minimal Weierstrass equation $y^2 = x^3-\tfrac{1}{48}c_4x-\tfrac{1}{864}c_6$ over $R$.
-Here $v(c_4) = 0$ and $v(\Delta) = n = 1$, so $v(c_6) = 0$ because $1728\Delta = c_4^3-c_6^2$.
-Replacing $x$ by $x-c_6/(12c_4)$ gives $y^2 = x^3+a_2x^2+a_4x+a_6$ with
-\[
-  a_2 = -\frac{c_6}{4c_4},\qquad a_4 = -\frac{36\Delta}{c_4^2},\qquad a_6 = \frac{c_6\Delta}{c_4^3},
-\]
-so $v(a_2) = 0$ and $v(a_4) = v(a_6) = 1$; thus the reduced cubic is $y^2 = x^2(x+\bar a_2)$ with $\bar a_2\neq 0$, whose unique singular point is the node $x = y = 0$.
-As the equation is congruent to $-a_6$ modulo the square of the maximal ideal $(t_P,x,y)$ of $R[x,y]$ at the node and $v(a_6) = 1$, the equation does not lie in this square, so the Weierstrass model is regular at the node; it is regular elsewhere because its closed fibre is smooth there.
-The closed fibre of the Weierstrass model is irreducible and not a $(-1)$-curve, so the Weierstrass model is the minimal regular model $Y$.
-The closed fibre $X_P = Y_s$ is a nodal cubic, smooth over $k(P)$ away from the node $z$, which is $k(P)$-rational.
-Since $2$ is invertible and the residue of $a_2$ is a nonzero square in the separably closed field $k(P)$, Hensel's lemma gives $\gamma\in R[[x,y]]$ with $\gamma^2 = a_2+x$.
-The elements $Y_1 = y-\gamma x$ and $Y_2 = y+\gamma x$ satisfy $(Y_1,Y_2) = (x,y)$ and $Y_1Y_2 = y^2-x^2(a_2+x)$.
-Writing $a_4 = t_Pa_4'$ and $a_6 = t_Pa_6'$ with $a_4',a_6'\in R^*$, the equation becomes $Y_1Y_2 = t_P(a_4'x+a_6')$, so $t_P = \lambda Y_1Y_2$ with the unit $\lambda = (a_4'x+a_6')^{-1}$.
-
-In both cases, $f$ is flat and $B\cong\PP^1_k$ by Lemma~\ref{lem:base}\,(1), so $X$ is smooth over $k$ at every point of $X_P$ other than the singular points, where $X_P$ is smooth over $k(P)$.
-At a singular point $z$ of $X_P$ we have $\kappa(z) = k(P)$, and the maximal ideal of $\widehat\O_{X,z}$ is generated by $Y_1$ and $Y_2$, and $t_P = \lambda Y_1Y_2$ for a unit $\lambda$.
-The local $R$-algebra map $R[[Y_1,Y_2]]\to\widehat\O_{X,z}$ is surjective, because it is surjective on residue fields and on cotangent spaces.
-The kernel of this map is a height-one prime of the factorial ring $R[[Y_1,Y_2]]$ containing $t_P-\tilde\lambda Y_1Y_2$, for a lift $\tilde\lambda$ of $\lambda$; since this element is a regular parameter, it generates the kernel.
-Hence
+At any such node $z$, let $A = \widehat\O_{X,z}$ with maximal ideal $\mathfrak m$.
+As $A$ is regular of dimension two and $A/(t)$ is a split node, the initial form of $t$ is a product of two independent linear forms.
+Lift them to parameters $U,V$.
+If $t-UV\in\mathfrak m^j$ for $j\geq 3$, write the error as $U b+V a$ with $a,b\in\mathfrak m^{j-1}$.
+Replacing $U,V$ by $U+a,V+b$ leaves the error $-ab\in\mathfrak m^{j+1}$.
+Completeness thus gives $t = UV$ and
 \begin{equation}\label{eq:node}
-  \widehat\O_{X,z}\cong R[[Y_1,Y_2]]/(t_P-\tilde\lambda Y_1Y_2).
+  A\cong R[[U,V]]/(UV-t),
 \end{equation}
-
-\smallskip
-\emph{Step 3: base change to $\overline k$.}
-Let $k' = k(\alpha)$ with $\alpha^q = c$ and put $s = u-\alpha$.
-The scheme $B_{k'}$ has a unique point over $P$, namely $s = 0$, and $\widehat R_P\otimes_kk' = k'[[s]]$ with $t_P = s^q$.
-Tensoring \eqref{eq:node} with $k'$ gives the completed local ring of $X_{k'}$ at the unique point over $z$:
-\[
-  k'[[s]][[Y_1,Y_2]]/(s^q-\tilde\lambda Y_1Y_2)\cong k'[[s,Y_1,Y_2]]/(Y_1Y_2-s^q),
-\]
-where we replaced $Y_1$ by $\tilde\lambda Y_1$.
-Completing after base change to $\overline k$ gives the asserted isomorphism.
-The ring $\overline k[[s,Y_1,Y_2]]/(Y_1Y_2-s^q)$ is a two-dimensional hypersurface with an isolated singular point, hence normal by Serre's criterion, so $X_{\bar k}$ is normal at $\bar z$.
-At the other points over $X_P$, the scheme $X_{\bar k}$ is smooth over $\overline k$ by Step~2, hence normal.
-Finally, if $q = 1$, then every singular point $z$ of $X_P$ has $\kappa(z) = k$, so the regular surface $X$ is smooth over $k$ at $z$ \cite[Tag~\stackstag{00TV}]{Stacks}; together with Step~2, $X$ is smooth over $k$ along $X_P$.
+since the natural map is surjective on residue fields and cotangent spaces and both rings are regular of dimension two.
+Put $k' = k(c^{1/q})$ and $s = u-c^{1/q}$.
+Since $k'/k$ is finite and purely inseparable, completion at the unique point over $P$ gives $R\otimes_k k' = k'[[s]]$ with $t = s^q$.
+Tensoring \eqref{eq:node} with $k'$ and completing after extension to $\bar k$ gives the asserted equation.
+It is regular for $q = 1$ and otherwise an isolated hypersurface singularity, hence normal by Serre's criterion.
+Away from the nodes the fibre is smooth over $k(P)$, so flatness and smoothness of $B$ give smoothness of $X$ there.
 \end{proof}
 
 
-\subsection{Additive reduction: tame base change}
-Let $P\in B(k)$, let $U\subseteq B$ be an affine open neighbourhood of $P$ and $t\in\O(U)$ with divisor $P$ on $U$, and write $R = R_P$ and $Y = X_{(P)}$.
-For an integer $d\geq 1$ prime to $p$ put
+\subsection[Tame base change for additive reduction]{Tame base change for additive reduction}
+When $J_K$ has additive reduction, we choose a tame cyclic base change over which it acquires good or multiplicative reduction.
+To apply the smoothness criteria after base change, we bound the invariant $b$ of the new minimal regular model of the genus-one curve and show that the multiplicities of its closed fibre still have greatest common divisor one.
+
+Let $P\in B(k)$ and write $R_P = \O_{B,P}$ for the local ring of $B$ at $P$.
+Choose an affine open neighbourhood $U\subseteq B$ of $P$ and a function $t\in\O(U)$ with divisor $P$ on $U$, and write $Y = X_{(P)}$.
+For $d\geq 1$ prime to $p$, consider the tame cyclic cover $B_d\to U$ given by
 \[
-  B_d = \Spec\O(U)[s]/(s^d-t),\qquad R_d = \O_{B_d,P_d} = R[s]/(s^d-t),\qquad K_d = k(B_d),
+  B_d = \Spec\O(U)[s]/(s^d-t).
 \]
-where $P_d$ is the unique point of $B_d$ over $P$.
+Let $P_d$ be the unique point of $B_d$ over $P$, and put
+\[
+  R_d = \O_{B_d,P_d} = R_P[s]/(s^d-t),
+  \qquad
+  K_{d}=\Frac(R_{d})
+\]
 The curve $B_d$ is smooth and geometrically integral over $k$ and finite over $U$, the point $P_d$ is $k$-rational, and $R_d$ is a discrete valuation ring with uniformizer $s$.
 The group $G = \mu_d(k)$, of order $d$, acts on $B_d$ over $U$ by $s\mapsto\zeta s$, and $K_d$ is a cyclic extension of $K$ with group $G$.
 
 Let $Y_d$ be the minimal regular model of $X_K\otimes_KK_d$ over $R_d$.
-For $g\in G$, the twist of $Y_d$ by the automorphism $g$ of $\Spec R_d$ is again a minimal regular model of $X_K\otimes_KK_d$, since $X_K\otimes_KK_d$ is defined over $K$.
-Since a birational map between minimal regular models of a curve of genus one is an isomorphism \cite[Definition~9.3.12 and Corollary~9.3.24]{Liu02}, the action of $G$ on $X_K\otimes_KK_d$ through $K_d$ extends to an action on $Y_d$ over its action on $R_d$.
+Each $g\in G$ acts on the generic fibre through its action on $K_d$.
+Since pullback along $g\colon\Spec R_d\to\Spec R_d$ preserves minimality, the induced isomorphism on generic fibres extends uniquely to an automorphism of $Y_d$ over $g$ \cite[Definition~9.3.12 and Corollary~9.3.24]{Liu02}.
+By uniqueness, these automorphisms satisfy the group law and hence define a $G$-action on $Y_d$.
 
 Let $\mathcal Z$ be the normalization of $f^{-1}(U)\times_UB_d$, and let $\widetilde{\mathcal Z}\to\mathcal Z$ be a resolution of singularities; it is projective over the affine curve $B_d$ \cite[Tag~\stackstag{0C5P}]{Stacks}.
 Contracting successively the $(-1)$-curves in the fibre over $P_d$ gives a regular surface $\mathcal Y_d$, proper and flat over $B_d$, whose localization at $P_d$ is minimal and hence isomorphic to $Y_d$.
 The surface $\mathcal Y_d$ is geometrically integral over $k$: its base change to $\overline k$ is flat over the integral curve $(B_d)_{\bar k}$, with generic fibre $X_K\otimes_K\overline k(B_d)$, which is integral because $X_K$ is geometrically integral.
+
+In the diagram below, the left column is obtained from the middle column by localization at $P_d$, and the dashed arrows are the birational maps induced by the identity on the generic fibre.
+\[
+  \begin{tikzcd}[row sep=large, column sep=large]
+    Y_d \arrow[r] \arrow[d, dashed] &
+      \mathcal Y_d \arrow[d, dashed] & {} \\
+    Y\times_{\Spec R_P}\Spec R_d \arrow[r] \arrow[d] &
+      f^{-1}(U)\times_U B_d \arrow[r] \arrow[d] &
+      f^{-1}(U) \arrow[d, "f"] \\
+    \Spec R_d \arrow[r] & B_d \arrow[r, "t=s^d"'] & U
+  \end{tikzcd}
+\]
 
 \begin{lemma}\label{lem:weierstrass}
 Let $R$ be a discrete valuation ring with $6\in R^*$ and uniformizer $\pi$, and let $J$ be an elliptic curve over $\Frac(R)$ with additive reduction.
@@ -311,7 +305,8 @@ Then exactly one of the following holds.
 If $\delta\geq 12$, then $v(c_4)\geq 4$ and $2v(c_6) = v(c_4^3-1728\Delta)\geq 12$, contradicting minimality; so $0<\delta<12$.
 If $3v(c_4)>\delta$, then $2v(c_6) = \delta$, so $\delta$ is even; otherwise $3v(c_4) = \delta$.
 This gives the list.
-Put $u = s^{d\delta/12}\in R'$; the exponent is an integer by the choice of $d$.
+Over $R'$, the discriminant has valuation $d\delta$.
+To obtain a unit discriminant, we choose the least $d\geq 1$ for which $12\mid d\delta$, namely $d = 12/\gcd(12,\delta)$, and rescale the short Weierstrass equation by $u = s^{d\delta/12}$.
 With $v' = v_{R'}$, so that $v' = dv$ on $\Frac(R)$, we have $v'(u^{-4}c_4)\geq d\delta/3-d\delta/3 = 0$, $v'(u^{-6}c_6)\geq d\delta/2-d\delta/2 = 0$ and $v'(u^{-12}\Delta) = 0$, using $2v(c_6)\geq\delta$.
 Hence the rescaled equation, given by $x = u^2x'$ and $y = u^3y'$, has coefficients in $R'$ and unit discriminant, so $J$ has good reduction over $R'$.
 Its invariant differential is $u$ times that of the original equation, and both generate the respective modules $H^0(\omega)$ by Section~\ref{subsec:weierstrass}, as both equations are minimal.
@@ -330,143 +325,158 @@ If $R$ is excellent and the multiplicities of the components of $Y_s$ have great
 \end{lemma}
 
 \begin{proof}
-Let $\Gamma$ be a component of $Y_s$ of multiplicity $r$, and let $A = \O_{Y,\Gamma}$, with uniformizer $\varpi$, so that $t = \varpi^rw$ with $w\in A^*$.
-Put $g = \gcd(r,d)$, $r = gr'$ and $d = gd'$.
-In the function field $K(Y)\otimes_{K_R}\Frac(R')$, which is a field because $X_{K_R}$ is geometrically integral, the element $\varepsilon = s^{d'}\varpi^{-r'}$ satisfies $\varepsilon^g = w$.
-The extension generated by $\varepsilon$ is unramified over $A$, because $g$ is prime to $p$ and $w$ is a unit.
-Over it, $s^{d'} = \varepsilon\varpi^{r'}$ with $\gcd(d',r') = 1$, so every valuation $\nu$ extending the valuation of $A$ has ramification index $d'$ and satisfies $\nu(s) = r\nu(\varpi)/d = r/g$.
-Let $N$ be the normalization of $Y\otimes_RR'$, which is finite since $R$ is excellent.
-Its closed fibre is the divisor of $s$, so every component of $N_s$ over $\Gamma$ has multiplicity $r/\gcd(r,d)$.
-If a prime number $\ell$ divided all these multiplicities, it would divide every $r$, which is impossible.
+Let $m$ be the greatest common divisor of the multiplicities of the closed fibre of $Y'$.
+Since $Y'$ is regular, $\div_{Y'}(s)$ is $m$ times a Cartier divisor.
+For each component $\Gamma$ of the closed fibre of $Y$, let $v$ be its normalized valuation.
+Every normalized valuation $w$ of $K(Y')$ above $v$ has a centre on $Y'$ by properness.
+A local equation of the Cartier divisor at this centre gives $m\mid w(s)$.
 
-Let $\widetilde N\to N$ be a resolution of singularities.
-The strict transforms of the components of $N_s$ keep their multiplicities, so the multiplicities of $\widetilde N_s$ have greatest common divisor one.
-The morphism $\widetilde N\to Y'$ provided by minimality is a sequence of blowups in closed points \cite[Tag~\stackstag{0C5R}]{Stacks}.
-If $Z_1\to Z_2$ is the blowup of a closed point $z$ of a regular surface over $R'$, then the exceptional curve has multiplicity $\sum_i r_i\operatorname{mult}_z(\Gamma_i)$, where the $\Gamma_i$ are the components of the closed fibre of $Z_2$ with multiplicities $r_i$; hence $Z_1$ and $Z_2$ have the same greatest common divisor.
-Therefore the greatest common divisor for $Y'$ is one.
+By geometric integrality of the generic fibre, $K(Y') = K(Y)(s)$ has degree $d$ over $K(Y)$, so the norm of $s$ is $(-1)^{d+1}t$.
+Writing $f_w$ for the residue degrees, we obtain
+\[
+  v(t) = v\bigl(\operatorname{N}_{K(Y')/K(Y)}(s)\bigr)
+       = \sum_{w\mid v} f_w w(s).
+\]
+Indeed, the integral closure of $\O_v$ in $K(Y')$ is finite free over $\O_v$ by excellence and torsion freeness.
+The length of its quotient by $s$ is the valuation of the determinant of multiplication by $s$, while localization at its maximal ideals gives the sum on the right.
+Thus $m$ divides the multiplicity $v(t)$ of every $\Gamma$, so $m = 1$.
 \end{proof}
 
 \begin{lemma}\label{lem:hodge-bound}
-In the setting above, let $\eta_X$ and $\eta_J$ be generators of $H^0(\omega)$ of $Y$ and of the minimal regular model of $J_K$ over $R$, and let $\eta_{Y_d}$ and $\eta_{J_d}$ be those of $Y_d$ and of the minimal regular model of $J_K\otimes_KK_d$ over $R_d$.
-Write $\eta_{Y_d} = s^{w_X}\eta_X$ and $\eta_{J_d} = s^{w_J}\eta_J$ up to units.
-Then $w_X\geq 0$ and
+Let $R\subseteq R'$ be a finite extension of excellent discrete valuation rings of ramification index $e$, and let $s$ be a uniformizer of $R'$.
+Let $X$ be a smooth projective geometrically integral genus-one curve over $\Frac(R)$ with Jacobian $J$.
+For $C=X,J$, let $\eta_C$ and $\eta_{C'}$ generate $H^0(\omega)$ on the minimal regular models over $R$ and $R'$ before and after base change, and write $\eta_{C'} = s^{w_C}\eta_C$ up to a unit.
+If $Y$ and $Y'$ denote the two models of $X$, then $w_X,w_J\geq 0$ and
 \[
-  b(Y_d) = d\,b_P-w_X+w_J.
+  b(Y') = e\,b(Y)-w_X+w_J.
 \]
 \end{lemma}
 
 \begin{proof}
-By \eqref{eq:hodge}, $\eta_J = t^{b_P}\eta_X = s^{db_P}\eta_X$, and hence $\eta_{J_d} = s^{db_P-w_X+w_J}\eta_{Y_d}$ up to units.
-Comparing with \eqref{eq:hodge} for $Y_d$ gives the formula.
+A uniformizer of $R$ has valuation $e$ in $R'$, so \eqref{eq:hodge} for $Y$ and $Y'$ gives $b(Y')+w_X = e\,b(Y)+w_J$.
 
-The scheme $M = Y\otimes_RR_d$ is flat over $R_d$ with integral generic fibre, hence integral, and it is Gorenstein with $\omega_{M/R_d}$ generated by $\eta_X$.
-Let $Z\to M$ be a resolution of singularities of the normalization of $M$; it is an isomorphism over the points of codimension one of the normalization.
-At a point $\xi$ of codimension one of $M$, the semilocal ring $\widetilde A$ of $Z$ over $\xi$ is the normalization of $A = \O_{M,\xi}$, and $\omega_{\widetilde A} = \Hom_A(\widetilde A,\omega_A)$ embeds into $\omega_A$ by evaluation at $1$.
-Since $M$ satisfies $S_2$ and $\omega_{M/R_d}$ is invertible, a rational section of $\omega_{M/R_d}$ is regular if it is regular at all points of codimension one.
-Hence $H^0(Z,\omega_{Z/R_d})\subseteq H^0(M,\omega_{M/R_d}) = R_d\eta_X$.
-The morphism $Z\to Y_d$ given by minimality is a sequence of blowups in closed points \cite[Tag~\stackstag{0C5R}]{Stacks}.
-The canonical bundle formula for these blowups gives $H^0(Y_d,\omega_{Y_d/R_d})\subseteq H^0(Z,\omega_{Z/R_d})\subseteq R_d\eta_X$, that is, $w_X\geq 0$.
+For either curve $C$, let $M$ be the base change to $R'$ of its minimal regular model over $R$, and let $V$ be its minimal regular model over $R'$.
+Resolve the normalization of $M$ to obtain a regular proper model $Z\to M$ dominating $V$ by minimality.
+The morphism $Z\to V$ is a sequence of point blowups \cite[Tag~\stackstag{0C5R}]{Stacks}, so the blowup formula for the canonical divisor gives $H^0(V,\omega_{V/R'})\subseteq H^0(Z,\omega_{Z/R'})$.
+Both $M$ and $Z$ are proper flat families of Gorenstein curves over $R'$, since regular models over a discrete valuation ring have Gorenstein fibres and this property is preserved by base change.
+By relative duality, the dual of pullback $H^1(M,\O_M)\to H^1(Z,\O_Z)$ gives a map $H^0(Z,\omega_{Z/R'})\to H^0(M,\omega_{M/R'})$ which is the identity on the common generic fibre \cite[Tag~\stackstag{0E6N}]{Stacks}.
+Thus both maps are inclusions of lattices, and flat base change gives $H^0(M,\omega_{M/R'})=R'\eta_C$.
+It follows that $\eta_{C'}\in R'\eta_C$, so $w_C\geq 0$.
 \end{proof}
 
 
 
-\subsection{Additive reduction: descent of smoothness}
+\subsection[Descent of smoothness]{Descent of smoothness}
 
 \begin{lemma}\label{lem:descent}
-In the setting of the tame base change, assume that $Y_d$ is smooth over $k$ at every point of its closed fibre.
-Then $X$ is smooth over $k$ at every point of $X_P$.
+Let $B$ be a smooth integral curve over a separably closed field $k$ of characteristic $p>0$, let $P\in B(k)$, and let $X\to B$ be a regular proper model of a smooth projective genus-one curve $X_K$ over $K=k(B)$, minimal over $R_P=\O_{B,P}$.
+Near $P$, form the cyclic cover $B_d\to B$ given by $s^d=t$, where $t$ is a uniformizer at $P$ and $d\geq 1$ is prime to $p$.
+Let $\mathcal Y_d\to B_d$ be a regular proper model of the base-changed curve, minimal over the point $P_d$ above $P$.
+If $\mathcal Y_d$ is smooth over $k$ along its fibre over $P_d$, then $X$ is smooth over $k$ along $X_P$.
 \end{lemma}
 
 \begin{proof}
-\emph{Step 1: the quotient.}
-The scheme $Y_d$ is projective over $R_d$ \cite[Tag~\stackstag{0C5P}]{Stacks}, so the quotient $W = Y_d/G$ exists \cite[Exp.~V, Proposition~1.8]{SGA1}.
-It is a normal surface, proper over $R$, with generic fibre $(X_K\otimes_KK_d)/G = X_K$, and $Y_d\to W$ is finite.
-Since $\lvert G\rvert$ is invertible, formation of invariants commutes with flat base change; in particular $W_{k'} = (Y_d)_{k'}/G$ for every field extension $k'/k$.
-Let $y$ be a closed point of the closed fibre of $Y_d$, with stabilizer $H\subseteq G$ and image $w\in W$.
-Then $\widehat\O_{W,w} = (\widehat\O_{Y_d,y})^H$, since $G$ permutes the points over $w$ transitively.
+\emph{The quotient.}
+By uniqueness of the minimal regular model, the action of $G = \mu_d(k)$ through $k(B_d)/K$ extends to the localization of $\mathcal Y_d$ over $\O_{B_d,P_d}$.
+After shrinking $B$ about $P$, these finitely many automorphisms and their group law extend to $\mathcal Y_d$ by finite presentation.
+We may take $B$ affine.
+Since $\mathcal Y_d$ is projective over $B_d$ \cite[Tag~\stackstag{0C5P}]{Stacks}, the quotient $W = \mathcal Y_d/G$ exists \cite[Exp.~V, Proposition~1.8]{SGA1}.
+It is a normal surface proper over $B$ with generic fibre $X_K$.
 
-\emph{Step 2: local structure.}
-Let $k'$ be a finite purely inseparable extension of $k$ containing a copy of $\kappa(y)$, and let $y'$ and $w'$ be the points over $y$ and $w$.
-Then $\kappa(y') = k'$, and $\O_{(Y_d)_{k'},y'}$ is regular because $Y_d$ is geometrically regular at $y$.
-Hence $\widehat\O_{(Y_d)_{k'},y'}\cong k'[[y_1,y_2]]$.
-The cyclic group $H$ has order prime to $p$, and $k$ contains the $\lvert H\rvert$-th roots of unity, so $H$ acts on $\mathfrak m/\mathfrak m^2$ through two characters $\chi_1,\chi_2$.
-Applying the projectors $\lvert H\rvert^{-1}\sum_{h\in H}\chi_i(h)^{-1}h$ to lifts of an eigenbasis, we may choose $y_1,y_2$ to be eigenvectors with characters $\chi_1,\chi_2$.
-The group $H$ acts faithfully on $k'[[y_1,y_2]]$, because it acts faithfully on the function field, so $(\chi_1,\chi_2)$ is injective.
-We say that $w$ is of the \emph{first kind} if $\chi_1$ or $\chi_2$ is trivial, and of the \emph{second kind} otherwise.
-If $\chi_2$ is trivial, then $\chi_1$ is injective, and $\widehat\O_{W_{k'},w'} = k'[[y_1^{\lvert H\rvert},y_2]]$ is regular; similarly if $\chi_1$ is trivial.
-So if $w$ is of the first kind, since this holds for all sufficiently large $k'$ and regularity descends along flat local homomorphisms \cite[Tag~\stackstag{00OF}]{Stacks}, $W$ is geometrically regular at $w$.
+Let $y$ be a closed point over $P_d$ with stabilizer $H\subseteq G$ and image $w\in W$.
+Write $\bar y,\bar w$ for the unique points above them over $\bar k$.
+Invariants commute with flat base change, and $G$ acts transitively on the points over $w$.
+Thus completion of the finite quotient gives
+\[
+  \widehat\O_{W_{\bar k},\bar w}
+  \cong \bigl(\widehat\O_{(\mathcal Y_d)_{\bar k},\bar y}\bigr)^H
+  \cong \bar k[[u,v]]^H.
+\]
+Here smoothness gives the power series ring, and the cyclic group $H$ acts diagonally in suitable parameters.
+Indeed, for each character $\chi$ we can lift a cotangent eigenvector to an eigenfunction by applying the projector $\lvert H\rvert^{-1}\sum_{h\in H}\chi(h)^{-1}h^*$ to any lift.
+If one character is trivial, say that of $v$, the invariant ring is $\bar k[[u^a,v]]$, where $a$ is the order of the other character.
+Then $W$ is smooth at $w$.
 
-Suppose now that $w$ is of the second kind, and let $h_0$ generate the cyclic group $H$.
-Let $\mathcal F\subseteq Y_d$ be the fixed-point scheme of $H$, defined near $y$ by the ideal generated by all $h^*a-a$.
-Its formation commutes with base change, and near $y'$ the ideal of $\mathcal F_{k'}$ contains $(\chi_1(h_0)-1)y_1$ and $(\chi_2(h_0)-1)y_2$ and is contained in $(y_1,y_2)$.
-So $\O_{\mathcal F,y}\otimes_kk' = k'$, hence $\O_{\mathcal F,y} = k$ and $\kappa(y) = k$.
-Then $\widehat\O_{Y_d,y}\cong k[[y_1,y_2]]$, and applying the projectors in $\O_{Y_d,y}$ we find eigenvectors $y_1,y_2\in\O_{Y_d,y}$ forming a regular system of parameters.
-Let $\mathcal U = \Spec k[Y_1,Y_2]^H$, where $H$ acts on $Y_i$ through $\chi_i$; it is the affine toric surface over $k$ attached to the positive quadrant and the lattice generated by $\ZZ^2$ and the weights of $H$.
-The invariant monomials in $y_1,y_2$ lie in $\O_{Y_d,y}^H = \O_{W,w}$, and they define a morphism $\psi\from V\to\mathcal U$ from an open neighbourhood $V$ of $w$, with $\psi(w)$ the torus-fixed point $0$.
-On completions, $\psi$ induces the isomorphism $k[[Y_1,Y_2]]^H\to k[[y_1,y_2]]^H$.
-Hence $\O_{\mathcal U,0}\to\O_{W,w}$ is flat, because $\widehat\O_{W,w}$ is faithfully flat over $\O_{W,w}$ and flat over $\O_{\mathcal U,0}$, and $\mathfrak m_0\O_{W,w} = \mathfrak m_w$; also $\kappa(w) = \kappa(0) = k$.
-The fibre $\psi^{-1}(0)$ has local ring $\O_{W,w}/\mathfrak m_0\O_{W,w} = \kappa(w)$ at $w$, so $w$ is an isolated point of it; after shrinking $V$, it is the only point of $V$ over $0$.
-The points $w$ of this second kind are isolated points of fixed-point schemes of subgroups of $G$, hence there are finitely many of them.
+\emph{Resolving the quotient.}
+If both characters are nontrivial, the fixed scheme of $H$ at $\bar y$ has ideal $(u,v)$, by applying a generator of $H$ to the parameters.
+Formation of the fixed scheme commutes with base change, so its local ring at $y$ becomes $\bar k$ after tensoring with $\bar k$.
+Thus $y$ is an isolated reduced fixed point with $\kappa(y) = k$.
+There are only finitely many such points as $H$ varies.
 
-\emph{Step 3: a smooth model.}
-Let $\rho\from\widetilde{\mathcal U}\to\mathcal U$ be the toric resolution \cite[Section~2.6]{Ful93}; the construction is defined over any field.
-It is proper and birational, it is an isomorphism over $\mathcal U\setminus\{0\}$, and the surface $\widetilde{\mathcal U}$ is covered by affine planes over $k$; in particular $\widetilde{\mathcal U}$ is smooth over $k$.
-Put $\widetilde V = V\times_{\mathcal U}\widetilde{\mathcal U}$.
-Then $\widetilde V\to V$ is proper and birational and an isomorphism over $V\setminus\{w\}$.
-Let $\tilde v\in\widetilde V$ lie over $w$, with image $\tilde u\in\widetilde{\mathcal U}$.
-The homomorphism $\O_{\widetilde{\mathcal U},\tilde u}\to\O_{\widetilde V,\tilde v}$ is flat, with closed fibre a localization of $\O_{W,w}\otimes_{\O_{\mathcal U,0}}\kappa(\tilde u) = \kappa(\tilde u)$, a field.
-The same holds after base change to every finite purely inseparable extension $k'/k$.
-Since $\widetilde{\mathcal U}$ is smooth over $k$, \cite[Tags~\stackstag{031E} and \stackstag{038U}]{Stacks} show that $\widetilde V$ is geometrically regular at $\tilde v$.
-Performing this construction at each of the finitely many points $w$ of the second kind in Step~2 and gluing with the complement, we obtain a regular surface $\widetilde W$, proper over $R$ with generic fibre $X_K$, which is geometrically regular at every point of its closed fibre.
+At each such $y$, the same projectors over $k$ give eigenparameters on an $H$-stable affine neighbourhood $U$ of $y$ and an equivariant \'etale map to $\AA^2_k$ near $y$.
+The characters take values in the algebraic closure $k_0$ of $\FF_p$ in $k$.
+Put $T = \Spec k_0[u,v]^H$ for this diagonal action.
+The maps
+\[
+  W\longleftarrow U/H\longrightarrow T_k
+\]
+both induce isomorphisms on completed local rings at the image of $y$, since all three completions identify with $k[[u,v]]^H$.
+Hence both maps are \'etale there by faithful flatness of completion and \cite[Tag~\stackstag{02GU}]{Stacks}.
+Shrinking $U/H$, we obtain a common \'etale neighbourhood in which the fibres over $w$ and the origin are the same single $k$-point.
 
-\emph{Step 4: contraction to $Y$.}
-By minimality there is a morphism $\widetilde W\to Y$, and it is a sequence of blowups in closed points \cite[Tag~\stackstag{0C5R}]{Stacks}: $\widetilde W = Z_0\to Z_1\to\dots\to Z_n = Y$.
-Suppose that $Z_i$ is geometrically regular at every point of its closed fibre, and let $Z_i\to Z_{i+1}$ be the blowup of the closed point $z$, with exceptional curve $E\cong\PP^1_{\kappa(z)}$ and $q = [\kappa(z):k]$.
-Then $(E^2)_k = -q$.
-Let $k'\supseteq\kappa(z)$ be a finite purely inseparable extension of $k$.
-The surface $(Z_i)_{k'}$ is regular along $E_{k'}$, and $E_{k'} = qE'$ as Cartier divisors, where $E' = (E_{k'})_{\rm red}$, because $\kappa(z)\otimes_kk'$ is local of length $q$ with residue field $k'$.
-Intersection numbers are preserved by the flat base change to $k'$, and $R\otimes_kk'$ is a discrete valuation ring because $P$ is $k$-rational; so $-q = (E^2)_k = ((E_{k'})^2)_{k'} = q^2(E'^2)_{k'}$ with $(E'^2)_{k'}\in\ZZ$.
-Hence $q = 1$ and $\kappa(z) = k$.
-Since $\kappa(z) = k$, the surface $Z_{i+1}$ is geometrically regular at $z$ \cite[Tag~\stackstag{031E}]{Stacks}, and it is so at the other points of its closed fibre because $Z_{i+1}\setminus\{z\}\cong Z_i\setminus E$.
-By induction, $Y = X_{(P)}$ is geometrically regular along its closed fibre, that is, $X$ is smooth over $k$ along $X_P$.
+Resolve $T$ over the origin by normalized blowups at closed points \cite[Tag~\stackstag{0BGP}]{Stacks}.
+Since $k_0$ is algebraically closed, all centres are rational and the resolution is smooth.
+The sequence remains a sequence of normalized blowups over $k$ since normal varieties over $k_0$ are geometrically normal.
+We can perform the same normalized blowups on $W$ over $w$.
+Indeed, the common neighbourhood identifies the fibres over the two marked points, and normalized blowups commute with \'etale base change \cite[Tags~\stackstag{0805} and~\stackstag{03GV}]{Stacks}.
+Thus after each blowup the fibres are again identified, determining the next centre on $W$.
+Smoothness along the final fibre follows \'etale locally from the resolution of $T_k$.
+Doing this at all such $w$ gives a proper model $\widetilde W$ smooth over $k$ along the fibre over $P$.
+
+\emph{Contraction to the minimal model.}
+Over $R_P$, minimality gives a morphism $\widetilde W_{R_P}\to X_{R_P}$, a sequence of point blowups \cite[Tag~\stackstag{0C5R}]{Stacks}.
+Consider one contraction with source geometrically regular along the closed fibre, centre $z$ and exceptional curve $E\cong\PP^1_{\kappa(z)}$.
+Put $q = [\kappa(z):k]$ and $D = (E_{\bar k})_{\rm red}$.
+Since $\kappa(z)\otimes_k\bar k$ has length $q$, we have $E_{\bar k} = qD$, and $D$ is Cartier by regularity.
+Restricting the exceptional line bundle to $D\cong\PP^1_{\bar k}$ gives
+\[
+  \O_D(qD)\cong\O_{\PP^1_{\bar k}}(-1).
+\]
+Taking degrees forces $q = 1$.
+The regular target is therefore geometrically regular at $z$ \cite[Tag~\stackstag{031E}]{Stacks} and is unchanged elsewhere.
+Induction gives smoothness of $X$ over $k$ along $X_P$.
 \end{proof}
 
-\subsection{Conclusion}
+\subsection[The additive case and the proof of geometric normality]{The additive case and the proof of geometric normality}
 
 \begin{proposition}\label{prop:additive}
-Assume $p\geq 13$, and let $P\in B$ be a closed point at which $J_K$ has additive reduction.
-Then $P$ is $k$-rational and $X$ is smooth over $k$ at every point of $X_P$.
+  Assume $p\geq 11$, and let $P\in B$ be a closed point of additive reduction for $J_K$.
+  If $p\geq 13$, then $P$ is $k$-rational and $X$ is smooth over $k$ along $X_P$.
+  If $p = 11$ and $P$ is $k$-rational, then $X$ is smooth over $k$ along $X_P$ unless $J_K$ has potentially good reduction with
+  \[
+    \delta = v_P(\Delta_P) = 10,\quad d = 6,\quad b_P = 1,\quad w_X = 1,\quad b(Y_6) = 10.
+  \]
 \end{proposition}
 
 \begin{proof}
-The point $P$ is $k$-rational by Lemma~\ref{lem:bad-points}, and $b_P\leq 1$ by Lemma~\ref{lem:comparison}.
-The multiplicities of $X_P$ have greatest common divisor one by Lemma~\ref{lem:base}\,(5), and hence so do those of $Y_d$ for every $d$ prime to $p$, by Lemma~\ref{lem:gcd-tame}.
+  For $p\geq 13$, Lemma~\ref{lem:bad-points} gives $P\in B(k)$.
+  For $p = 11$ we only consider $P\in B(k)$.
+  In both cases $b_P\leq 1$ by Lemma~\ref{lem:comparison}.
+  By Lemma~\ref{lem:base}\,(1)--(2), $B$ is smooth over $k$ and $X_{(P)}$ is minimal over $R_P$.
+  The multiplicities of $X_P$ have greatest common divisor one by Lemma~\ref{lem:base}\,(5), and hence so do those of $Y_d$ for every $d$ prime to $p$, by Lemma~\ref{lem:gcd-tame}.
 
-Suppose that we are in case \textup{(1)} of Lemma~\ref{lem:weierstrass}, and take $d = 12/\gcd(12,\delta)$.
-The Jacobian has good reduction at $P_d$.
-By Lemma~\ref{lem:hodge-bound} and Lemma~\ref{lem:weierstrass}\,\textup{(1)},
-\[
-  0\leq b(Y_d) = d\,b_P-w_X+w_J\leq d+(d-1)\leq 11<p-1.
-\]
-The closed fibre of $Y_d$ has greatest common divisor one, so Corollary~\ref{lem:congruence} gives $b(Y_d) = 0$ and smoothness over $R_d$.
-Since $B_d$ is smooth over $k$, $Y_d$ is smooth over $k$ along its closed fibre, and Lemma~\ref{lem:descent} applies.
+  In case~\textup{(1)} of Lemma~\ref{lem:weierstrass}, put $\delta = v_P(\Delta_P)$ and $d = 12/\gcd(12,\delta)$.
+  The Jacobian acquires good reduction, so the closed fibre of $Y_d$ is irreducible by Subsection~\ref{subsec:good-jacobian-reduction} and reduced by the multiplicity calculation above.
+  Lemmas~\ref{lem:hodge-bound} and~\ref{lem:weierstrass}\,\textup{(1)} give
+  \[
+    0\leq b(Y_d) = d\,b_P-w_X+d\delta/12\leq 2d-1\leq 11.
+  \]
+  If $b(Y_d) = 0$, then $Y_d$ is smooth over $R_d$ by Proposition~\ref{prop:local-hodge-bound}.
+  Since $B_d$ is smooth over $k$, Lemma~\ref{lem:descent} gives smoothness of $X$ along $X_P$.
+  If $b(Y_d)>0$, then $b(Y_d)\leq 11<2(p-1)$, so Proposition~\ref{prop:local-hodge-bound} gives $b(Y_d) = p-1$.
+  Hence $p = 11$ and $b(Y_d) = 10$, forcing $d = 6$ and $b_P = 1$.
+  Now $\delta\in\{2,10\}$ by Lemma~\ref{lem:weierstrass}\,\textup{(1)}, and $10 = 6-w_X+\delta/2$ with $w_X\geq 0$ forces $\delta = 10$ and $w_X = 1$.
 
 Suppose that we are in case \textup{(2)}, and take $d = 2$.
 The Jacobian has split multiplicative reduction of type $\mathrm I_{2n}$ at $P_2$, so $a(Y_2) = b(Y_2)$ by Lemma~\ref{lem:ab-properties}(4).
 By Lemma~\ref{lem:hodge-bound} and Lemma~\ref{lem:weierstrass}(2), $b(Y_2) = 2b_P-w_X+1\leq 3$.
 By Lemma~\ref{lem:ab-properties}\,(3), the minimal regular model $Y_2\otimes_{R_2}\widehat R_2$ has the same closed fibre as $Y_2$, whose multiplicities have greatest common divisor one by the first paragraph, and $a(Y_2\otimes_{R_2}\widehat R_2) = a(Y_2)\leq 3<p-1$.
 Since the residue field $k$ of $\widehat R_2$ is separably closed, Lemma~\ref{lem:trivial-torsor}\,(2) shows that the closed fibre of $Y_2$ is a cycle of $2n$ reduced copies of $\PP^1_k$ meeting transversally in $k$-rational points.
-Every point of this fibre is either a smooth point of the fibre or a $k$-rational point, so $Y_2$ is smooth over $k$ along its closed fibre \cite[Tag~\stackstag{031E}]{Stacks}.
+Every point of this fibre is either a smooth point of the fibre or a $k$-rational point, so the regular surface $\mathcal Y_2$ is smooth over $k$ along its fibre over $P_2$ \cite[Tag~\stackstag{031E}]{Stacks}.
 Lemma~\ref{lem:descent} applies again.
 \end{proof}
 
-\begin{proposition}\label{prop:genus-one}
-Under Assumption~\ref{ass:genus-one}, assume $p\geq 13$.
-Then $X$ is geometrically normal.
-More precisely, $X$ is smooth over $k$ except at the singular points of fibres $X_P$ over closed points $P$ which are not $k$-rational and at which $J_K$ has multiplicative reduction; such points exist only if $p\leq 23$, and at them $X_{\bar k}$ has singularities of type $A_{p-1}$.
-\end{proposition}
-
-\begin{proof}
+\begin{proof}[{Proof of Proposition~\ref{prop:genus-one}}]
 Every closed point $P\in B$ is of good, multiplicative or additive reduction for $J_K$.
 The three cases are treated by Lemma~\ref{lem:good}, Lemma~\ref{lem:multiplicative} together with Lemma~\ref{lem:bad-points}, and Proposition~\ref{prop:additive}.
 Since $X_{\bar k}$ is normal along every fibre, it is normal.

@@ -1,0 +1,313 @@
+% Standalone report template for math-paper-suggest.
+% Copy to the paper directory; never compile against or edit the reviewed source.
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[margin=0.95in]{geometry}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{listings}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{framed}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+
+% Severity & accent colors
+\definecolor{beforebg}{RGB}{253,235,235}
+\definecolor{afterbg}{RGB}{233,247,233}
+\definecolor{beforerule}{RGB}{200,80,80}
+\definecolor{afterrule}{RGB}{70,150,70}
+\definecolor{metagray}{RGB}{90,90,90}
+
+% Structural mode colors
+\definecolor{structrule}{RGB}{40,90,160}     % Slate blue for blueprint / architecture
+\definecolor{diagrule}{RGB}{180,100,30}      % Amber / warm ochre for diagnosis
+\definecolor{proprule}{RGB}{45,135,75}       % Deep green for draft proposal
+
+\newcommand{\Crit}{{\color{beforerule}\textbf{[Critical]}}}
+\newcommand{\Should}{{\color{afterrule}\textbf{[Should]}}}
+\newcommand{\Nit}{{\color{metagray}\textbf{[Nit]}}}
+\newcommand{\Query}{{\color{blue}\textbf{[Query]}}}
+
+\newcounter{sugg}
+\renewcommand{\thesugg}{S\arabic{sugg}}  % IDs match the .patches file
+
+% Mode 1: Exact Edit heading
+\newcommand{\suggestion}[4]{%
+  \par\medskip\needspace{8\baselineskip}\refstepcounter{sugg}%
+  \noindent{\large\textbf{\thesugg.\ #1}}\hfill{\small #3}\\[2pt]
+  {\small\color{metagray}\textsf{#2}\quad\textbar\quad #4}\par\smallskip}
+\newcommand{\why}[1]{%
+  \par\smallskip\noindent\textit{Reason.}\ #1\par\medskip\hrule\par}
+
+% Mode 2: Structural Suggestion heading
+\newcommand{\structsuggestion}[4]{%
+  \par\medskip\needspace{8\baselineskip}\refstepcounter{sugg}%
+  \noindent{\large\textbf{\thesugg.\ #1}}\hfill{\small #3}\\[2pt]
+  {\small\color{metagray}\textsf{#2}\quad\textbar\quad #4}\par\smallskip}
+
+% Mode 1 environments (verbatim listings for patch-level edits)
+\lstdefinestyle{srcbase}{%
+  basicstyle=\ttfamily\footnotesize,
+  breaklines=true,
+  breakatwhitespace=true,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  frame=leftline,
+  framerule=2pt,
+  xleftmargin=1.2em,
+  framexleftmargin=1.2em,
+}
+\lstnewenvironment{before}{%
+  \lstset{style=srcbase,backgroundcolor=\color{beforebg},rulecolor=\color{beforerule}}%
+  \endgraf\noindent{\small\color{beforerule}\textbf{Before}}\endgraf\nopagebreak}{}
+\lstnewenvironment{after}{%
+  \lstset{style=srcbase,backgroundcolor=\color{afterbg},rulecolor=\color{afterrule}}%
+  \endgraf\noindent{\small\color{afterrule}\textbf{After}}\endgraf\nopagebreak}{}
+
+% Mode 2 environments (formatted math/text with left accent rules)
+\newenvironment{diagnosis}{%
+  \def\FrameCommand{{\color{diagrule}\vrule width 2.5pt}\hspace{0.8em}}%
+  \MakeFramed{\advance\hsize-\width \FrameRestore}%
+  \noindent{\small\color{diagrule}\textbf{Diagnosis}}\par\smallskip
+}{%
+  \endMakeFramed
+}
+
+\newenvironment{blueprint}{%
+  \def\FrameCommand{{\color{structrule}\vrule width 2.5pt}\hspace{0.8em}}%
+  \MakeFramed{\advance\hsize-\width \FrameRestore}%
+  \noindent{\small\color{structrule}\textbf{Proof strategy}}\par\smallskip
+}{%
+  \endMakeFramed
+}
+
+\newenvironment{proposal}{%
+  \def\FrameCommand{{\color{proprule}\vrule width 2.5pt}\hspace{0.8em}}%
+  \MakeFramed{\advance\hsize-\width \FrameRestore}%
+  \noindent{\small\color{proprule}\textbf{Proposed text}}\par\smallskip
+}{%
+  \endMakeFramed
+}
+
+\newcommand{\impact}[1]{%
+  \par\smallskip\noindent\textit{Impact.}\ #1\par\medskip\hrule\par}
+
+
+\usepackage{lmodern,microtype,fancyhdr}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\headheight}{14pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\scshape Riemann--Hurwitz and Geometric Singularities}
+\fancyhead[R]{\footnotesize\scshape Proof review}
+\fancyfoot[R]{\small\thepage}
+\fancyfoot[L]{\small\color{metagray}Ramification \quad / \quad Lean and manuscript comparison}
+\raggedbottom
+\begin{document}
+{\Huge\bfseries What the Lean proofs add}\par
+{\large\color{structrule}Ramification and genus change \quad / \quad 30 December 2026}
+\section*{Executive summary}
+The most useful change is to separate what can be recovered from the even derivatives from what requires the full loss. The tame ramification indices already follow from the even derivatives. This applies to the general covers of Section 6, including those with a nonreduced twist.
+
+\medskip
+\begin{tabular}{@{}p{.09\linewidth}p{.25\linewidth}p{.58\linewidth}@{}}
+\hline
+\textbf{Edit} & \textbf{Passage} & \textbf{Gain}\\ \hline
+S1 & Theorem C & Recover the separable loss and all weighted tame indices $>1$ from even derivatives alone.\\[5pt]
+S2 & Corollary 4.3 & Replace the count $4G$ by $2\lfloor 2G/(p-1)\rfloor$ and recover the entire higher odd sequence.\\[5pt]
+S3 & Proposition 4.7 & Construct the two witnesses over every imperfect field of the given characteristic.\\[5pt]
+S4 & After Lemma 5.1 & Read $q$ as the least positive exponent whenever the source is nonsmooth.\\[5pt]
+S5 & Theorem B(2) & Compute multiplicities by linear algebra. At $q=5$, orders three and five suffice.\\[5pt]
+S6 & Corollary 5.2 & Prove uniqueness by separating roots of Laurent polynomials.\\ \hline
+\end{tabular}
+\section*{How the arguments fit together}
+\textbf{Local to global.} The conductor controls the largest Smith exponent and the number of reflected pairs of smaller sum. The first constraint bounds a rational function in Section 4. The second forces a nonzero linear coefficient in Section 5.
+
+\textbf{Recovery.} Higher odd derivatives remove the separable contribution, leaving a linear system for the geometric factors. Even derivatives give a symmetric product. In Section 5 one separates roots on the unit circle. In Section 6 one compares the multiplicities at two roots of unity whose $p$th powers agree.
+
+\textbf{Scope.} A focused comparison of \texttt{papers/ramification/main.tex} with the current \texttt{lean/Ramification} library. S3 and S6 translate arguments already in Lean. S1, S2, S4 and S5 draw additional consequences from checked inputs. Their strengthened statements have been verified on paper here and have not been added to Lean.
+
+\medskip
+\textbf{Six suggestions.} \Should\ 6 \quad \Crit\ 0 \quad \Nit\ 0 \quad \Query\ 0.
+Three structural proposals and three exact edits. All have patches. The structural drafts use the manuscript's numbering. The ten blocks in \texttt{main-suggestions.patches} refer to the original lines. Select whole suggestions by ID, e.g.\ S1 and S4.
+\clearpage
+\structsuggestion{Recover tame ramification from even derivatives}{Math / Structure and proof}{\Should}{main.tex, lines 107, 299, 1791--1802 \quad Theorem C}
+\begin{diagnosis}
+Theorem C takes the full loss as input. Only the final subtraction needs it. Example 6.5 illustrates the distinction since both covers there have zero even derivatives and different linear terms.
+\end{diagnosis}
+\begin{blueprint}
+Combine the symmetric product in \texttt{EvenData.lean} with the separation of the tame factors in \texttt{TamePolynomial.lean}. The existing proof by root multiplicities works on the Laurent product after a factor of two. This strengthening goes beyond the statement of \texttt{Curve.theoremC}. Write $w=e^{-\lambda}$, $A=e^{-\LL_h}$, $D=A(w)P_{X,q}(w^q)$ and $n_m=\sum_{e_P(h)=m}[\kappa(P):k]$ for $m>1$.
+\end{blueprint}
+\begin{proposal}
+\textbf{S1a.} In positive characteristic, if the separable factor is tame, the even derivatives of the global loss at zero recover its ramification indices greater than one with their residue degree multiplicities for every $q$.
+
+\textbf{S1b.} The even derivatives $\LL_f^{(2r)}(0)$ for $r\ge1$ alone determine $\LL_h$ and the multiset of ramification indices $e_P(h)>1$, each counted with multiplicity $[\kappa(P):k]$.
+
+\textbf{S1c.} The even derivatives at zero determine the Laurent polynomial
+\[
+ S(w)=e^{-\LL_f(\lambda)-\LL_f(-\lambda)}=D(w)D(w^{-1}),
+\]
+since the linear terms cancel and the Taylor series at $\lambda=0$ determines its germ at $w=1$.
+As $D(0)>0$, the largest exponent of $S$ is $\deg D$.
+The factor $P_{X,q}(w^q)$ is a polynomial in $w^p$ since $p\mid q$ for $q>1$ and $P_{X,1}=1$.
+For $r>1$ prime to $p$, take primitive complex roots of unity $\zeta$ and $\epsilon$ of orders $r$ and $p$, respectively.
+The substitution $w\mapsto w^p$ is unramified at $\zeta$ and $\epsilon\zeta$ and sends them to the same point.
+Thus the second factor of $D$ has equal multiplicities there, whereas $\epsilon\zeta$ has order $pr$ and is not a root of $A$.
+Each geometric sum in $A$ has a simple zero at $\zeta$ exactly when $r\mid m$.
+Since inversion on the unit circle is complex conjugation and $D$ has real coefficients, we obtain
+\begin{equation}\tag{6.5}
+ \frac{\operatorname{ord}_\zeta S-\operatorname{ord}_{\epsilon\zeta} S}{2}
+ =\operatorname{ord}_\zeta D-\operatorname{ord}_{\epsilon\zeta}D
+ =\sum_{r\mid m} n_m.
+\end{equation}
+All $m$ with $n_m>0$ are at most $1+\deg D$.
+Descending through the integers prime to $p$ and subtracting the contributions from strict multiples gives every $n_m$.
+Thus the even derivatives recover $A$ and hence $\LL_h$ without knowing either degree.
+
+\end{proposal}
+\impact{Apply S1a--S1c together. They update the abstract, the second sentence of Theorem C and the inversion argument. The first sentence and the final subtraction remain in place. Tameness is still assumed. Neither the indices equal to one nor the linear term of the inseparable loss are claimed to follow from the even derivatives.}
+\smallskip\noindent\textbf{A coefficient check from Lean.}
+Put $E=w^{\deg D}S$. Reciprocity of the geometric sums gives $E=A^2Q(w^p)$ with $Q(0)\ne0$.
+Thus $N=[w]E/E(0)=2\sum_m n_m$.
+In $(1-w)^NE/E(0)$ cancel the factors $(1-w^m)^{2n_m}$ for $m<r$ in increasing order.
+For $r>1$ prime to $p$ the coefficient of $w^r$ left over is $-2n_r$.
+This gives an alternative computation over the rationals using \texttt{Tame.first\_expand}.
+\clearpage
+\structsuggestion{Lower the bound for recovering higher odd derivatives}{Math / Structure and proof}{\Should}{main.tex, lines 1164, 1167--1171 \quad Corollary 4.3}
+\begin{diagnosis}
+The proof already determines $H_f$, but the statement records only the congruence. It bounds the degree by $2G$ without using local Tate divisibility. For $p=5$ and $G=10$ the required count drops from 40 to 10.
+\end{diagnosis}
+\begin{blueprint}
+Combine \texttt{Curve.conductor\_tate} and \texttt{Curve.cover\_finite\_odd}. The former holds before stabilization. The latter proves equality of the whole higher odd sequence using the original count. The improved count is a deduction. The proof below uses \href{https://arxiv.org/pdf/2211.16962\#page=10}{Hilario--St\"ohr, Remark 2.21(iii)}, already cited in the paper.
+\end{blueprint}
+\begin{proposal}
+\textbf{S2a.} Put $M=\lfloor 2G/(p-1)\rfloor$.
+Given $q$ and $G$, the first $2M$ odd derivatives of $\LL_f$ at zero, starting with the third, determine all its odd derivatives of order at least three.
+They therefore determine $R_f$ and the class of $\Delta_e$ modulo $q(p-1)/2$.
+
+\textbf{S2b.} First we show that $(p-1)\mid c(P')$ at every closed point $P'$ of $Z_e$.
+Write $w_{P'}=r p^a$, where $r$ is the separable degree of $\kappa(P')/k$.
+Over $\bar k$ the $r$ points above $P'$ have distinct images since the normalization of the twist is radicial by Proposition~2.11.
+The normalization of $(X^{(q)})_{\bar k}$ factors through the finite birational map $(Z_e)_{\bar k}\to (X^{(q)})_{\bar k}$.
+Let $\delta'$ and $\delta$ be the delta invariants at one of these points and its image, respectively, taking zero at a smooth point.
+The normalization sequence for this intermediate curve and conjugacy of the $r$ points give
+\[
+ r p^a c(P')=2\dim_k(B_{P'}/A_{P'})=2r(\delta-\delta')
+\]
+by~(4.3) and flat base change.
+Both $2\delta$ and $2\delta'$ are divisible by $p-1$ by~[HS, Remark~2.21(iii)], applied to $X$ and $Z_e$, since over $\bar k$ the twist differs from $X_{\bar k}$ only by an automorphism of the ground field.
+Cancelling $r$ and using $\gcd(p^a,p-1)=1$ proves the claim.
+
+As $q\ge p$, we have $\lceil c(P')/q\rceil\le c(P')/(p-1)$.
+Thus $\deg P\le 2\Delta_e/(p-1)\le 2G/(p-1)$, so $\deg P\le M$.
+By~(4.7), $H_f$ is rational in $T$ with numerator and denominator of degree at most $2M$ and denominator nonzero at one.
+If two covers have the same prescribed derivatives, the difference of their even functions $H_f$ vanishes to order at least $4M+2$ at $\lambda=0$, hence at $T=1$.
+Its numerator has degree at most $4M$, so the functions coincide.
+Their Taylor series therefore give the same higher odd derivatives, and their limits $R_f$ agree.
+The congruence follows from~(4.4).
+
+\end{proposal}
+\impact{Apply S2a and S2b together. The argument covers $M=0$ and reproduces the old count for $p=2$. It requires a common $q$ and a common upper bound $G$. It gives no information about the first derivative. No change to Theorem B is needed.}
+
+\clearpage
+\suggestion{Allow any imperfect field in the sharpness examples}{Math / Structure and proof}{\Should}{main.tex, lines 1235 \quad Proposition 4.7}
+\begin{before}
+For this subsection let $k_0=\overline{\mathbb F}_p$ and $k=k_0(a)$ with $a$ transcendental.
+\end{before}
+\begin{after}
+Throughout this subsection let $k$ be any imperfect field of characteristic $p>0$ and fix $a\in k\setminus k^p$.
+\end{after}
+\why{The exact hypothesis in \texttt{Sharp.propositionFourSeven} is $a\notin k^p$. The first fibre at zero has field $k(a^{1/p})$, and the twist uses only $a^{q/p}\in k$. The second equation is defined over the prime field and its two rational poles have orders prime to $p$. The next subsection resets $k$ explicitly, so its split fibres are unaffected.}
+\suggestion{Read the inseparable degree directly from the support}{Math / Structure and proof}{\Should}{main.tex, lines 1475--1477 \quad After Lemma 5.1}
+\begin{before}
+Otherwise its least positive exponent is $q$ or $2q$, since each $F_i$ has nonnegative coefficients, positive constant term and degree at most two.
+In characteristic two all factors are linear, so this exponent is $q$.
+Thus $q$ is the largest power of $p$ dividing the exponent.
+\end{before}
+\begin{after}
+Otherwise its least positive exponent is exactly $q$.
+Indeed, each linear $F_i$ has a positive coefficient of $T$.
+For a quadratic $F_i$, Theorem~\ref{thm:normalization-symmetry}\,\textup{(1)} with $m=2$, $d=1$ and $c=2\delta_i$ gives $2(q-\delta_i)>0$ indices whose reflected exponents sum to one.
+Each such pair contains a one, so the coefficient of $T$ is at least $q-\delta_i$.
+Thus $P(0)>0$ and $P'(0)>0$, and nonnegativity prevents cancellation in both $B(u)$ and $B(u)B(u^{-1})$.
+\end{after}
+\why{The count in \texttt{Parameter.smith\_pairs} excludes $2q$ for geometric factors. The broader hypotheses in \texttt{RecoverPower.lean} allow a missing linear term. In the Laurent product, multiply the term of degree $q$ in $B(u)$ by the constant term of $B(u^{-1})$.}
+\clearpage
+\structsuggestion{Turn finite recovery into a linear system}{Math / Structure and proof}{\Should}{main.tex, lines 1492--1497, 1502 \quad Theorem B(2), end of proof}
+\begin{diagnosis}
+The current argument proves uniqueness by clearing denominators. A reader still needs a way to compute the multiplicities from the observed derivatives.
+\end{diagnosis}
+\begin{blueprint}
+Use the linear span of the sequences in \texttt{FactorSequences.lean} and the paper's explicit bound on the denominator. Restricting to irreducible candidates makes the poles distinguish the columns. This adds an algorithm to the existence statement in \texttt{Curve.theoremB\_finite}.
+\end{blueprint}
+\begin{proposal}
+\textbf{S5a.} For fixed $q$ take the finite set $\mathcal U$ of irreducible polynomials over $\mathbb Q$ of degree one or two with nonnegative integer coefficients summing to $q$ and constant coefficient greater than leading coefficient.
+Put $L=\sum_{F\in\mathcal U}\deg F$ and form the matrix
+\[
+ M_{r,F}=\left.\frac{d^{2r+1}}{d\lambda^{2r+1}}
+ \left(-\log\frac{F(e^{-q\lambda})}{q}\right)\right|_{\lambda=0},
+ \qquad 1\le r\le L.
+\]
+By~(4.1) and~(5.2), multiplying $M$ by the vector of factor multiplicities gives the observed derivatives.
+
+We claim that $M$ has full column rank.
+For $x\in\ker M$, write $\ell_F(\lambda)=-\log(F(e^{-q\lambda})/q)$ and set
+\[
+ H(\lambda)=\sum_{F\in\mathcal U}x_F\bigl(\ell_F'(\lambda)+\ell_F'(-\lambda)-2\ell_F'(0)\bigr).
+\]
+It vanishes to order at least $2L+2$ at $\lambda=0$ since it is even and $H(0)=0$.
+As in~(4.7), it is a constant plus
+\[
+ qT\sum_{F\in\mathcal U}x_F
+ \left(\frac{F'}{F}-\frac{(F^*)'}{F^*}\right).
+\]
+Clearing $\prod_{F\in\mathcal U}FF^*$ gives a polynomial of degree at most $2L$ vanishing to order at least $2L+2$ at $T=1$, hence zero.
+The polynomials $F$ and $F^*$ in this product are pairwise coprime by irreducibility, normalization at one and the strict coefficient inequality.
+At a root $\alpha$ of $F$ the residue of the displayed expression is $q\alpha x_F$, so $x_F=0$.
+This proves the claim.
+Selecting independent rows in advance, we can therefore recover all multiplicities from $|\mathcal U|$ derivatives chosen among orders $3,5,\ldots,2L+1$.
+
+\textbf{S5b.} In fact, for $q=5$ in the range of Theorem~B\,\textup{(2)}, the third and fifth derivatives suffice.
+Local divisibility gives $\delta_i\in\{2,4\}$.
+The factor for $\delta_i=2$ is $3+2T$.
+For $\delta_i=4$, the coefficient of $T$ is positive by Theorem~2.10\,\textup{(1)}, so $F_i(1)=5$ and $F_i'(1)=4$ force $F_i=2+2T+T^2$.
+Writing $n_j$ for the multiplicity of $\delta_i=j$, differentiation gives
+\[
+ \begin{pmatrix}\LL_f^{(3)}(0)\\ \LL_f^{(5)}(0)\end{pmatrix}
+ =\begin{pmatrix}6&18\\-282&-1374\end{pmatrix}
+ \begin{pmatrix}n_2\\n_4\end{pmatrix}.
+\]
+The determinant is $-3168$, so these derivatives determine $n_2$ and $n_4$.
+
+\end{proposal}
+\impact{S5a gives the general reconstruction and S5b the worked example. Both can stand alone. The row selection need not be an initial segment. The displayed bound on the largest order remains valid. The calculation uses only the range of B(2), with no restriction on separable postcomposition. No optimality is asserted.}
+
+\clearpage
+\suggestion{Separate the two factors by Laurent polynomials}{Math / Structure and proof}{\Should}{main.tex, lines 1523--1525 \quad Corollary 5.2}
+\begin{before}
+By Theorem~\ref{thm:weighted-rank}\,\textup{(2)}, all zeros of $S_h$ are imaginary.
+Since $P$ and $P^*$ are coprime, $P$ has no root on the unit circle, so $S_{\pi_e}$ has no imaginary zeros.
+Thus the imaginary zeros of $S_f$, with multiplicities, determine $S_h$ by Hadamard factorization, since $S_h$ is even, has order at most one and satisfies $S_h(0)=1$.
+\end{before}
+\begin{after}
+To compare two covers with the same even derivatives, choose a common denominator $d$ for the finitely many nonzero scaled Smith exponents of their separable factors in~\eqref{eq:local-loss}.
+With $v=e^{-z/d}$, each $S_f$ is a Laurent polynomial in $v$, and equality of germs gives equality of these Laurent polynomials.
+All nonzero roots of $S_h$ lie on the unit circle by Theorem~\ref{thm:weighted-rank}\,\textup{(2)}.
+Since $P$ has real coefficients and is coprime to $P^*$, it has no root on the unit circle.
+Thus $S_{\pi_e}=P(v^{dq})P(v^{-dq})$ has none there either.
+The two Laurent polynomials $S_h$ therefore have the same nonzero roots with multiplicities, so their quotient is $cv^j$.
+Invariance under $v\mapsto v^{-1}$ gives $j=0$, and evaluation at $v=1$ gives $c=1$.
+\end{after}
+\why{This is the argument of \texttt{EvenSeparation.lean}. Choosing $d$ only for the comparison avoids assuming the degrees or denominators are known to the observer. The only ambiguity is a Laurent unit, fixed by symmetry and normalization. The subsequent formula for the slope stays unchanged.}
+
+\section*{Checks that passed}
+\textbf{Lean.} Using Lean 4.37.0-rc1 and the local compiled imports, I ran \texttt{\#print axioms} on 13 declarations. Each listed only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The checks included the conductor divisibility and Smith pair statements, finite recovery, the sharpness examples, Corollary 5.2 and the tame separation theorem. This checks dependencies of existing declarations. It does not certify the new deductions or constitute a clean rebuild.
+
+\textbf{Numerical checks.} For S5 the two normalized factors give derivative pairs $(6,-282)$ and $(18,-1374)$. The determinant is $-3168$. In S1 a constant $D$ gives no ramification indices greater than one. For S4 the constant product corresponds to the empty multiset, so no exponent is inferred in that case.
+
+\textbf{Sources and build.} The local divisibility input in S2 is stated for geometric points in \href{https://arxiv.org/pdf/2211.16962\#page=10}{Hilario and St\"ohr, Remark 2.21(iii)}. The original manuscript and a temporary copy with all ten blocks applied compiled to 23 and 24 pages respectively, with references resolved. This review does not audit unrelated citations or the entire formalization.
+\end{document}

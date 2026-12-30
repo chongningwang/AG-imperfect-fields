@@ -5,7 +5,7 @@ Authors: The Surfaces contributors
 -/
 module
 
-public import Surfaces.Normality.Scheme
+public import Surfaces.Inseparable.Normality.Scheme
 public import Surfaces.Eff.WitnessFormula
 public import Surfaces.Eff.FiniteNonnormal
 

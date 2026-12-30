@@ -6,7 +6,7 @@ Authors: The Surfaces contributors
 module
 
 public import Surfaces.Eff.Separable
-public import Surfaces.Normality.Scheme
+public import Surfaces.Inseparable.Normality.Scheme
 
 /-! # Descent of geometric normality along a field extension -/
 

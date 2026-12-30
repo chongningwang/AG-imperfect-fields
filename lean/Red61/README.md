@@ -10,8 +10,9 @@ The `Red61` library is a Lean 4 formalization, built on mathlib, of Theorem 6.1 
 > surface $S$ over $\ell$ with $H^0(S,\mathcal O_S)=\ell$ and $K_S\equiv0$ such that
 > $S$ is geometrically non-reduced over $\ell$.
 
-`Red61` proves everything in it except projectivity and the canonical class; `Eff` adds
-both, see [Completing Theorem 6.1](#completing-theorem-61).
+The [full unconditional proof](../Surfaces/OrderFive/Red61.lean) combines the
+`Red61` construction with projectivity from `Eff` and top duality from `OrderFive`.
+See [Completing Theorem 6.1](#completing-theorem-61).
 
 ## What Lean proves
 
@@ -55,34 +56,24 @@ The proof assumes no geometric hypotheses, and its only axioms are `propext`,
 
 ## Completing Theorem 6.1
 
-Compared with Theorem 6.1, the `Red61` theorem above leaves out projectivity and the
-canonical class. The separate `Eff` target supplies both in
-[`Eff/SExample.lean`](../Eff/SExample.lean), without changing `Red61` or its audit:
-`Eff.s_example` takes no classical input, and `Eff.theorem_6_1` takes the one classical
-parameter `ClassicalAdjunction`. Both are stated over the concrete field `ell` $=k^5$,
-which Frobenius identifies with $\mathbb F_5(s_1,s_2)$.
+[`Eff.theorem_6_1_unconditional`](../Surfaces/OrderFive/Red61.lean) proves the
+full statement over the concrete field `ell` $=k^5$. It includes an isomorphism
+$\mathbb F_5(s_1,s_2)\simeq\ell$. Import `OrderFive.Red61` in the
+[Surfaces project](../Surfaces/README.md#building-and-checking) to use it.
+[OrderFiveAudit](../Surfaces/OrderFiveAudit.lean) checks the complete statement
+without any additional geometric hypotheses.
 
 - **Projectivity.** The `Red61` theorem proves that $f$ is proper, not that $Y$ is
   projective. `Eff.s_example` proves that $Y$ is the Proj of a finitely generated graded
   algebra with degree-zero part the base field, in
   [`Eff/Projective.lean`](../Eff/Projective.lean). Generation in degree one is not proved.
-- **The canonical class.** Lean's $\omega$ is defined from absolute differentials. Its
-  identification with the canonical sheaf $\omega_{Y/k}=\det L_{Y/k}$ is not part
-  of the unconditional `Red61` theorem. A separate
-  [conditional canonical comparison](../SurfaceLib/Canonical/README.md), implemented
-  in `Eff/Canonical.lean` and stated in `Eff.theorem_6_1`, supplies a genuine canonical-sheaf trivialization
-  from an explicitly stated general classical adjunction/duality input.
-  The mathematical comparison uses the local complete intersection property and
-  essential smoothness over the perfect prime field. The transitivity triangle
-  $f^*L_{k/\mathbb F_5}\to L_{Y/\mathbb F_5}\to L_{Y/k}$, with
-  $L_{k/\mathbb F_5}\simeq\Omega_{k/\mathbb F_5}[0]$ free of rank 2, and essential
-  smoothness giving $L_{Y/\mathbb F_5}\simeq\Omega_{Y/\mathbb F_5}[0]$, yield
-  $\omega_{Y/k}\cong\bigwedge^4\Omega_{Y/\mathbb F_5}\otimes f^*(\bigwedge^2\Omega_{k/\mathbb F_5})^\vee\cong\omega$.
-  With item 7 this gives $\omega_{Y/k}\cong\mathcal O_Y$, so $K_Y\sim0$, and in
-  particular $K_Y\equiv0$.
-  Ordinary differentials over $\mathbb Z$ and $\mathbb F_5$ agree here; this does
-  not identify their cotangent complexes. The final Eff example does not use
-  equivariance of this comparison for the new action.
+- **The canonical class.** The [upper and lower bounds](../Surfaces/OrderFive/Upper.lean)
+  give $h^2(S,Q^\vee)=h^0(S,Q)$ for every line bundle $Q$. The
+  [duality criterion](../Surfaces/OrderFive/CoverDuality.lean) then gives
+  `TopDuality` for $\mathcal O_S$. Uniqueness identifies every canonical sheaf
+  with $\mathcal O_S$, so $K_S\sim0$ and $K_S\equiv0$. The earlier
+  [`Eff.theorem_6_1`](../Eff/SExample.lean) remains available in the parent project
+  with its explicit `ClassicalAdjunction` parameter.
 - **Cohomology.** In item 8, cohomology is defined as $\mathrm{Ext}^n(\mathcal O_Y,-)$
   in sheaves of $\mathcal O_Y$-modules, and the Lean code does not compare it with other
   definitions. Item 8 also follows directly from item 7.

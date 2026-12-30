@@ -6,10 +6,12 @@ Authors: The Surfaces contributors
 module
 
 public import Surfaces.Eff.ProjectionProjective
+public import TauCeti.RingTheory.Smooth.Retract
+public import TauCeti.RingTheory.Smooth.Regular
 public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ProjectiveLine
 public import TauCeti.RingTheory.IntegralClosure.IntegrallyClosed
 
-/-! # Normality of the standard affine charts of the plane -/
+/-! # Regularity and normality of the standard affine charts of the plane -/
 
 public section
 
@@ -23,7 +25,8 @@ variable (k : Type u) [Field k] (i : Index.{u})
 
 /-- Evaluating the selected coordinate at one realizes the chart as a ring
 retract of a polynomial ring. The retraction sends each variable to its ratio. -/
-theorem patch_normal : IsIntegrallyClosed Γ(plane k, patch k i) := by
+theorem patch_regular_normal :
+    IsRegularRing Γ(plane k, patch k i) ∧ IsIntegrallyClosed Γ(plane k, patch k i) := by
   let P := MvPolynomial Index.{u} k
   let b := Pi.basisFun k Index.{u}
   let x := coord k i
@@ -67,8 +70,26 @@ theorem patch_normal : IsIntegrallyClosed Γ(plane k, patch k i) := by
     apply HomogeneousLocalization.val_injective
     rw [Away.val_mk, Localization.mk_eq_mk', TauCeti.Localization.mk'_pow_eq_invSelf_pow_mul]
     exact AlgHom.apply_eq_pow_mul_of_forall_ι_eq f g c scale (by simpa using ha)
+  let a : D →ₐ[k] P := ⟨Away.lift (grading k) d.toRingHom u, by
+    intro t
+    refine (Away.lift_algebraMap _ _ (algebraMap k (grading k 0) t)).trans ?_
+    rw [SetLike.GradeZero.coe_algebraMap, AlgHom.toRingHom_eq_coe, RingHom.coe_coe,
+      AlgHom.commutes]⟩
+  have fs : Algebra.FormallySmooth k D := Algebra.FormallySmooth.of_retract a r
+    (AlgHom.ext fun z ↦ left z)
+  have ft : Algebra.FiniteType k D := Algebra.FiniteType.of_surjective r left.surjective
+  have fp : Algebra.FinitePresentation k D := Algebra.FinitePresentation.of_finiteType.mp ft
+  have : Algebra.Smooth k D := ⟨fs, fp⟩
+  have : IsRegularRing D := TauCeti.IsRegularRing.of_smooth (R := k)
+  refine ⟨IsRegularRing.of_ringEquiv
+    (Proj.basicOpenIsoAway (grading k) x (degree k i) (by decide)).commRingCatIsoToRingEquiv,
+    ?_⟩
   have : IsIntegrallyClosed D := left.isIntegrallyClosed
   exact IsIntegrallyClosed.of_equiv
     (Proj.basicOpenIsoAway (grading k) x (degree k i) (by decide)).commRingCatIsoToRingEquiv
+
+
+theorem patch_normal : IsIntegrallyClosed Γ(plane k, patch k i) :=
+  (patch_regular_normal k i).2
 
 end Surfaces.Eff.CanonicalExistence

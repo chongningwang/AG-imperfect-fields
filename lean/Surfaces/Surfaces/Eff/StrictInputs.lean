@@ -6,12 +6,13 @@ Authors: The Surfaces contributors
 module
 
 public import Surfaces.Eff.Main
+public import Surfaces.Eff.CaseCOdd
 
 /-! # Characteristic-dependent sufficient hypotheses for eff 1.1 and 1.5
 
-The two small primes need the full normalization argument. In characteristic
-five the large-prime power lemma suffices. Canonical base change enters case C
-only for triviality in characteristic at least seven.
+Case C uses the odd-characteristic cover argument for every prime above two.
+The nef theorem still uses surface geometry when the canonical class is
+numerically nontrivial.
 -/
 
 public section
@@ -26,11 +27,24 @@ universe u
 variable {k : Type u} [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))]
   {p : ℕ} [Fact p.Prime] [CharP k p]
 
-/-- Only the argument in characteristics two and three needs the Abel map
-and elimination over the auxiliary fields in the field-limit argument. -/
+/-- Auxiliary inputs for the small-characteristic proof of the power bound. -/
 structure SmallInputs (p : ℕ) [Fact p.Prime] : Prop where
   abel : p = 2 → ∀ (F : Type u) [Field F] [CharP F p], HigherGenusAbel F
   eliminate : PointElimination.{u}
+
+/-- In the numerically trivial case only characteristic two needs auxiliary inputs. -/
+theorem trivial_case_of_two
+    (two : p = 2 → SurfaceGeometryIn.{u} p ∧ SmallInputs.{u} p)
+    (h : RegularSurface k X) {ω : InvertibleSheaf X} (can : IsCanonical k X ω)
+    (num : NumTrivial k X (mk ω)) (nn : ¬ GeomNormal k X) (alb : TrivialAlbanese k X)
+    {L : LineBundleClass X} (line : NumTrivial k X L) :
+    L ^ p = 1 ∧ (7 ≤ p → L = 1) := by
+  refine ⟨?_, fun hp ↦ line_trivial_ge_seven hp h can num nn line⟩
+  by_cases eq : p = 2
+  · obtain ⟨geom, t⟩ := two eq
+    exact caseC_power ⟨geom, t.abel, t.eliminate⟩ h can num nn alb line
+  exact line_power_odd (lt_of_le_of_ne (Fact.out : p.Prime).two_le (Ne.symm eq))
+    h can num nn alb line
 
 /-- Sufficient inputs for the full case C statement, also for noncanonical lines. -/
 theorem trivial_case (geom : SurfaceGeometryIn.{u} p)
@@ -39,14 +53,7 @@ theorem trivial_case (geom : SurfaceGeometryIn.{u} p)
     (num : NumTrivial k X (mk ω)) (nn : ¬ GeomNormal k X) (alb : TrivialAlbanese k X)
     {L : LineBundleClass X} (line : NumTrivial k X L) :
     L ^ p = 1 ∧ (7 ≤ p → L = 1) := by
-  refine ⟨?_, fun hp ↦ caseC_large hp geom h can num nn line⟩
-  by_cases hp : 5 ≤ p
-  · exact caseC_large_power hp geom h can num nn line
-  have prime := Fact.out (p := p.Prime)
-  have low := prime.two_le
-  have four : p ≠ 4 := fun eq ↦ (by decide : ¬ Nat.Prime 4) (eq ▸ prime)
-  have t := small (by omega)
-  exact caseC_power ⟨geom, t.abel, t.eliminate⟩ h can num nn alb line
+  exact trivial_case_of_two (fun eq ↦ ⟨geom, small (.inl eq)⟩) h can num nn alb line
 
 /-- For the power bound alone the ruling needs no dualizing sheaf on
 the base curve. Its characteristic is already given. -/
@@ -75,15 +82,20 @@ theorem nef_power (geom : SurfaceGeometryIn.{u} p)
   obtain ⟨f, P, _, _, n, eq⟩ := run_descent run.reaches num
   rw [show L = pullback f P from eq, ← pullback_pow, pt.picard geom n, pullback_one]
 
-/-- The nef assertion requires no smooth surface classification input. -/
-theorem nef (geom : SurfaceGeometryIn.{u} p)
-    (small : p = 2 ∨ p = 3 → SmallInputs.{u} p) : NefBound k X p := by
+/-- The nef bound uses point elimination and the Abel map only in characteristic two. -/
+theorem nef_of_two (geom : SurfaceGeometryIn.{u} p)
+    (small : p = 2 → SmallInputs.{u} p) : NefBound k X p := by
   intro _ h ω can anti alb nn L line
   by_cases zero : NumTrivial k X (mk ω)
-  · obtain ⟨pow, large⟩ := trivial_case geom small h can zero nn alb line
+  · obtain ⟨pow, large⟩ := trivial_case_of_two (fun eq ↦ ⟨geom, small eq⟩) h can zero nn alb line
     exact ⟨large, fun _ ↦ pow⟩
   refine ⟨fun hp ↦ ?_, fun _ ↦ nef_power geom h can anti zero alb line⟩
   exact (nef_nontrivial geom h can anti zero alb line).2 (by omega)
+
+/-- The nef assertion requires no smooth surface classification input. -/
+theorem nef (geom : SurfaceGeometryIn.{u} p)
+    (small : p = 2 ∨ p = 3 → SmallInputs.{u} p) : NefBound k X p := by
+  exact nef_of_two geom (fun eq ↦ small (.inl eq))
 
 /-- Case A uses classification and elimination just over the chosen algebraic
 closure. Case B uses surface inputs. Only the small primes need the extra

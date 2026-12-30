@@ -2,6 +2,7 @@
 \usepackage{xcolor}
 \usepackage{tikz}
 \usepackage{tikz-cd}
+\usepackage{capt-of}
 \usepackage[margin=1in]{geometry}
 \usepackage{enumitem}
 \setlist{topsep=3pt,itemsep=0pt,partopsep=0pt}
@@ -42,6 +43,9 @@
 
 % Shared numbering and theorem styles.
 \numberwithin{equation}{section}
+\newtheorem{mainthm}{Theorem}
+\newtheorem{maincor}[mainthm]{Corollary}
+\renewcommand{\themainthm}{\Alph{mainthm}}
 \newtheorem{theorem}{Theorem}
 \numberwithin{theorem}{section}
 \newtheorem{lemma}[theorem]{Lemma}

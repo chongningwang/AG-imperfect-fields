@@ -1,7 +1,9 @@
 % SPDX-License-Identifier: CC-BY-4.0
 \documentclass{article}
+\PassOptionsToPackage{pdfusetitle}{hyperref}
 \input{macros}
-\title{Geometric singularities of $K$-trivial regular surfaces}
+\setcounter{tocdepth}{1}
+\title{Geometric normality and smoothness of regular surfaces with numerically trivial canonical class over imperfect fields}
 \author{Chongning Wang}
 \date{\today}
 
@@ -9,19 +11,28 @@
 \maketitle
 
 \begin{abstract}
-Let $X$ be a regular projective surface over a field $k$ of characteristic $p$ such that $H^0(X,\O_X) = k$ and $K_X\equiv 0$.
-We show that $X$ is geometrically normal if $p\geq 13$ and smooth if $p\geq 23$.
-For $p\in\{13,17,19\}$, the geometric base change $X_{\bar k}$ is either smooth or has exactly one singularity, of type $\mathrm A_{p-1}$.
-Both bounds are optimal: we construct an example in characteristic $11$ that is not geometrically normal and, for every prime $13\le p\leq 19$, an example that is not smooth.
-The proofs were mainly done by AI, and the author is still checking and revising the manuscript.
+Let $X$ be a regular projective surface over a field $k$ of characteristic $p > 0$ with $H^0(X,\O_X) = k$ and $K_X \equiv 0$.
+We prove that $X$ is geometrically normal if $p \geq 13$ and smooth over $k$ if $p \geq 23$.
+Both bounds are sharp.
+
+If $p \geq 13$ and $X$ is not smooth over $k$, then $X_{\bar k}$ has exactly one singular point, a rational double point of type $\mathrm A_{p-1}$.
+In this case the minimal resolution of $X_{\bar k}$ is a K3 surface.
+For each $p \in \{13,17,19\}$, we construct a surface over $\FF_p(t)$ with this geometric singularity.
+To show that the bound for geometric normality is sharp, we construct a surface over $\FF_{11}(t)$ that is not geometrically normal.
+
+The proof of geometric normality combines the reduction theory of genus-one curves over imperfect residue fields with the geometry of conductors and local fundamental groups.
+For $p \geq 13$, we use bounds on the geometric genera of the singularities of $X_{\bar k}$ to show that its minimal resolution is crepant.
+Regularity of $X$ then forces at least $p-1$ exceptional curves over each singular point, while numerical triviality of the canonical class allows at most $21$ in total.
+
+AI produced most of the proofs, and the author is still checking and revising the manuscript.
 \end{abstract}
 \tableofcontents
 \input{intro}
 \input{setup}
-\input{localpi1}
 \input{torsors}
 \input{local-genusone}
 \input{genusone}
+\input{localpi1}
 \input{ranktwo}
 \input{completion}
 \input{smoothness}
@@ -29,9 +40,6 @@ The proofs were mainly done by AI, and the author is still checking and revising
 \input{counterexample}
 \input{sharpness}
 \input{applications}
-
-\appendix
-\input{verification-scripts}
 
 \bibliographystyle{alpha}
 \bibliography{ref}

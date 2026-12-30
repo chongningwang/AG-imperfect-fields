@@ -6,24 +6,16 @@ Then $X$ is geometrically normal over $k$.
 \end{theorem}
 
 \begin{proof}
-We may assume that $k$ is $F$-finite and separably closed.
+Descend $X$ to a projective surface $X_0$ over a finitely generated subfield $k_0\subset k$.
+Regularity descends by faithful flatness, and cohomology and the dualizing sheaf commute with extension of the ground field.
+Thus $H^0(X_0,\O_{X_0}) = k_0$ and $K_{X_0}\equiv 0$, since intersection numbers are preserved by base change.
+Regularity is preserved under separable extension, as are the two other hypotheses.
+A separable closure of $k_0$ is $F$-finite since a finite $p$-basis of $k_0$ remains a $p$-basis under separable algebraic extension.
+As geometric normality is invariant under field extension, we may therefore assume that $k$ is $F$-finite and separably closed.
+
 Suppose that $X$ is not geometrically normal.
 Since $p\geq 13$, the surface $X$ is geometrically integral by \cite[Theorem~1.2]{WZ26}, so Assumption~\ref{ass:nonnormal} holds.
-By Proposition~\ref{prop:dichotomy}, either there is a fibration $f\from X\to B$ onto a regular projective curve whose generic fibre is a smooth curve of genus one, or $\rho(X) = 2$ and the intersection form on $N^1(X)_\QQ$ is anisotropic.
-
-In the first case, Assumption~\ref{ass:genus-one} holds by Proposition~\ref{prop:cohomology}, and Proposition~\ref{prop:genus-one} shows that $X$ is geometrically normal, a contradiction.
-In the second case, Corollary~\ref{cor:rank-two} gives a negative curve $\Gamma\subset X$ whose contraction is not geometrically normal, so the situation of Section~\ref{sec:rank-one} occurs; this contradicts Proposition~\ref{prop:rank-one}.
-Hence $X$ is geometrically normal.
+In case~\textup{(1)} of Proposition~\ref{prop:dichotomy}, Proposition~\ref{prop:cohomology}\,(1) and~(4) give $\omega_X\cong\O_X$ and $H^1(X,\O_X) = 0$.
+Thus Assumption~\ref{ass:genus-one} holds, and Proposition~\ref{prop:genus-one} contradicts the failure of geometric normality.
+In case~\textup{(2)}, Corollary~\ref{cor:rank-two} gives a negative curve whose contraction is not geometrically normal, contrary to Proposition~\ref{prop:rank-one}.
 \end{proof}
-
-\begin{remark}\label{rem:small-primes}
-The hypothesis $p\geq 13$ is used in Proposition~\ref{prop:genus-one} and Lemma~\ref{lem:ruling}, and the rank-two case does not occur when $p\equiv 3\pmod 4$ (Proposition~\ref{prop:dichotomy}(2)).
-For the primes $p\leq 11$ the argument gives the following information.
-\begin{enumerate}
-\item For $p = 5$ and $p = 7$ the conclusion of Theorem~\ref{thm:main} fails: \cite[Example~6.2 and Remark~1.5(2)]{WZ26} constructs, over the function field of a curve over an algebraically closed field, regular projective geometrically integral surfaces $X$ with $\omega_X\cong\O_X$ and $H^0(X,\O_X)$ equal to the base field which are not geometrically normal.
-\item Let $p = 11$.
-  Since $11\equiv 3\pmod 4$, a counterexample would admit a genus-one fibration as in Assumption~\ref{ass:genus-one}.
-  The arguments of Section~\ref{sec:genus-one} then apply, except at the following closed points $P\in B$ of additive reduction for $J_K$: \textup{(a)} points with $[k(P):k] = 11$, where necessarily $v_P(\Delta_P) = 2$ and the reduction is of type $\mathrm{II}$; \textup{(b)} $k$-rational points in case \textup{(1)} of Lemma~\ref{lem:weierstrass} with $b(Y_d) = 10$, which forces $\delta = 10$ (type $\mathrm{II}^*$), $d = 6$, $b_P = 1$ and $w_X = 1$ in Lemma~\ref{lem:hodge-bound}.
-\end{enumerate}
-Configuration~\textup{(b)} occurs for the surface of Proposition~\ref{prop:p11} after base change to a separable closure of $\FF_{11}(c)$ (see Remark~\ref{rem:p11}); we do not know whether configuration~\textup{(a)} occurs.
-\end{remark}

@@ -1,10 +1,13 @@
-\section{Examples and a lift to characteristic zero}\label{sec:sharpness}
-The bound $p\geq 23$ in Theorem~\ref{thm:smooth} is optimal, both over fields and for regular models in mixed characteristic.
+\section{Sharpness and mixed characteristic}\label{sec:sharpness}
+The bound $p\geq 23$ in Theorem~\ref{thm:smooth}\,\textup{(2)} is optimal, both over fields and for regular models in mixed characteristic.
 
-\begin{example}[Non-smoothness in characteristic $5\leq p\leq 19$]\label{ex:small-primes}\label{ex:p19}
+\subsection{Surfaces with one geometric singularity of type $\mathrm A_{p-1}$}
+
+\begin{example}\label{ex:small-primes}\label{ex:p19}
 Let $5\leq p\leq 19$ be a prime, and let $k = \FF_p(c)$, where $c$ is transcendental over $\FF_p$.
 There is a regular projective surface $X$ over $k$ with $H^0(X,\O_X) = k$ and $\omega_X\cong\O_X$ such that $X_{\bar k}$ has exactly one singular point, of type $\mathrm A_{p-1}$.
-It admits an elliptic fibration over $\PP^1_k$ whose generic fibre has equation
+The nonsmooth point of $X$ has residue field $k(c^{1/p})$, and for every field extension $k'/k$ the surface $X_{k'}$ is regular if and only if $c\notin (k')^p$.
+The surface $X$ admits an elliptic fibration over $\PP^1_k$ whose generic fibre has equation
 \begin{equation}\label{eq:small-primes}
   y^2 = x^3+c^2t^mx+t^n,
 \end{equation}
@@ -45,7 +48,21 @@ Since $2$ and $3$ are invertible, the formal change $x' = x\eta^{-1/3}$, $y' = y
   y'^2 = x'^3+t^n.
 \]
 For $n = 1$ this is smooth, and for $n = 2,4,5$ it is a split rational double point of type $\mathrm A_2$, $\mathrm E_6$ or $\mathrm E_8$, respectively \cite{Art77}.
-The standard resolutions are obtained by blowups at $k$-rational double points and are smooth over $k$ near their exceptional curves; this also holds for $n = p = 5$.
+For $n = 2$ the equation is $(y'-t)(y'+t) = x'^3$.
+For $n = 4,5$ the first blowup has a unique singular point, at the origin of the chart $x' = tU$, $y' = tV$, where $V^2 = tU^3+t^{n-2}$.
+If $n = 4$, completing the square gives $V^2-(t+U^3/2)^2 = -U^6/4$.
+In both split cases of the form $ab = x^j$, successive blowups resolve the singularity, since the $x$-chart reduces the exponent by two and the other charts are smooth.
+
+If $n = p = 5$, the next blowup has a unique singular point, at the origin of the chart $t = US$, $V = UJ$, where $J^2 = U^2S+US^3$.
+Blowing up this point gives $L^2 = UH+U^2H^3$ and $L^2 = SH(H+S)$ in the charts $(S,J) = (UH,UL)$ and $(U,J) = (SH,SL)$, respectively.
+The first chart has an ordinary double point at the origin, and the second has a double point whose right hand side is a product of three distinct linear forms.
+
+In general, if $J^2 = f(U,S)$ and the initial cubic $f_3$ of $f$ splits into three distinct linear factors over $k$, the blowup has three $k$-rational ordinary double points.
+Indeed, in the chart $S = Ur$, $J = UL$ the equation is $L^2 = U(f_3(1,r)+U g(U,r))$.
+The singular points on $U = 0$ correspond to the roots of $f_3(1,r)$.
+At a simple root $r_0$ the quadratic part is nondegenerate because the coefficient of $U(r-r_0)$ is nonzero.
+The other chart treats the direction $U = 0$ in the same way.
+One further blowup at each ordinary double point resolves it.
 
 At infinity put $s = t^{-1}$, $u = s^4x$ and $v = s^6y$.
 The equation is
@@ -55,16 +72,14 @@ The equation is
 If $m = 7$, its only singular point on $s = 0$ is the ordinary double point $P_\infty = (s,u,v) = (0,0,0)$, with quadratic part $v^2-c^2su$.
 One blowup resolves it and gives a surface smooth over $k$ near the exceptional curve.
 If $m = 5$, put $q = 12-n\geq 7$.
-The first blowup has one singular point, with equation $V^2 = sU^3+c^2s^2U+s^{q-2}$.
-The next blowup has one ordinary double point and, in the chart $s = US$, $V = UJ$, the point with equation
+The first blowup has one singular point, at the origin of the chart $u = sU$, $v = sV$, where $V^2 = sU^3+c^2s^2U+s^{q-2}$.
+In the chart $U = sH$, $V = sL$ of the next blowup, the equation $L^2 = s^2H^3+c^2sH+s^{q-4}$ has an ordinary double point at the origin.
+In the chart $s = US$, $V = UJ$, the equation is
 \[
   J^2 = c^2US^2+U^2S+U^{q-4}S^{q-2}.
 \]
-Its cubic part factors as $US(c^2S+U)$, and its blowup has three ordinary double points, in the directions $S/U = 0,-c^{-2}$ and $U/S = 0$.
-All these points are $k$-rational, and their quadratic parts are nondegenerate.
-Blowing them up gives a resolution by seven point blowups, smooth over $k$ near the exceptional fibre.
-
-The chart equations and the nondegeneracy assertions in these characteristics are checked by \texttt{smooth/small\_primes\_checks.py} in Appendix~\ref{app:scripts-examples}.
+The cubic part on the right factors as $US(c^2S+U)$, so the preceding calculation gives three ordinary double points after blowing up the origin, in the directions $S/U = 0,-c^{-2}$ and $U/S = 0$.
+Resolving all four ordinary double points gives a total of seven point blowups, with the resulting surface smooth over $k$ near the exceptional fibre.
 
 Let $\pi\from X\to W$ be these resolutions over $0$ and $\infty$.
 Every centre is a double point, so $\pi$ is crepant; hence $X$ is regular and projective over $k$ with $\omega_X\cong\pi^*\omega_W\cong\O_X$.
@@ -93,7 +108,13 @@ The second factor is a unit at $z = 0$, so $h$ has order $p$.
 Taking a square root of the unit $3\rho+\xi$ and absorbing the unit factor of $h$ gives the completed local equation $UV = z^p$.
 Thus the point is of type $\mathrm A_{p-1}$ in every case.
 All other fibres away from $0,a,\infty$ are smooth, and $X$ is smooth over $k$ near the fibres over $0$ and $\infty$; hence this is the only singular point of $X_{\bar k}$.
+
+The image of $(a,r,0)$ on $X$ has residue field $k(a)$ since $r\in k(a)$.
+As $a = (-27/4)\beta^{-6}$, $\beta^p = c$ and $\gcd(6,p) = 1$, we have $k(a) = k(\beta)$.
+The regularity criterion follows from Proposition~\ref{prop:nonsmooth-field}.
 \end{proof}
+
+\subsection{A lift to mixed characteristic}
 
 The characteristic-$19$ surface of Example~\ref{ex:small-primes} lifts to characteristic zero.
 
@@ -123,7 +144,7 @@ Since $X$ is regular, flatness and properness imply that $\mathcal X$ is regular
 Adjunction gives $\omega_{\mathcal W/R}\cong g^*(\omega_{\mathcal B/R}\otimes\mathcal L)\cong\O_{\mathcal W}$.
 The centre has codimension three in the smooth ambient scheme, and $\mathcal W$ has multiplicity two along it, so the blowup is crepant and $\omega_{\mathcal X/R}\cong\O_{\mathcal X}$.
 
-Proposition~\ref{prop:small-primes-sing} gives a K3 minimal resolution of $X_{\bar k}$, so rationality of its singularity gives $H^1(X,\O_X) = 0$.
+Theorem~\ref{thm:smooth}\,\textup{(3)} gives a K3 minimal resolution of $X_{\bar k}$, so rationality of its singularity gives $H^1(X,\O_X) = 0$.
 The generic fibre $\mathcal X_{\QQ(c)}$ is regular, hence smooth over $\QQ(c)$, and its canonical sheaf is trivial.
 By semicontinuity, $h^0(\O_{\mathcal X_{\QQ(c)}}) = 1$ and $h^1(\O_{\mathcal X_{\QQ(c)}}) = 0$, so $\mathcal X_{\QQ(c)}$ is a K3 surface.
 \end{proof}
@@ -131,25 +152,27 @@ By semicontinuity, $h^0(\O_{\mathcal X_{\QQ(c)}}) = 1$ and $h^1(\O_{\mathcal X_{
 Over $\QQ(c)$, the polynomial $4c^6t^{19}+27$ has nineteen distinct roots, at which the elliptic fibration of $\mathcal X_{\QQ(c)}$ has fibres of type $\mathrm I_1$.
 Modulo $19$ these roots collide, and the nineteen nodes come together at the singular point of type $\mathrm A_{18}$ of $X_{\bar k}$.
 
-\begin{corollary}[Smoothness over a discrete valuation ring]\label{cor:mixed-smooth}\label{rem:mixed-smooth}
+\begin{corollary}[Smoothness over a discrete valuation ring]\label{cor:mixed-smooth}\label{rem:mixed-smooth}\label{rem:intro-smooth-optimal}
 Let $R$ be a discrete valuation ring whose residue field $k$ has characteristic $p\geq 23$, and let $\mathcal X\to\Spec R$ be a projective flat morphism whose special fibre $X_0$ is a regular surface with $H^0(X_0,\O_{X_0}) = k$ and $K_{X_0}\equiv 0$.
 Then $\mathcal X$ is smooth over $R$.
 The bound $p\geq 23$ is optimal in mixed characteristic, even for regular models with K3 generic fibre and trivial relative canonical sheaf.
 \end{corollary}
 
 \begin{proof}
-Theorem~\ref{thm:smooth} makes $X_0$ smooth over $k$.
+Theorem~\ref{thm:smooth}\,\textup{(2)} makes $X_0$ smooth over $k$.
 Since $\mathcal X\to\Spec R$ is flat and of finite presentation, it is smooth along $X_0$ \cite[Definition~4.3.35]{Liu02}.
 Its non-smooth locus is closed, and its image in $\Spec R$ is closed by properness.
 This image avoids the closed point of $\Spec R$, so it is empty.
 Proposition~\ref{prop:small-primes-lift} proves optimality with the stated additional properties.
 \end{proof}
 
-Geometric normality does not exclude non-rational singularities in smaller characteristic.
+\subsection{Non-rational singularities in characteristics seven and eleven}
 
-\begin{example}[Non-rational geometric singularities in characteristics $7$ and $11$]\label{ex:nonrational-small-primes}
+In characteristics $7$ and $11$ the singularities of Example~\ref{ex:local-genus-sharp} occur on the geometric base changes of regular surfaces with trivial canonical sheaf.
+
+\begin{example}\label{ex:nonrational-small-primes}
 Let $p\in\{7,11\}$ and let $k = \FF_p(c)$, where $c$ is transcendental over $\FF_p$.
-There is a regular projective surface $X$ over $k$ with $H^0(X,\O_X) = k$ and $\omega_X\cong\O_X$ such that $X_{\bar k}$ is normal and has exactly one singular point, which is non-rational.
+There is a regular projective surface $X$ over $k$ with $H^0(X,\O_X) = k$ and $\omega_X\cong\O_X$ such that $X_{\bar k}$ is normal and has exactly one singular point, of geometric genus one.
 It admits an elliptic fibration over $\PP^1_k$ whose generic fibre has equation
 \begin{equation}\label{eq:nonrational-small-primes}
   y^2 = x^3+t^p+c.
@@ -188,20 +211,6 @@ Stein factorization gives $(g\circ\pi)_*\O_X = \O_B$, hence $H^0(X,\O_X) = k$.
 Choose $a\in\overline k$ with $a^p = -c$.
 The partial derivatives of the affine equation over $\overline k$ vanish precisely at $(t,x,y) = (a,0,0)$.
 The surface $X_{\bar k}$ is integral and is smooth elsewhere, including near the resolved fibre at infinity; hence it is normal.
-Putting $z = t-a$ gives the asserted completed local ring.
-
-Consider the weighted blowup of this local hypersurface with weights $(2,3,1)$ on $(x,y,z)$.
-Its $z$-chart has coordinates $x = z^2u$, $y = z^3v$ and equation
-\[
-  v^2 = u^3+z^{p-6}.
-\]
-The exceptional curve $E = \{z = 0\}$ is reduced and the chart is smooth at its generic point, where $u$ and $v$ are nonzero.
-A generator of the original dualizing sheaf pulls back as
-\[
-  \frac{dx\wedge dz}{2y}
-  = z^{-1}\frac{du\wedge dz}{2v}.
-\]
-Since the second factor is a local canonical generator at the generic point of $E$, this divisor has discrepancy $-1$.
-Thus the singularity is not canonical, so it is not a rational double point.
-A rational Gorenstein surface singularity is a rational double point \cite[Tag~\stackstag{0BGB}]{Stacks}; hence this singularity is non-rational.
+Putting $z = t-a$ gives the equation $y^2 = x^3+z^p$ and the asserted completed local ring.
+By Example~\ref{ex:local-genus-sharp} the singularity has geometric genus $\lfloor p/6\rfloor = 1$, so it is non-rational.
 \end{proof}

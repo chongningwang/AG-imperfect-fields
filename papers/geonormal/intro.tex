@@ -3,135 +3,320 @@
 Over an imperfect field, a regular variety need not be smooth, and its base change to an algebraic closure need not be normal or even reduced.
 Let $k$ be a field of characteristic $p>0$, and let $X$ be a regular projective surface over $k$ with $H^0(X,\O_X) = k$ and $K_X \equiv 0$.
 Wang and Zhang proved that such a surface is geometrically integral if $p\geq 7$ \cite[Theorem~1.2]{WZ26}.
-If moreover $p\geq 7$ and $X$ is not geometrically normal, then every numerically trivial line bundle on $X$ is trivial, in particular $K_X\sim 0$ \cite[Corollary~6.2]{CWZ26}.
+If $p\geq 7$ and $X$ is not geometrically normal, then every numerically trivial line bundle on $X$ is trivial by \cite[Corollary~7.2]{CWZ26}.
+In particular, $K_X\sim 0$.
 Wang and Zhang also exhibit, for $p = 5$ and $p = 7$, examples with $K_X \equiv 0$ which are geometrically integral but not geometrically normal, and they ask whether geometric normality holds in large characteristic \cite[Question~1.1 and Remark~1.5(2)]{WZ26}.
 We prove that it does for $p\geq 13$.
 
-\begin{theorem}[{Theorem~\ref{thm:geometric-normality}}]\label{thm:main}
-Let $k$ be a field of characteristic $p\geq 13$, and let $X$ be a regular projective surface over $k$ with $H^0(X,\O_X) = k$ and $K_X\equiv 0$.
-Then $X$ is geometrically normal over $k$.
-\end{theorem}
+\begin{mainthm}\label{thm:main}\label{thm:intro-p11}
+Let $X$ be a regular projective surface over a field $k$ of characteristic $p>0$ with $H^0(X,\O_X) = k$ and $K_X\equiv 0$.
+\begin{enumerate}
+  \item If $p\geq 13$, then $X_{\bar k}$ is normal and strongly $F$-regular.
+  \item Over $\FF_{11}(c)$, with $c$ transcendental over $\FF_{11}$, there is such a surface with $\omega_X\cong\O_X$ which is not geometrically normal.
+\end{enumerate}
+\end{mainthm}
 
-The bound $p\geq 13$ is optimal.
+Once geometric normality is known, we can classify the singularities that appear over $\bar k$.
 
-\begin{theorem}[{Proposition~\ref{prop:p11}}]\label{thm:intro-p11}
-Let $k$ be the field $\FF_{11}(c)$, with $c$ transcendental over $\FF_{11}$.
-Then there is a regular projective surface $X$ over $k$ with $H^0(X,\O_X) = k$ and $\omega_X\cong\O_X$ which is not geometrically normal over $k$.
-\end{theorem}
+\begin{mainthm}\label{thm:intro-smooth}\label{thm:intro-small-primes}
+Let $X$ be a regular projective surface over a field $k$ of characteristic $p\geq 13$ with $H^0(X,\O_X) = k$ and $K_X\equiv 0$.
+\begin{enumerate}
+\item If $p\geq 23$, then $X$ is smooth over $k$.
+\item If $X$ is not smooth over $k$, then $p\in\{13,17,19\}$ and $X_{\bar k}$ has exactly one singular point, a rational double point of type $\mathrm A_{p-1}$.
+  In this case the minimal resolution of $X_{\bar k}$ is a K3 surface and $\omega_X\cong\O_X$.
+\item For each $p\in\{13,17,19\}$ the singular case occurs over $\FF_p(c)$, with $c$ transcendental over $\FF_p$.
+\end{enumerate}
+\end{mainthm}
 
-The surface $X$ is fibred over $\PP^1_k$, with coordinate $u$, in curves of genus one.
-Its generic fibre is a twist, by an $\alpha_{11}$-torsor, of the elliptic curve $y^2 = x^3+u^5$.
-The fibre over $u = 0$ is an integral curve, but $X_{k(c^{1/11})}$ is not normal along it.
-Over this point the Jacobian has reduction of type $\mathrm{II}^*$, which is precisely the configuration that the argument of Section~\ref{sec:genus-one} leaves open for $p = 11$ (Remark~\ref{rem:small-primes}).
+Theorem~\ref{thm:geometric-normality} establishes geometric normality for $p\geq 13$.
+The classification of geometric singularities in Theorem~\ref{thm:smooth} then gives strong $F$-regularity for $p\geq 13$ and smoothness for $p\geq 23$.
+The exceptional chain of type $\mathrm A_{p-1}$ also constrains the K3 surface in Theorem~\ref{thm:intro-smooth}\,\textup{(2)}.
+In characteristic $19$, for instance, this surface is either ordinary or supersingular of Artin invariant at most two (Proposition~\ref{prop:k3-invariants}).
+
+The bounds for geometric normality and smoothness are both sharp.
+Proposition~\ref{prop:p11} gives a surface over $\FF_{11}(c)$ that fails to be geometrically normal.
+Over this field and its separable closure, the surface has Picard lattice $U(11)$ and a unique genus-one fibration up to isomorphism of the base (Proposition~\ref{prop:p11-picard}).
+Example~\ref{ex:small-primes} realizes the singular case of Theorem~\ref{thm:intro-smooth} for each $p\in\{13,17,19\}$.
+In characteristics $7$ and $11$, even geometric normality does not guarantee rational singularities.
+For each of these primes, Example~\ref{ex:nonrational-small-primes} gives a regular projective surface with $H^0(X,\O_X) = k$ and $\omega_X\cong\O_X$ whose geometric base change is normal with a single singularity of geometric genus one.
+
+\subsection{Further results and applications}
+
+The nonvanishing of $H^1(X,\O_X)$ and the nontriviality of $\omega_X$ give two criteria for smoothness in smaller characteristics.
+
+\begin{maincor}[Corollary~\ref{cor:irregularity}]\label{cor:intro-irregularity}
+Let $X$ be a regular projective surface over a field $k$ of characteristic $p\geq 7$ with $H^0(X,\O_X) = k$ and $K_X\equiv 0$.
+\begin{enumerate}
+\item We have $h^1(X,\O_X)\leq 2$.
+\item If $H^1(X,\O_X)\neq 0$, then $X$ is smooth over $k$.
+\item If $p\geq 11$ and $K_X\not\sim 0$, then $X$ is smooth over $k$.
+\item If $X$ is not smooth over $k$, then every numerically trivial line bundle on $X$ is isomorphic to $\O_X$ or $\omega_X$.
+  In this case $\omega_X\cong\O_X$ for $p\geq 11$.
+\end{enumerate}
+\end{maincor}
+
+When $-K_X$ is nef and $K_X\not\equiv 0$, we obtain stronger bounds for geometric normality and smoothness.
+
+\begin{mainthm}[Proposition~\ref{prop:nef-nontrivial}]\label{thm:nef-bounds}
+Let $X$ be a regular projective surface over a field $k$ of characteristic $p\geq 5$ with $H^0(X,\O_X) = k$.
+Assume that $-K_X$ is nef and $K_X\not\equiv 0$.
+\begin{enumerate}
+\item The surface $X_{\bar k}$ is normal with at worst rational double points.
+\item If $p\geq 11$ or if $p\geq 7$ and $H^1(X,\O_X)\neq 0$, then $X$ is smooth over $k$.
+\end{enumerate}
+\end{mainthm}
+
+The unconditional bounds are optimal already for del Pezzo surfaces.
+In characteristics $2$ and $3$ there are regular del Pezzo surfaces which are not geometrically normal \cite[Example~2.3]{Ber24}.
+In characteristic $7$ there is a regular del Pezzo surface of degree $2$ with a geometric singularity of type $\mathrm A_6$ \cite[Example~2.3]{MS24}.
 
 \smallskip
-For $p\geq 23$, we obtain the stronger conclusion of smoothness.
+Combining Theorems~\ref{thm:main}, \ref{thm:intro-smooth} and~\ref{thm:nef-bounds}, we obtain sharp uniform bounds for all regular projective surfaces with $H^0(X,\O_X) = k$ and $-K_X$ nef.
+Such surfaces are geometrically normal for $p\geq 13$ and smooth for $p\geq 23$.
 
-\begin{theorem}[{Theorem~\ref{thm:smooth}}]\label{thm:intro-smooth}
-Let $k$ be a field of characteristic $p\geq 23$, and let $X$ be a regular projective surface over $k$ with $H^0(X,\O_X) = k$ and $K_X\equiv 0$.
-Then $X$ is smooth over $k$.
-\end{theorem}
+\smallskip
+The uniqueness of the geometric singular point in Theorem~\ref{thm:intro-smooth}\,\textup{(2)} gives an arithmetic criterion for smoothness.
+Recall that the index $\operatorname{ind}(X)$ is the greatest common divisor of the degrees of the closed points of $X$.
 
-The bound $p\geq 23$ is optimal.
-\begin{theorem}[{Proposition~\ref{prop:small-primes-sing} and Example~\ref{ex:small-primes}}]\label{thm:intro-small-primes}
-Let $k$ be a field of characteristic $p\in\{13,17,19\}$, and let $X$ be a regular projective surface over $k$ with $H^0(X,\O_X) = k$ and $K_X\equiv 0$.
-Then $X_{\bar k}$ is either smooth or has exactly one singular point, of type $\mathrm A_{p-1}$.
-For each such $p$, the singular case occurs over $k = \FF_p(c)$, with $c$ transcendental over $\FF_p$.
-\end{theorem}
+\begin{maincor}[Arithmetic criterion for smoothness]\label{cor:intro-index}
+Let $X$ be a regular projective surface over a field $k$ of characteristic $p\geq 13$ with $H^0(X,\O_X) = k$ and $-K_X$ nef.
+If $\operatorname{ind}(X)>1$, then $X$ is smooth over $k$.
+\end{maincor}
 
-\begin{remark}\label{rem:intro-smooth-optimal}
-For $p = 19$, the example in Theorem~\ref{thm:intro-small-primes} is the special fibre of a regular flat projective model over $\ZZ[c]_{(19)}$ with K3 generic fibre and trivial relative canonical sheaf (Proposition~\ref{prop:small-primes-lift}).
-This model shows that the bound $p\geq 23$ in Corollary~\ref{cor:mixed-smooth} is optimal in mixed characteristic, even when both the total space and the special fibre are regular.
-\end{remark}
+\begin{proof}
+Suppose that $X$ is not smooth over $k$.
+Theorem~\ref{thm:nef-bounds}\,\textup{(2)} forces $K_X\equiv 0$.
+By Theorem~\ref{thm:intro-smooth}\,\textup{(2)}, $X_{\bar k}$ has a single rational double point and its minimal resolution $T$ is a K3 surface.
+The unique singular point is Galois invariant, so its image on $X$ has purely inseparable residue field over $k$.
+Thus $\operatorname{ind}(X)$ is a power of $p$.
+Flat base change and rationality of the singularity give $\chi(\O_X) = \chi(\O_T) = 2$.
+Since $\dim X = 2<p-1$, Haution's theorem \cite[Theorem~5.1(iii)]{Hau13} gives $\operatorname{ind}(X)\mid 2$, hence $\operatorname{ind}(X) = 1$.
+\end{proof}
 
-For completeness, we show that regular surfaces with nef anticanonical class and $K_X\not\equiv 0$ are geometrically normal for $p\geq 5$ and smooth for $p\geq 11$.
-\begin{theorem}[{Proposition~\ref{prop:nef-nontrivial}}]\label{thm:intro-nef}
-Let $k$ be a field of characteristic $p\geq 5$, and let $X$ be a regular projective surface over $k$ with $H^0(X,\O_X) = k$ such that $-K_X$ is nef and $K_X\not\equiv 0$.
-Then $X$ is geometrically normal over $k$, and $X_{\bar k}$ has at worst rational double points.
-If moreover $p\geq 11$, then $X$ is smooth over $k$.
-\end{theorem}
+For flat projective families over a local domain, the Euler characteristic and the index of the generic fibre give two further criteria for smoothness.
 
-Both bounds in Theorem~\ref{thm:intro-nef} are optimal, already for del Pezzo surfaces.
-In characteristics $2$ and $3$ there are regular del Pezzo surfaces which are not geometrically normal \cite[Example~2.3]{Ber24}.
-In characteristic $7$ there is a regular del Pezzo surface of degree $2$ whose geometric base change has a singular point of type $\mathrm A_6$, so it is not smooth \cite[Example~2.3]{MS24}.
+\begin{maincor}[Smoothness over a local domain, proof on p.~\pageref{proof:cor-F}]\label{cor:intro-dvr}
+Let $R$ be a Noetherian local domain with fraction field $K$ and residue field $k$ of characteristic $p>0$.
+Let $\mathcal X\to\Spec R$ be flat and projective with generic fibre $X_K$ and special fibre $X_0$.
+Assume that $X_0$ is a regular surface with $H^0(X_0,\O_{X_0}) = k$ and $-K_{X_0}$ nef.
+Then $\mathcal X$ is smooth over $R$ if any of the following holds.
+\begin{enumerate}
+\item $p\geq 23$.
+\item $p\geq 7$ and $H^1(X_0,\O_{X_0})\neq 0$.
+\item $p\geq 11$ and $\chi(\O_{X_K})\neq 2$.
+\item $p\geq 13$, $R$ is henselian and $\operatorname{ind}(X_K)>1$.
+\end{enumerate}
+\end{maincor}
 
-The genus-one argument uses a local result for minimal regular models over excellent discrete valuation rings of equal characteristic $p>0$.
-If the Jacobian has good reduction and the closed fibre is reduced, then the discrepancy $b$ between the lattices of relative differentials is either zero, in which case the model is smooth, or at least $p-1$ (Corollary~\ref{lem:congruence}).
-For the surfaces considered here, a tame base change gives $b\leq 11$, so this local result supplies the contradiction for $p\geq 13$ in the potentially good reduction case.
+The bound $p\geq 23$ in Corollary~\ref{cor:intro-dvr}\,\textup{(1)} is optimal even in mixed characteristic.
+Proposition~\ref{prop:small-primes-lift} lifts the example for $p = 19$ to a regular flat projective model over $\ZZ[c]_{(19)}$ with K3 generic fibre and trivial relative canonical sheaf.
 
-\subsection{Proof strategy of Theorem~\ref{thm:main}}
+\subsection{Strategy of the proofs}
+\colorlet{proofText}{black}
+\colorlet{proofReference}{brown!63!black}
+\colorlet{proofHeading}{brown!42!black}
+\newcommand{\proofheading}[1]{{\normalsize\bfseries\color{proofHeading}#1}\\[3pt]}
+\newcommand{\proofref}[1]{\\[3pt]{\footnotesize\color{proofReference}(#1)}}
+\tikzset{
+  proof box/.style={draw=black!55, fill=white, rounded corners=3pt, text=proofText,
+    align=flush center, font=\small, inner xsep=5pt, inner ysep=6pt,
+    anchor=north, text width=7.2cm},
+  proof step/.style={proof box, minimum height=25mm},
+  proof wide/.style={proof box, text width=15.4cm},
+  proof assumption/.style={fill=brown!9, text=proofHeading, font=\normalsize\bfseries},
+  proof result/.style={fill=brown!19, minimum height=24mm},
+  proof line/.style={draw=black!78, line width=.6pt},
+  proof arrow/.style={proof line, -latex, rounded corners=3pt},
+  answer/.style={font=\footnotesize\bfseries, text=proofHeading}
+}
 
-Suppose that $p\geq 13$ and that $X$ is not geometrically normal.
-We may assume that $k$ is $F$-finite and separably closed.
-The main step in the genus-one case compares the relative dualizing sheaves of the fibration and its Jacobian after tame base change.
-In the anisotropic case, we contract a negative curve while preserving failure of geometric normality, then exclude the resulting surface of Picard number one.
-Figure~\ref{fig:strategy-main} shows the structure of the argument.
+\noindent\textbf{Geometric normality.}
+Assume $p\geq 13$ and suppose that $X_{\bar k}$ is not normal.
+After reducing to an $F$-finite separably closed field, we look for a fibration on $X$.
+The decisive question is whether $\Pic(X)$ contains a nonzero class of square zero (Figure~\ref{fig:strategy-main}).
 
-\begin{figure}[ht]
-\centering
+In the \emph{isotropic case}, such a class gives a genus-one fibration with smooth generic fibre.
+We test normality of $X_{\bar k}$ fibre by fibre, according to the reduction of the Jacobian.
+The difficult case is additive reduction, which becomes good or multiplicative after a tame base change.
+When the Jacobian acquires good reduction, we compare the lattices of differentials of the genus-one curve and its Jacobian.
+A conductor calculation shows that any positive discrepancy is at least $p-1$.
+For $p\geq 13$ the global bound coming from $\omega_X\cong\O_X$ is strictly smaller, so the lattices coincide and the new minimal regular model is smooth.
+The possibility of a positive discrepancy in characteristic $11$ leads to our counterexample.
+
+In the \emph{anisotropic case}, we contract a negative curve chosen so that the resulting surface $X'$ still fails to be geometrically normal.
+This reduces the Picard number to one, making the conductor ample on the normalization of $X'_{\bar k}$.
+The minimal resolution of this normalization admits a ruling.
+The conductor restricts how the fibres meet the exceptional curves, and the local fundamental groups constrain the determinant of their intersection matrix.
+We show that these restrictions exclude every possible ruling.
+
+\par\bigskip
+{\centering\small
 \begin{tikzpicture}[
-  box/.style={draw, rounded corners, align=flush center, font=\small, inner sep=4pt},
-  last/.style={box, fill=gray!12},
-  lab/.style={font=\footnotesize, fill=white, inner sep=1pt},
+  proof step/.append style={minimum height=26mm},
+  reduction case/.style={proof step, text width=32.5mm, minimum height=42mm},
+  ruling step/.style={proof step, minimum height=18mm, inner ysep=3pt},
+  proof result/.append style={minimum height=22mm}
 ]
-\node[box, text width=11cm] (s) at (0,0) {Assume $p\geq 13$, and $X$ is not geometrically normal};
-\node[box, text width=11cm, anchor=north] (a) at ([yshift=-5mm]s.south) {$\omega_X\cong\O_X$, $H^1(X,\O_X) = 0$ and $\chi(\O_X) = 2$ \quad(Section~\ref{sec:torsors})};
-\node[box, text width=11cm, anchor=north] (b) at ([yshift=-5mm]a.south) {$\Pic(X)$ is an even lattice with $\lvert\det\rvert = p^a$ \quad(Section~\ref{sec:torsors})};
-\node[box, text width=7.4cm, anchor=north] (c) at ([xshift=-4.2cm,yshift=-13mm]b.south) {Genus-one fibration $f\from X\to\PP^1$, with $J$ the Jacobian of its generic fibre \quad(Section~\ref{sec:genus-one})};
-\node[box, text width=6.2cm, anchor=north] (d) at ([xshift=4.4cm,yshift=-13mm]b.south) {$\rho(X) = 2$; contracting a negative curve gives $X\to X'$ with $\rho(X') = 1$ and $X'$ not geometrically normal \quad(Section~\ref{sec:rank-two})};
-\node[box, text width=3.45cm, anchor=north] (c1) at ([xshift=-1.95cm,yshift=-5mm]c.south) {Good or multiplicative reduction: normal by reduction theory};
-\node[box, text width=3.45cm, anchor=north] (c2) at ([xshift=1.95cm,yshift=-5mm]c.south) {Additive reduction: after a tame base change, $J$ has good reduction ($b = 0$, as $(p-1)\mid b\leq 11$) or multiplicative reduction (different exponent $\leq 3<p-1$)};
-\node[last, text width=7.4cm, anchor=north] (ce) at ([xshift=-1.95cm,yshift=-5mm]c2.south) {$X_{\bar k}$ is normal along every fibre of $f$: contradiction \quad(Proposition~\ref{prop:genus-one})};
-\node[last, text width=6.2cm, anchor=north] (e) at ([yshift=-5mm]d.south) {The normalization $S'$ of $X'_{\bar k}$ is rational with $-K_{S'}\sim(p-1)D'$ for a nonzero effective $\ZZ$-divisor $D'$. The resolution configurations give $(-K_{S'})\cdot A\notin(p-1)\ZZ_{>0}$ for a suitable ample Cartier divisor $A$ on $S'$, a contradiction \quad(Section~\ref{sec:rank-one})};
-\draw[->] (s) -- (a);
-\draw[->] (a) -- (b);
-\draw[->] (b.south) -- ++(0,-6.5mm) -| node[lab, pos=0.25] {isotropic class} (c.north);
-\draw[->] (b.south) -- ++(0,-6.5mm) -| node[lab, pos=0.25] {no isotropic class} (d.north);
-\draw[->] (c.south) -- ++(0,-2.5mm) -| (c1.north);
-\draw[->] (c.south) -- ++(0,-2.5mm) -| (c2.north);
-\draw[->] (c1.south) -- (c1.south |- ce.north);
-\draw[->] (c2.south) -- (c2.south |- ce.north);
-\draw[->] (d) -- (e);
+\hypersetup{linkcolor=proofReference}
+\node[proof wide, proof assumption] (assumption) at (0,0)
+  {Suppose $p\geq 13$ and $X_{\bar k}$ is not normal.};
+\node[proof wide] (start) at ([yshift=-6mm]assumption.south)
+  {Then $\omega_X\cong\O_X$, $H^1(X,\O_X)=0$ and $\Pic(X)$ is an even lattice with $\lvert\det\Pic(X)\rvert$ a power of $p$.
+   \proofref{Prop.~\ref{prop:cohomology}}};
+\node[text=proofText, inner xsep=5pt] (question) at ([yshift=-7mm]start.south)
+  {Is there a nonzero $D\in\Pic(X)$ with $D^2=0$?};
+\node[proof step] (fibration) at ([xshift=-4.1cm,yshift=-17mm]start.south)
+  {\proofheading{Isotropic case}
+   $X$ admits a genus-one fibration $f\from X\to\PP^1_k$\\
+   with smooth generic fibre.\\
+   We study the reduction of its Jacobian.
+   \proofref{Prop.~\ref{prop:dichotomy}\,\textup{(1)} and Lem.~\ref{lem:base}\,\textup{(1)}}};
+\node[proof step] (contract) at ([xshift=4.1cm,yshift=-17mm]start.south)
+  {\proofheading{Anisotropic case}
+   We contract a negative curve on $X$ to obtain\\
+   a surface $X'$ with $\rho(X') = 1$ such that\\
+   $X'_{\bar k}$ is still non-normal.
+   \proofref{Prop.~\ref{prop:dichotomy}\,\textup{(2)} and Cor.~\ref{cor:rank-two}}};
+\node[reduction case] (direct) at ([xshift=-19.75mm,yshift=-6mm]fibration.south)
+  {\proofheading{Good or\\multiplicative\\reduction}
+   A direct analysis of the local model shows that $X_{\bar k}$ is normal along the geometric fibre.
+   \proofref{Lems.~\ref{lem:good} and~\ref{lem:multiplicative}}};
+\node[reduction case] (additive) at ([xshift=19.75mm,yshift=-6mm]fibration.south)
+  {\proofheading{Additive\\reduction}
+   Tame base change gives smoothness of $X$ along the fibre.
+   In the potentially good case we use the local bound.
+   \proofref{Props.~\ref{prop:local-hodge-bound} and~\ref{prop:additive}}};
+\node[ruling step] (ruling) at ([yshift=-6mm]contract.south)
+  {\proofheading{Existence of a ruling {\normalfont\footnotesize\color{proofReference}(Lem.~\ref{lem:rank-one-setup})}}
+   The normalization of $X'_{\bar k}$ has ample conductor.\\
+   Its minimal resolution $T'$ is rational with a\\
+   negative curve, so it admits a ruling.};
+\node[ruling step] (constraints) at ([yshift=-6mm]ruling.south)
+  {\proofheading{Numerical constraints {\normalfont\footnotesize\color{proofReference}(Lems.~\ref{lem:rank-one-setup} and~\ref{lem:ruling})}}
+   The conductor bounds the fibre degree.\\
+   The local fundamental groups constrain the\\
+   determinant of the exceptional lattice.};
+\node[proof box, proof result] (normal) at ([xshift=19.75mm,yshift=-6mm]direct.south)
+  {\proofheading{$X$ is geometrically normal.}
+   The surface $X_{\bar k}$ is normal along\\
+   every geometric fibre of $f$.
+   \proofref{Prop.~\ref{prop:genus-one}}};
+\node[proof box, proof result] (impossible) at ([yshift=-6mm]constraints.south)
+  {\proofheading{No such ruling exists.}
+   These constraints exclude both $\PP^1$-bundles\\
+   and rulings with reducible fibres.
+   \proofref{Prop.~\ref{prop:rank-one}}};
+\draw[proof arrow] (assumption.south) -- (start.north);
+\draw[proof line] (start.south) -- (question.north);
+\draw[proof arrow] (question.west) -| node[pos=.75,right,answer] {Yes} (fibration.north);
+\draw[proof arrow] (question.east) -| node[pos=.75,left,answer] {No} (contract.north);
+\draw[proof arrow] (fibration.south) -- ++(0,-3mm) -| (direct.north);
+\draw[proof arrow] (fibration.south) -- ++(0,-3mm) -| (additive.north);
+\draw[proof arrow] (contract.south) -- (ruling.north);
+\draw[proof arrow] (direct.south) -- (direct.south |- normal.north);
+\draw[proof arrow] (additive.south) -- (additive.south |- normal.north);
+\draw[proof arrow] (ruling.south) -- (constraints.north);
+\draw[proof arrow] (constraints.south) -- (impossible.north);
 \end{tikzpicture}
-\caption{Structure of the proof of Theorem~\ref{thm:main}.}
+\captionof{figure}{The two contradictions proving geometric normality in Theorem~\ref{thm:main}.}
 \label{fig:strategy-main}
-\end{figure}
+\par}
+\bigskip
 
-\subsection{Proof strategy of Theorem~\ref{thm:intro-smooth}}
+\noindent\textbf{Smoothness.}
+Once $V = X_{\bar k}$ is normal, its singularities are isolated.
+Regularity of $X$ gives local lower bounds on the geometric genera of the singularities and the number of exceptional curves on the minimal resolution, while $K_V\equiv 0$ gives global upper bounds on the same quantities (Figure~\ref{fig:strategy-smooth}).
 
-Assume now that $p\geq 23$.
-By Theorem~\ref{thm:main}, the geometric surface $Y := X_{\bar k}$ is normal.
-We may assume that $k$ is $F$-finite and separably closed.
-The elliptic case is excluded by combining a local bound $d\leq 3$ on the degree of the singularity with a computer-assisted enumeration forcing $d = 4$.
-The computation is needed only when $p\equiv 1\pmod 4$ and $p\leq 6912$.
-Figure~\ref{fig:strategy-smooth} shows the structure of the argument.
+We first show that the minimal resolution $T\to V$ is crepant.
+Otherwise $T$ would be rational, and a cohomology calculation would force a non-rational singularity of geometric genus one.
+Here regularity of $X$ enters through a derivation of the local ring at the singularity \cite[Theorem~5.3]{Sch08}.
+The derivation allows us to choose a coordinate $t$ that enters the local equations only through terms divisible by $t^p$.
+This leaves enough independent classes in a local quotient to force the geometric genus to be at least two for $p\geq 13$, a contradiction.
 
-\begin{figure}[ht]
-\centering
+Crepancy reduces the problem to counting exceptional curves.
+Each singularity is a rational double point, and regularity of $X$ forces its exceptional chain to have at least $p-1$ components.
+On the other hand, $K_T\equiv 0$ gives a uniform bound of $21$ on the total number of exceptional curves.
+This leaves room for at most one singularity when $p\geq 13$ and none when $p\geq 23$.
+
+\par\bigskip
+{\centering\small
 \begin{tikzpicture}[
-  box/.style={draw, rounded corners, align=flush center, font=\small, inner sep=4pt},
-  last/.style={box, fill=gray!12},
-  lab/.style={font=\footnotesize, fill=white, inner sep=1pt},
+  comparison/.style={text=proofText, inner xsep=5pt, inner ysep=1pt},
+  proof wide/.append style={inner ysep=4pt},
+  proof step/.append style={minimum height=26mm},
+  proof result/.append style={minimum height=22mm}
 ]
-\node[box, text width=11cm] (s) at (0,0) {Assume $p\geq 23$, and the surface $Y = X_{\bar k}$, which is normal by Theorem~\ref{thm:main}, is singular};
-\node[box, text width=11cm, anchor=north] (a) at ([yshift=-5mm]s.south) {Every rational double point of $Y$ has type $\mathrm A_{p^e-1}$, $e\geq 1$ \quad(Lemma~\ref{lem:geometric-rdp})};
-\node[box, text width=11cm, anchor=north] (b) at ([yshift=-5mm]a.south) {For the minimal resolution $T\to Y$, either $K_T\equiv 0$ or $T$ is rational \quad(Lemma~\ref{lem:smooth-structure})};
-\node[last, text width=6.2cm, anchor=north] (l) at ([xshift=-4.2cm,yshift=-13mm]b.south) {Only rational double points: at least $p-1\geq 22$ exceptional curves over each, but at most $21$ in total: contradiction};
-\node[box, text width=6.2cm, anchor=north] (r) at ([xshift=4.2cm,yshift=-13mm]b.south) {One elliptic singularity, of degree $1\leq d\leq 4$; all other singular points are rational double points};
-\node[box, text width=6.2cm, anchor=north] (c) at ([yshift=-5mm]r.south) {Section~\ref{sec:genus-one} excludes genus-one fibrations, so $\rho(X) = 2$ and $p\equiv 1\pmod 4$. The $8+d$ exceptional curves have $\lvert\det\rvert = p^e$ with $e\geq 1$: finitely many configurations \quad(Section~\ref{sec:smooth})};
-\node[last, text width=6.2cm, anchor=north] (d) at ([yshift=-5mm]c.south) {The tangent cone gives $d\leq 3$ (Lemma~\ref{lem:smooth-tangent}), and the computer-assisted enumeration gives $d = 4$ (Proposition~\ref{prop:smooth-enum}): contradiction};
-\draw[->] (s) -- (a);
-\draw[->] (a) -- (b);
-\draw[->] (b.south) -- ++(0,-6.5mm) -| node[lab, pos=0.25] {$K_T\equiv 0$} (l.north);
-\draw[->] (b.south) -- ++(0,-6.5mm) -| node[lab, pos=0.25] {$T$ rational} (r.north);
-\draw[->] (r) -- (c);
-\draw[->] (c) -- (d);
+\hypersetup{linkcolor=proofReference}
+\node[proof wide, proof assumption] (resolution) at (0,0)
+  {Suppose $p\geq 13$ and let $\mu\from T\to V = X_{\bar k}$ be the minimal resolution.};
+\node[comparison] (genusquestion) at ([yshift=-5mm]resolution.south)
+  {Can $\mu$ fail to be crepant?};
+\node[proof step] (globalgenus) at ([xshift=-4.1cm,yshift=-10mm]resolution.south)
+  {\proofheading{Global geometry would give $p_g(P) = 1$}
+   If $\mu$ were not crepant, $T$ would be rational.\\
+   Leray and duality would give $\sum_Q p_g(Q) = 1$,\\
+   so some singularity $P$ would be non-rational.
+   \proofref{Lem.~\ref{lem:smooth-structure}\,\textup{(2)}}};
+\node[proof step] (localgenus) at ([xshift=4.1cm,yshift=-10mm]resolution.south)
+  {\proofheading{Local equations force $p_g(P)\geq 2$}
+   At any non-rational singularity $P$, the\\
+   derivation coming from regularity of $X$\\
+   gives $p_g(P)\geq\lfloor p/6\rfloor\geq 2$.
+   \proofref{Thm.~\ref{thm:local-genus-bound}}};
+\node[proof wide] (crepant) at ([xshift=4.1cm,yshift=-6mm]globalgenus.south)
+  {\proofheading{The genus bounds contradict each other, so $\mu$ is crepant.}
+   Hence $K_T = \mu^*K_V\equiv 0$, and adjunction shows that every singularity of $V$ is a rational double point.
+   \proofref{Cor.~\ref{prop:no-elliptic} and Lem.~\ref{lem:smooth-structure}\,\textup{(1)}}};
+\node[comparison] (curvequestion) at ([yshift=-5mm]crepant.south)
+  {How many singular points can $V$ have?};
+\node[proof step] (rank) at ([xshift=-4.1cm,yshift=-10mm]crepant.south)
+  {\proofheading{At most $21$ curves in total}
+   Since $K_T\equiv 0$, classification gives $b_2(T)\leq 22$.\\
+   The exceptional curves are independent and\\
+   orthogonal to the pullback of an ample class.
+   \proofref{Proof of Thm.~\ref{thm:smooth}}};
+\node[proof step] (type) at ([xshift=4.1cm,yshift=-10mm]crepant.south)
+  {\proofheading{At least $p-1$ curves per singularity}
+   Regularity of $X$ restricts each singularity\\
+   to type $\mathrm A_{p^e-1}$ with $e\geq 1$.
+   Its exceptional\\
+   chain therefore has $p^e-1$ curves.
+   \proofref{Cor.~\ref{lem:geometric-rdp}}};
+\node[proof wide] (count) at ([xshift=4.1cm,yshift=-6mm]rank.south)
+  {\proofheading{Since $2(p-1)>21$, there is at most one singular point.}
+   The bound $p^e-1\leq 21$ forces $e = 1$, so the only possible type is $\mathrm A_{p-1}$ and $V$ is strongly $F$-regular.
+   \proofref{Thm.~\ref{thm:smooth}\,\textup{(1), (3)}}};
+\node[comparison] (threshold) at ([yshift=-6mm]count.south)
+  {Would even one chain require more than $21$ curves?};
+\node[proof box, proof result] (smooth) at ([xshift=-4.1cm,yshift=-14mm]count.south)
+  {\proofheading{$p\geq 23$}
+   Since $p-1\geq 22$, no singular point can occur.\\
+   Hence $X$ is smooth over $k$.
+   \proofref{Thm.~\ref{thm:smooth}\,\textup{(2)}}};
+\node[proof box, proof result] (small) at ([xshift=4.1cm,yshift=-14mm]count.south)
+  {\proofheading{$p\in\{13,17,19\}$}
+   If $V$ is singular, its unique singularity has type\\
+   $\mathrm A_{p-1}$, $T$ is a K3 surface and $\omega_X\cong\O_X$.
+   \proofref{Thm.~\ref{thm:smooth}\,\textup{(3)}}};
+\draw[proof line] (resolution.south) -- (genusquestion.north);
+\draw[proof arrow] (genusquestion.west) -| (globalgenus.north);
+\draw[proof arrow] (genusquestion.east) -| (localgenus.north);
+\draw[proof arrow] (globalgenus.south) -- (globalgenus.south |- crepant.north);
+\draw[proof arrow] (localgenus.south) -- (localgenus.south |- crepant.north);
+\draw[proof line] (crepant.south) -- (curvequestion.north);
+\draw[proof arrow] (curvequestion.west) -| (rank.north);
+\draw[proof arrow] (curvequestion.east) -| (type.north);
+\draw[proof arrow] (rank.south) -- (rank.south |- count.north);
+\draw[proof arrow] (type.south) -- (type.south |- count.north);
+\draw[proof line] (count.south) -- (threshold.north);
+\draw[proof arrow] (threshold.west) -| node[pos=.75,right,answer] {Yes} (smooth.north);
+\draw[proof arrow] (threshold.east) -| node[pos=.75,left,answer] {No} (small.north);
 \end{tikzpicture}
-\caption{Structure of the proof of Theorem~\ref{thm:intro-smooth}.}
+\captionof{figure}{Smoothness in Theorem~\ref{thm:intro-smooth}. Example~\ref{ex:small-primes} realizes the singular case for each of the three primes.}
 \label{fig:strategy-smooth}
-\end{figure}
+\par}
 
 \subsection*{Acknowledgements}
 The author thanks Lei Zhang for sharing an initial draft of this work, which was generated by Jie Liu using ChatGPT.
 That draft showed that the surfaces studied here are smooth for $p\geq p_0$, with an ineffective constant $p_0$.
-The author improved this result with the help of Claude Code, and contributed mainly by reorganizing the exposition.
+The author sharpened the result using AI and reorganize the exposition of the proofs.

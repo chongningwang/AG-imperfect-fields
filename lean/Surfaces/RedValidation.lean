@@ -22,6 +22,12 @@ universe u
 variable {k : Type u} [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))]
   {ω η : InvertibleSheaf X} {p : ℕ}
 
+/-- Check the public conclusion independently of the packaged statement. -/
+theorem regular_integral [CharP k p] (hp : 7 ≤ p) (h : RegularSurface k X)
+    (can : IsCanonical k X ω) (nef : TestDegrees k X ω (· ≤ 0)) :
+    GeometricallyIntegral (X ↘ Spec (.of k)) :=
+  Surfaces.Eff.regularCase hp h ω can nef
+
 /-- The two traces give mutually inverse maps between canonical modules. -/
 theorem canonical_iso (hω : IsCanonical k X ω) (hη : IsCanonical k X η) :
     Nonempty (ω.obj ≅ η.obj) := by

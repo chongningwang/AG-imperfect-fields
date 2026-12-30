@@ -1,10 +1,12 @@
+import Surfaces.Geonormal.AdditiveReduction
 import Surfaces.Geonormal.Smoothness
-import Surfaces.Eff.CaseCLarge
-import Surfaces.Normality.Scheme
+import Surfaces.Eff.CaseCFive
+import Surfaces.Inseparable.Normality.Scheme
 import SurfaceLib.AlgebraicGeometry.GeometricNormality
 import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 import Geonormal.P11.Example
-import Surfaces.Geonormal.ResolutionGenus
+import Surfaces.Geonormal.BranchPrincipal
+import Surfaces.Geonormal.MainResults
 /-! Checked examples for the Geonormal blueprint. See README.md for the pinned environment. -/
 
 open AlgebraicGeometry CategoryTheory TauCeti.AlgebraicGeometry Surfaces.Red Surfaces.Eff
@@ -42,28 +44,27 @@ theorem p11Nonnormal :
   intro K _ y Z fst snd sq
   exact (normalityBridge Z).mpr (h y fst snd sq)
 
-/-- Proposition 3.3(1) for a line class, conditional on the Eff geometry input. -/
+/-- Proposition 3.3(1) for a line class. -/
 theorem picardTrivial [Fact p.Prime] [CharP k p] (hp : 7 ≤ p)
-    (geom : SurfaceGeometryIn.{u} p) (h : RegularSurface k X)
+    (h : RegularSurface k X)
     (ω : InvertibleSheaf X) (can : IsCanonical k X ω) (deg : TestDegrees k X ω (· = 0))
     (nn : ¬ GeomNormal k X) (L : LineBundleClass X) (hL : NumTrivial k X L) : L = 1 :=
-  caseC_large hp geom h can ((numTrivial_mk ω).mpr deg) nn hL
+  line_trivial_ge_seven hp h can ((numTrivial_mk ω).mpr deg) nn hL
 
 /-- Numerical alternative in the potentially good branch of Proposition 5.13. -/
 theorem additiveBound (hp : p.Prime) (h : 11 ≤ p) (b : ℕ)
-    (hb : b ≤ 11) (hd : p - 1 ∣ b) : b = 0 ∨ (p = 11 ∧ b = 10) := by
-  have h12 : p ≠ 12 := by
-    intro he
-    subst p
-    exact (by decide : ¬ Nat.Prime 12) hp
-  by_cases h0 : b = 0
-  · exact Or.inl h0
-  have hle := Nat.le_of_dvd (by omega : 0 < b) hd
-  have hp11 : p = 11 := by omega
-  subst p
-  have hd10 : 10 ∣ b := hd
-  right
-  omega
+    (hb : b ≤ 11) (hd : p - 1 ∣ b) : b = 0 ∨ (p = 11 ∧ b = 10) :=
+  Surfaces.Geonormal.GenusOne.additiveBound hp h b hb hd
+
+/-! The local numerical inputs and both additive branches of Proposition 5.13. -/
+#print Surfaces.Geonormal.GenusOne.LocalBounds
+#print Surfaces.Geonormal.GenusOne.GoodChange
+#print axioms Surfaces.Geonormal.GenusOne.LocalBounds.small
+#print axioms Surfaces.Geonormal.GenusOne.GoodChange.table
+#print axioms Surfaces.Geonormal.GenusOne.GoodChange.upper
+#print axioms Surfaces.Geonormal.GenusOne.GoodChange.alternative
+#print axioms Surfaces.Geonormal.GenusOne.GoodChange.zero_of_thirteen
+#print axioms Surfaces.Geonormal.GenusOne.multiplicative_bound
 
 /-- Residual primes in Theorem 8.1 once the exceptional curve bound is known. -/
 theorem singularPrime (hp : p.Prime) (h : 13 ≤ p) (hc : p - 1 ≤ 21) :
@@ -87,10 +88,19 @@ end GeonormalPlan
 #check GeonormalPlan.SmoothnessTarget
 #print axioms GeonormalPlan.normalityBridge
 #print axioms GeonormalPlan.p11Nonnormal
-#check Surfaces.Eff.caseC_large
+#check Surfaces.Eff.line_trivial_ge_seven
+#print Surfaces.Geonormal.ReducedCases
+#print Surfaces.Geonormal.CrepancyInputs
+#check Surfaces.Geonormal.theorem_7_6
+#check Surfaces.Geonormal.theorem_A_1
+#check Surfaces.Geonormal.theorem_B_1_2
 #check Surfaces.Normality.rootNormality
 #print axioms Surfaces.Normality.rootNormality
-#print axioms Surfaces.Eff.caseC_large
+#print axioms Surfaces.Eff.line_trivial_ge_seven
+#print axioms Surfaces.Eff.regularCase
+#print axioms Surfaces.Eff.CanonicalExistence.canonicalExists
+#print axioms Surfaces.Eff.CanonicalExistence.resolutionTheory_iff_resolution
+#print axioms Surfaces.Eff.CanonicalExistence.geometry_iff_resolution
 
 #check Surfaces.Geonormal.noRuling
 #print axioms Surfaces.Geonormal.fourCoefficients
@@ -408,6 +418,18 @@ end GeonormalPlan
 #print axioms Surfaces.Geonormal.geomNormalOfExtension
 #print axioms Surfaces.Geonormal.normalOfSmallModel
 #print axioms Surfaces.Geonormal.Transported.impossible
+/-! Closed fibres in Proposition 5.2. -/
+#print Surfaces.Geonormal.GenusOneMap
+#print Surfaces.Geonormal.GenusOne.FibreInput
+#print Surfaces.Geonormal.GenusOne.FibreInputs
+#print Surfaces.Geonormal.BranchInputs
+#print axioms Surfaces.Geonormal.GenusOne.normal_of_closed_stalks
+#print axioms Surfaces.Geonormal.GenusOne.normal_at_smooth
+#print axioms Surfaces.Geonormal.GenusOne.nonsmooth
+#print axioms Surfaces.Geonormal.GenusOne.proposition_5_2
+#print axioms Surfaces.Geonormal.GenusOne.smooth_of_gt_23
+#print axioms Surfaces.Geonormal.GenusOne.normal_of_fibration
+
 #print axioms Surfaces.Geonormal.normalOfCases
 #print axioms Surfaces.Geonormal.NormalityInputs.small
 #print axioms Surfaces.Geonormal.geometricNormality
@@ -631,6 +653,154 @@ end GeonormalPlan
 #print axioms Surfaces.Geonormal.Taylor.ReferenceResolution.h1Dim_eq
 #print axioms Surfaces.Geonormal.Taylor.localGeometricGenus_eq
 #print axioms Surfaces.Geonormal.Taylor.local_geometric_genus_bound
+#print axioms Surfaces.Geonormal.Taylor.modification_punctured_iso
+#print axioms Surfaces.Geonormal.Taylor.ReferenceResolution.ofPullback
+#print axioms Surfaces.Geonormal.Taylor.ReferenceResolution.ofOpenModel
+#print axioms Surfaces.Geonormal.Taylor.ReferenceResolution.ofNeighborhood
+#print axioms Surfaces.Geonormal.Taylor.ReferenceResolution.exists_of_projective_model
+#print axioms Surfaces.Geonormal.Taylor.local_geometric_genus_of_neighborhood
+#print axioms Surfaces.Geonormal.Taylor.finite_open_normalization
+#print axioms Surfaces.Geonormal.Taylor.normal_projective_model
+#print axioms Surfaces.Geonormal.Taylor.ReferenceResolution.exists_of_resolutionExists
+#print axioms Surfaces.Geonormal.Taylor.local_geometric_genus_of_resolutionExists
+#print axioms Surfaces.Geonormal.smooth_at_regular
+#print axioms Surfaces.Geonormal.singular_eq_compl_smoothLocus
+#print axioms Surfaces.Geonormal.Singular.isClosed
+#print axioms Surfaces.Geonormal.singular_finite
+#print axioms Surfaces.Geonormal.exists_affine_isolated
+#print axioms Surfaces.Geonormal.Taylor.ReferenceResolution.exists_of_isolated
+#print axioms Surfaces.Geonormal.Taylor.local_geometric_genus_of_isolated
+#print axioms Surfaces.Geonormal.HasLocalResolution.reference
+#print axioms Surfaces.Geonormal.geometricGenusAt_eq
+#print axioms Surfaces.Geonormal.theorem_8_3
+#print axioms Surfaces.Geonormal.Taylor.finite_over_blowup_iso
+#print axioms Surfaces.Geonormal.Taylor.normalized_point_blowup
+#print axioms Surfaces.Geonormal.Taylor.singular_image_of_blowup
+#print axioms Surfaces.Geonormal.Taylor.isolated_blowup_step
+#print axioms Surfaces.Geonormal.Taylor.rank_multiset_lt
+#print axioms Surfaces.Geonormal.Taylor.NormalizedTower.modification
+#print axioms Surfaces.Geonormal.Taylor.SingularityRank.away
+#print axioms Surfaces.Geonormal.Taylor.SingularityRank.resolve
+#print axioms Surfaces.Geonormal.Taylor.SingularityRank.isolated
+#print axioms Surfaces.Geonormal.Taylor.local_geometric_genus_of_rank
+#print axioms Surfaces.Geonormal.Taylor.center_extension_principal
+#print axioms Surfaces.Geonormal.Taylor.center_extension_lt
+#print axioms Surfaces.Geonormal.Taylor.singularStep_of_blowup
+#print axioms Surfaces.Geonormal.Taylor.branchRank
+#print axioms Surfaces.Geonormal.Taylor.SingularityRank.noInfiniteBranch
+#print axioms Surfaces.Geonormal.Taylor.noInfiniteBranch_iff_rank
+#print axioms Surfaces.Geonormal.Taylor.isolatedResolution_of_noInfiniteBranch
+#print axioms Surfaces.Geonormal.Taylor.local_geometric_genus_of_noInfiniteBranch
+#print axioms Surfaces.Geonormal.Taylor.ExceptionalFactor.jacobian_succ
+#print axioms Surfaces.Geonormal.Taylor.jacobian_mem_pow
+#print axioms Surfaces.Geonormal.Taylor.jacobian_eq_zero
+#print axioms Surfaces.Geonormal.Taylor.jacobian_length_bound
+#print axioms Surfaces.Geonormal.Taylor.BranchStepOver.step
+#print axioms Surfaces.Geonormal.Taylor.BranchStepOver.factor
+#print axioms Surfaces.Geonormal.Taylor.branch_length_bound
+#print axioms Surfaces.Geonormal.Taylor.infinite_branch_jacobian_zero
+#print axioms Surfaces.Geonormal.Taylor.surface_derivations
+#print axioms Surfaces.Geonormal.Taylor.clear_field_derivation
+#print axioms Surfaces.Geonormal.Taylor.exists_nonzero_jacobian
+#print axioms Surfaces.Geonormal.Taylor.local_model_branch_bound
+#print axioms Surfaces.Geonormal.Taylor.no_divisorial_branch
+#print axioms Surfaces.Geonormal.Taylor.no_divisorial_branch_of_surface
+#print axioms Surfaces.Geonormal.Taylor.SingularStep.extend
+#print axioms Surfaces.Geonormal.Taylor.valuation_above_sequence
+#print axioms Surfaces.Geonormal.Taylor.valuation_of_branch
+#print axioms Surfaces.Geonormal.Taylor.valuedBranch_of_start
+#print axioms Surfaces.Geonormal.Taylor.ValuedBranch.contains
+#print axioms Surfaces.Geonormal.Taylor.ValuedBranch.not_essFiniteType
+#print axioms Surfaces.Geonormal.Taylor.noInfiniteBranch_iff_noNonDivisorialBranch
+#print axioms Surfaces.Geonormal.Taylor.isolatedResolution_of_noNonDivisorialBranch
+#print axioms Surfaces.Geonormal.Taylor.place_essFiniteType
+#print axioms Surfaces.Geonormal.Taylor.valuation_essFiniteType
+#print axioms Surfaces.Geonormal.Taylor.residue_lift_subfield
+#print axioms Surfaces.Geonormal.Taylor.divisorial_of_transcendental_residue
+#print axioms Surfaces.Geonormal.Taylor.ValuedBranch.residue_bijective
+#print axioms Surfaces.Geonormal.Taylor.ValuedBranch.residue_constant
+#print axioms Surfaces.Geonormal.Taylor.ValuedBranch.cancel_leading
+#print axioms Surfaces.Geonormal.Taylor.isolatedResolution_of_no_rational_residue_branch
+#print axioms Surfaces.Geonormal.Taylor.exists_generator_of_principal_map
+#print axioms Surfaces.Geonormal.Taylor.BranchStepOver.parameter
+#print axioms Surfaces.Geonormal.Taylor.ValuedBranch.initial_nonunit
+#print axioms Surfaces.Geonormal.Taylor.ValuedBranch.exists_parameter
+#print axioms Surfaces.Geonormal.Taylor.ValuedBranch.Parameter.maximal
+#print axioms Surfaces.Geonormal.Taylor.ValuedBranch.Parameter.value_unique
+#print axioms Surfaces.Geonormal.Taylor.ValuedBranch.Parameter.value_le_next
+#print axioms Surfaces.Geonormal.Taylor.ValuedBranch.Parameter.strict_iff
+#print axioms Surfaces.Geonormal.Taylor.ValuedBranch.parameter_sequence
+#print axioms Surfaces.Geonormal.Taylor.ValuedBranch.Parameter.replace
+#print axioms Surfaces.Geonormal.Taylor.ValuedBranch.eventually_fixed_parameter
+#print axioms Surfaces.Geonormal.Taylor.ValuedBranch.Parameter.expand
+#print axioms Surfaces.Geonormal.Taylor.ValuedBranch.Parameter.cancel_twice
+#print axioms Surfaces.Geonormal.Taylor.ValuedBranch.fixed_parameter_expansion
+#print axioms Surfaces.Geonormal.Taylor.ValuedBranch.quotient_of_unit
+#print axioms Surfaces.Geonormal.Taylor.ValuedBranch.divide_fraction
+#print axioms Surfaces.Geonormal.Taylor.ValuedBranch.factor_denominator
+#print axioms Surfaces.Geonormal.Taylor.ValuedBranch.exists_denominator
+#print axioms Surfaces.Geonormal.Taylor.ValuedBranch.factor_on_later_chart
+#print axioms Surfaces.Geonormal.Taylor.ValuedBranch.mem_later_chart
+#print axioms Surfaces.Geonormal.Taylor.ValuedBranch.union_eq_valuation
+#print axioms Surfaces.Geonormal.Taylor.ValuedBranch.stable_generates
+#print axioms Surfaces.Geonormal.Taylor.ValuedBranch.isDVR
+#print axioms Surfaces.Geonormal.Taylor.completion_onto
+#print axioms Surfaces.Geonormal.Taylor.completion_prime
+#print axioms Surfaces.Geonormal.Taylor.ValuedBranch.chart_dimension
+#print axioms Surfaces.Geonormal.Taylor.ValuedBranch.maximalIdeal_map_inclusion
+#print axioms Surfaces.Geonormal.Taylor.ValuedBranch.residue_onto
+#print axioms Surfaces.Geonormal.Taylor.ValuedBranch.quotient_onto
+#print axioms Surfaces.Geonormal.Taylor.ValuedBranch.formal_curve
+#print axioms Surfaces.Geonormal.Taylor.hatMap_of
+#print axioms Surfaces.Geonormal.Taylor.hat_maximal
+#print axioms Surfaces.Geonormal.Taylor.hatMap_unique
+#print axioms Surfaces.Geonormal.Taylor.ValuedBranch.triangle
+#print axioms Surfaces.Geonormal.Taylor.ValuedBranch.curve_comap
+#print axioms Surfaces.Geonormal.Taylor.ValuedBranch.curve_properties
+#print axioms Surfaces.Geonormal.Taylor.ValuedBranch.transition_maximal
+#print axioms Surfaces.Geonormal.Taylor.ValuedBranch.exceptional_image
+#print axioms Surfaces.Geonormal.Taylor.ValuedBranch.exceptional_nonzero
+#print axioms Surfaces.Geonormal.Taylor.ValuedBranch.curve_division
+#print axioms Surfaces.Geonormal.Taylor.ValuedBranch.along_image
+#print axioms Surfaces.Geonormal.Taylor.ValuedBranch.parameter_transition
+#print axioms Surfaces.Geonormal.Taylor.ValuedBranch.curve_iterate
+#print axioms Surfaces.Geonormal.Taylor.ValuedBranch.parameter_mem
+#print axioms Surfaces.Geonormal.Taylor.ValuedBranch.toDVR_maximal
+#print axioms Surfaces.Geonormal.Taylor.ValuedBranch.curve_iff_orders
+#print axioms Surfaces.Geonormal.Taylor.ValuedBranch.eventual_unit
+#print axioms Surfaces.Geonormal.Taylor.frobenius_induction
+#print axioms Surfaces.Geonormal.Taylor.hat_frobenius_residue
+#print axioms Surfaces.Geonormal.Taylor.hat_differential_onto
+#print axioms Surfaces.Geonormal.Taylor.hat_generic_rank
+#print axioms Surfaces.Geonormal.Taylor.surface_hat_rank
+#print axioms Surfaces.Geonormal.Taylor.ValuedBranch.curve_rank
+#print axioms Surfaces.Geonormal.Taylor.ValuedBranch.curve_local_rank
+#print axioms Surfaces.Geonormal.Taylor.differential_kernel_principal
+#print axioms Surfaces.Geonormal.Taylor.cotangent_cyclic
+#print axioms Surfaces.Geonormal.Taylor.principal_of_differential_bound
+#print axioms Surfaces.Geonormal.Taylor.uniformizer_not_power
+#print axioms Surfaces.Geonormal.Taylor.dvr_frobenius_generator
+#print axioms Surfaces.Geonormal.Taylor.dvr_fraction_differential
+#print axioms Surfaces.Geonormal.Taylor.quotient_dvr_differential
+#print axioms Surfaces.Geonormal.Taylor.ValuedBranch.valuation_roots
+#print axioms Surfaces.Geonormal.Taylor.ValuedBranch.curve_differential
+#print axioms Surfaces.Geonormal.Taylor.ValuedBranch.curve_principal
+#print axioms Surfaces.Geonormal.Taylor.completed_curve_dim
+#print axioms Surfaces.Geonormal.Taylor.ValuedBranch.chart_cm
+#print axioms Surfaces.Geonormal.Taylor.ValuedBranch.curve_regular
+#print axioms Surfaces.Geonormal.Taylor.clear_ideal_denominators
+#print axioms Surfaces.Geonormal.Taylor.clear_principal_prime
+#print axioms Surfaces.Geonormal.Taylor.least_image_divisor
+#print axioms Surfaces.Geonormal.Taylor.principal_image
+#print axioms Surfaces.Geonormal.Taylor.ValuedBranch.parameter_regular
+#print axioms Surfaces.Geonormal.Taylor.ValuedBranch.along_compare
+#print axioms Surfaces.Geonormal.Taylor.ValuedBranch.eventually_principal
+#print axioms Surfaces.Geonormal.Taylor.ValuedBranch.along_of
+#print axioms Surfaces.Geonormal.Taylor.ValuedBranch.algebraic_difference
+#print axioms Surfaces.Geonormal.Taylor.ValuedBranch.curve_saturation
+#print axioms Surfaces.Geonormal.Taylor.ValuedBranch.curve_local_extension
+#print axioms Surfaces.Geonormal.Taylor.ValuedBranch.eventually_uniformizer
+#print axioms Surfaces.Geonormal.Taylor.ValuedBranch.curve_power_bound
 #print axioms Surfaces.Geonormal.LocalEstimate.ofKoszul
 #print axioms Surfaces.Geonormal.LocalEstimate.ofHypersurface
 #print axioms Surfaces.Geonormal.LocalEstimate.ofSection
@@ -641,3 +811,130 @@ end GeonormalPlan
 #print axioms Surfaces.Geonormal.classificationOfNormal
 #print axioms Surfaces.Geonormal.geometricClassification
 #print axioms Surfaces.Geonormal.smoothOfLargeCharacteristic
+
+/-! Main results using the local genus theorem. -/
+#print axioms Surfaces.Geonormal.positive_genus_bound
+#print axioms Surfaces.Geonormal.no_genus_one
+#print axioms Surfaces.Geonormal.crepant_of_slices
+#print axioms Surfaces.Geonormal.ChainBounds.single
+#print axioms Surfaces.Geonormal.ChainBounds.unique
+#print axioms Surfaces.Geonormal.ChainBounds.smooth
+#print axioms Surfaces.Geonormal.singular_of_chains
+#print axioms Surfaces.Geonormal.main_crepant
+#print axioms Surfaces.Geonormal.theorem_8_1_smooth
+#print axioms Surfaces.Geonormal.theorem_8_1
+#print axioms Surfaces.Geonormal.theorem_A_1
+#print axioms Surfaces.Geonormal.theorem_B_1_2
+
+/-! Theorem 7.6 and descent to a projective model. -/
+#print axioms Surfaces.Geonormal.finite_frobenius_of_generators
+#print axioms Surfaces.Geonormal.finite_frobenius_of_fg
+#print axioms Surfaces.Geonormal.separable_power_generation
+#print axioms Surfaces.Geonormal.finite_frobenius_of_separable
+#print axioms Surfaces.Geonormal.model_constants
+#print axioms Surfaces.Geonormal.model_surface
+#print axioms Surfaces.Geonormal.ProjectiveModel.small
+#print axioms Surfaces.Geonormal.ReducedCases.small
+#print axioms Surfaces.Geonormal.theorem_7_6_of_finite
+#print axioms Surfaces.Geonormal.theorem_7_6
+
+/-! Proposition 3.3(4–6) and the inputs to the dichotomy. -/
+#print axioms Surfaces.Eff.BlowupTower.h1_of_base
+#print axioms Surfaces.Geonormal.plane_h1
+#print axioms Surfaces.Geonormal.PlaneDomination.h1
+#print axioms Surfaces.Geonormal.PlaneDomination.descend
+#print axioms Surfaces.Geonormal.RootModel.h1
+#print axioms Surfaces.Geonormal.GenericCover.impossible
+#print axioms Surfaces.Geonormal.Nonnormal.vanishing
+#print axioms Surfaces.Geonormal.Nonnormal.euler
+#print axioms Surfaces.Geonormal.Nonnormal.square
+#print axioms Surfaces.Geonormal.BranchInputs.toCaseInputs
+
+/-! Divisorial nonnormality, Lemma 7.1 and Corollary 7.2. -/
+#print axioms Surfaces.Geonormal.finite_flat_cm
+#print axioms Surfaces.Geonormal.normal_of_finite_flat
+#print axioms Surfaces.Geonormal.Nonnormal.exists_defect
+#print axioms Surfaces.Geonormal.SupportedRay.distinct
+#print axioms Surfaces.Geonormal.SupportedRay.nonpos
+#print axioms Surfaces.Geonormal.SupportedRay.negative
+#print axioms Surfaces.Geonormal.normal_open
+#print axioms Surfaces.Geonormal.CurveContraction.only
+#print axioms Surfaces.Geonormal.second_curve
+#print axioms Surfaces.Geonormal.corollary_7_2
+
+/-! The contracted surface and normalization maps in Lemma 7.3. -/
+#print axioms Surfaces.Geonormal.BadContraction.dimension
+#print axioms Surfaces.Geonormal.BadContraction.constants
+#print axioms Surfaces.Geonormal.BadContraction.canonical_trivial
+#print axioms Surfaces.Geonormal.BadContraction.geometric_integral
+#print axioms Surfaces.Geonormal.irreducible_over_sepClosed
+#print axioms Surfaces.Geonormal.injective_of_powers
+#print axioms Surfaces.Geonormal.projection_integral
+#print axioms Surfaces.Geonormal.projection_homeomorph
+#print axioms Surfaces.Geonormal.primeEquiv_apply
+#print axioms Surfaces.Geonormal.prime_from_target
+#print axioms Surfaces.Geonormal.BadContraction.line_relation
+#print axioms Surfaces.Geonormal.power_from_target
+#print axioms Surfaces.Geonormal.BadContraction.rank_le
+#print axioms Surfaces.Geonormal.BadContraction.picard_one
+#print axioms Surfaces.Geonormal.rank_pos
+#print axioms Surfaces.Geonormal.cartier_of_doubles
+#print axioms Surfaces.Geonormal.first_projection
+#print axioms Surfaces.Geonormal.first_nonnormal
+#print axioms Surfaces.Geonormal.sourceConductor_generic
+#print axioms Surfaces.Geonormal.stalkIdeal_ne_bot_of_generic
+#print axioms Surfaces.Geonormal.conductorDivisor_exists
+#print Surfaces.Geonormal.Conductor.FiniteDivisibility
+#print axioms Surfaces.Geonormal.Conductor.normal_stage
+#print axioms Surfaces.Geonormal.Conductor.coheight_eq
+#print axioms Surfaces.Geonormal.Conductor.divisible_comap
+#print axioms Surfaces.Geonormal.Conductor.divisible_pullback
+#print axioms Surfaces.Geonormal.Conductor.algebraic_change
+#print Surfaces.Geonormal.NormalizationData
+#print axioms Surfaces.Geonormal.composite_modification
+#print axioms Surfaces.Geonormal.composite_over
+#print axioms Surfaces.Geonormal.composite_homeomorph
+#print axioms Surfaces.Geonormal.HasConductorOrders.divisorialPart
+#print axioms Surfaces.Geonormal.Conductor.order_bound
+#print axioms Surfaces.Geonormal.Conductor.counit
+#print axioms Surfaces.Geonormal.Conductor.evaluation
+#print axioms Surfaces.Geonormal.Conductor.evaluation_order
+#print axioms Surfaces.Geonormal.Conductor.adjunction
+#print axioms Surfaces.Geonormal.Conductor.integral_flat_cm
+#print axioms Surfaces.Geonormal.Conductor.cm_of_integral_flat
+#print axioms Surfaces.Geonormal.Conductor.extend_section
+#print axioms Surfaces.Geonormal.Conductor.stalk_range
+#print axioms Surfaces.Geonormal.Conductor.descends
+#print axioms Surfaces.Geonormal.Conductor.finite_adjunction
+#print axioms Surfaces.Geonormal.composite_conductor
+#print axioms Surfaces.Geonormal.projective_canonical
+#print axioms Surfaces.Geonormal.trivial_canonical_change
+#print Surfaces.Geonormal.ContractionGeometry
+#print Surfaces.Geonormal.ContractedFacts
+#print Surfaces.Geonormal.PointSequence.PolarizationFacts
+#print axioms Surfaces.Geonormal.lemma_7_3_1
+#print axioms Surfaces.Geonormal.lemma_7_3_2
+#print axioms Surfaces.Geonormal.PointSequence.pullbackRelation
+#print axioms Surfaces.Geonormal.PointSequence.Resolved.correction
+#print axioms Surfaces.Geonormal.PointSequence.Resolved.decomposition
+#print axioms Surfaces.Geonormal.PointSequence.lemma_7_3_4
+#print Surfaces.Geonormal.TransportInputs
+#print axioms Surfaces.Geonormal.BadContraction.prime_double
+#print axioms Surfaces.Geonormal.BadContraction.twice
+#print axioms Surfaces.Geonormal.BadContraction.positive
+#print axioms Surfaces.Geonormal.lemma_7_3
+
+/-! Conductors in the normalization tower for Lemma 7.3. -/
+#print axioms Surfaces.Geonormal.conductor_comp_le
+#print axioms Surfaces.Geonormal.conductor_tower_le
+#print axioms Surfaces.Geonormal.ord_le_of_dvd
+#print axioms Surfaces.Geonormal.compare_of_conductor_le
+#print axioms Surfaces.Geonormal.normalized_modification
+#print axioms Surfaces.Geonormal.scalarSquare
+#print axioms Surfaces.Geonormal.modification_reduced
+#print axioms Surfaces.Geonormal.normalized_conductor_le
+#print axioms Surfaces.Geonormal.HasConductorOrders.effective
+#print axioms Surfaces.Geonormal.HasConductorOrders.outside
+#print axioms Surfaces.Geonormal.normal_stalk_off_conductor
+#print axioms Surfaces.Geonormal.normal_of_conductor_zero
+#print axioms Surfaces.Geonormal.normal_surface_cm

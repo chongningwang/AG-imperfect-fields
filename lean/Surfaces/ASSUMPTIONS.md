@@ -1,5 +1,37 @@
 # Assumption register for Red, Theorem 1.2
 
+## Anti-nef reduction
+
+[`Surfaces.Eff.regularCase`](Surfaces/Eff/BranchTermination.lean)
+requires only the hypotheses of Red 1.2, packaged in
+[`RegularCase`](Surfaces/Red/Statements.lean). The
+[global maximization](GLOBAL_BOUNDEDNESS.md#global-maximization-in-lean)
+produces a rational model. [Branch termination](DOUBLE_POINT_TERMINATION.md)
+and finite singular sets give descent for this model. This proof leaves
+the separate general surface resolution input in Eff unchanged.
+
+The alternative [`regularCase_of_degreeP`](Surfaces/Eff/AntiNefReduction.lean#L188)
+has one external input, required over all separably closed fields $F$ of
+the given characteristic $p$ in the same universe as $k$. The field need not be perfect.
+
+| Input | Required statement |
+| --- | --- |
+| [`DegreePResolution p`](Surfaces/Eff/HeightResolution.lean#L35) | Every finite normal integral height-one cover of generic degree $p$ of a regular projective surface with exact constants $F$ admits a projective regular resolution over the cover's exact constants. |
+
+[The tower argument](Surfaces/Eff/HeightResolution.lean) proves the reduction
+from arbitrary finite height-one covers to this hypothesis. Lean also derives minimality.
+
+[Bounded blowdowns](Surfaces/Eff/BoundedBlowdowns.lean),
+[canonical existence](CANONICAL_EXISTENCE.md), excision and Stein factorization
+are proved in Lean. The [proof guide](PROOF.md#anti-nef-argument) explains how
+the same argument covers both numerical cases. [RedAudit](RedAudit.lean) applies
+the theorem directly to the surface, canonical trace and nef tests.
+
+[Height-one resolution](HEIGHT_ONE_RESOLUTION.md) gives a natural-language proof for the
+normalized changes used here. The [global boundedness proof](GLOBAL_BOUNDEDNESS.md) avoids completion for the bound.
+
+## Earlier proof by numerical cases
+
 The [consolidated inputs](#consolidated-inputs) follow the field change in §4.
 The register also covers the [direct theorem](#the-main-theorem) and the
 [conversion from classification](#separable-closure). It follows the fifth field of
@@ -29,7 +61,7 @@ The surface, canonical trace and nef tests on $X$ remain part of `RegularCase`.
 | Field | Paper | Status and scope |
 | --- | --- | --- |
 | [`numerical`](Surfaces/Red/Assembly.lean#L136) | [Termination](../../papers/red/main.tex#L451) | D. Finite generation over $\mathbb Z$ of the image of the Weil pairing on $Y$. Lean transfers this bound to resolutions of the finite changes. |
-| [`canonical`](Surfaces/Red/Separable/Reduction.lean#L48) | [Passage to the separable closure](../../papers/red/main.tex#L660) | B. A canonical bundle with trace on $Y$. Lean derives the degree tests on $Y$. |
+| [`canonical`](Surfaces/Red/Separable/Reduction.lean#L48) | [Passage to the separable closure](../../papers/red/main.tex#L660) | A. [Canonical existence](Surfaces/Eff/CanonicalExists.lean) supplies the trace on a regular $Y$. Lean derives the degree tests on $Y$. |
 | [`geometry`](Surfaces/Red/ClosedFiberGeometry.lean#L38) | [Resolution and ruling](../../papers/red/main.tex#L669) | B, C, D. The [seven geometric inputs](#seven-geometric-inputs) apply over $K$. Their scope extends beyond this particular surface. |
 | [`model`](Surfaces/Red/Models/Contractions/ProjectiveLineRuling.lean#L101) | [Nontrivial branch](../../papers/red/main.tex#L1047) | C, D. Produce one model over $k$ with the same function field and either normality after Frobenius base change or a Zariski locally trivial $\mathbb P^1$-bundle $g:B\to C$ with section $S$ and $K_B^2\ge0$. |
 
