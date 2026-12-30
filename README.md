@@ -1,4 +1,4 @@
-# Regular surfaces over imperfect fields
+# Algebraic Geometry over Imperfect Fields
 
 Four papers and their Lean 4 proofs on geometric singularities, canonical
 divisors, and ramification over imperfect fields.
